@@ -36,10 +36,10 @@ base('Page verres & traitements Essilor (card)').select({
 
 
 
-    // Verres.create({ Nom ,Categorie ,ImageLogo ,GammeVerre ,MarqueVerre ,HeadLineVerreCard ,TextVerreCard  })
-    // .then(console.log("created element in the database")
-    // )
-    // .catch(err => next(err));
+    Verres.create({ Nom ,Categorie ,ImageLogo ,GammeVerre ,MarqueVerre ,HeadLineVerreCard ,TextVerreCard  })
+    .then(console.log("created element in the database")
+    )
+    .catch(err => next(err));
 
 
 
