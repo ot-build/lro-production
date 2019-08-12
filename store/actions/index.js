@@ -1,0 +1,3 @@
+export const FETCH_LUNETTES = 'FETCH_LUNETTES'
+export const FETCH_VERRES = 'FETCH_VERRES'
+export const FETCH_MARQUES = 'FETCH_MARQUES'

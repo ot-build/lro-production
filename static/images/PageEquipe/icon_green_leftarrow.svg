@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="34px" height="34px" viewBox="0 0 34 34" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 56 (81588) - https://sketch.com -->
+    <title>icon_green_leftarrow</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Final" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="06_Equipe_desktop" transform="translate(-95.000000, -1298.000000)">
+            <g id="icon_green_leftarrow" transform="translate(112.000000, 1315.000000) scale(-1, 1) translate(-112.000000, -1315.000000) translate(95.000000, 1298.000000)">
+                <circle id="Oval" fill="#143931" cx="17" cy="17" r="17"></circle>
+                <g id="Group-20" transform="translate(16.990142, 16.890957) rotate(-270.000000) translate(-16.990142, -16.890957) translate(11.990142, 10.390957)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.68">
+                    <g id="Group-35">
+                        <path d="M5.12674285,0.917183788 L5.12674285,12.92" id="Line-3"></path>
+                        <polyline id="Line-3" transform="translate(5.126743, 2.805000) rotate(-270.000000) translate(-5.126743, -2.805000) " points="7.48205906 -1.83958414 2.77142664 2.805 7.48205906 7.44958414"></polyline>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

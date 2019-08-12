@@ -1,0 +1,28 @@
+const mongoose = require("mongoose");
+
+const Schema = mongoose.Schema;
+
+
+const monturesSchema = new Schema({
+  // document structure & rules
+  Reference: { type: String, unique: true  },
+  Genre: [ String ],
+  Forme: [ String ],
+  Couleur: [String],
+  Materiau: [String],
+  Style: [String],
+  Categorie: [String],
+  Photo: {type: Object},
+  PhotoLarge: {type: Object},
+  Marque: {type: Object},
+  NumeroMarque: {type: Number}
+}, {
+  // additional settings for Schema constructor function (class)
+  timestamps: true,
+});
+
+
+const Montures = mongoose.model("Montures", monturesSchema);
+
+
+module.exports = Montures;

@@ -1,0 +1,56 @@
+import React from 'react'
+import Head from 'next/head'
+import { Provider } from 'react-redux'
+import App, { Container } from 'next/app'
+import withRedux from 'next-redux-wrapper'
+
+import { withRouter } from 'next/router'
+
+import initStore from '../utils/store'
+// import Router from 'next/router';
+
+import { ThemeProvider } from 'styled-components';
+
+const theme = {
+	colors: {
+		primary: '#0070f3',
+		offWhite: '#f7f5f0',
+		darkGrey: '#333333'
+	}
+}
+
+/* debug to log how the store is being used */
+export default withRedux(initStore, {
+	debug: typeof window !== 'undefined' && process.env.NODE_ENV !== 'production'
+})(withRouter(
+	class MyApp extends App {
+		static async getInitialProps({ Component, ctx }) {
+			return {
+				pageProps: {
+					// Call page-level getInitialProps
+					...(Component.getInitialProps
+						? await Component.getInitialProps(ctx)
+						: {})
+				}
+			}
+		}
+
+		render() {
+			const { Component, pageProps, store, router } = this.props
+			return (
+				<Container>
+					<Head>
+						<title>La Rochelle Optique</title>
+						<link href="/static/css/global-styles.css" rel="stylesheet" />
+					</Head>
+					<Provider store={store}>
+						<ThemeProvider theme={theme}>
+							<Component router={router} {...pageProps} />
+						</ThemeProvider>
+					</Provider>
+				</Container>
+			)
+		}
+	}
+))
+

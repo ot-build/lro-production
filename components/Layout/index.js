@@ -1,0 +1,316 @@
+import React, { Component } from 'react';
+import Link from "next/link";
+import Head from "next/head";
+import Navigation from "Components/Desktop-navigation";
+import Toolbar from 'Components/myNavBar/Toolbar/Toolbar';
+import SlideDrawer from 'Components/myNavBar/SlideDrawer/SlideDrawer';
+import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
+import styled from "styled-components"
+
+class Layout extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      slideDrawerOpen: false,
+      displayMobile: false,
+    },
+      this.layoutRef = React.createRef()
+
+  }
+
+  drawerToggleClickHandler = () => {
+    this.setState((prevState) => {
+      return { slideDrawerOpen: !prevState.slideDrawerOpen };
+    });
+  };
+
+  backdropClickHandler = () => {
+    this.setState({ slideDrawerOpen: false });
+  };
+
+  componentDidMount() {
+    if (this.layoutRef.current.clientWidth <= 768) {
+      this.setState({ displayMobile: true })
+    }
+  }
+
+  render() {
+    let backdrop;
+    let slideDrawer;
+    if (this.state.slideDrawerOpen) {
+      backdrop = <Backdrop click={this.backdropClickHandler} />
+      slideDrawer = <SlideDrawer show={this.state.slideDrawerOpen} click={this.backdropClickHandler} />;
+    }
+    const { children, title, description, bannerImage, bannerTitle, bannerSub, white, home, ogTitle, ogDescription, ogUrl, ogImage } = this.props;
+    return (
+      <React.Fragment>
+
+        <Head>
+          <title>{title}</title>
+          <meta name="description" content={description} />
+          {/* Facebook cards */}
+          <meta property="og:title" content={ogTitle} />
+          <meta property="og:description" content={ogDescription} />
+          <meta property="og:image" content={ogImage && ogImage.url} />
+          <meta property="og:image:alt" content={ogImage && ogImage.alt} />
+          <meta property="og:url" content={ogUrl} />
+        </Head>
+
+
+        <header id="header" className="fixed-header" ref={this.layoutRef}>
+          <div className="header-wrapper" >
+            <Navigation />
+            <Toolbar drawerClickHandler={this.drawerToggleClickHandler} />
+            {slideDrawer}
+            {backdrop}
+          </div>
+        </header>
+        <div className="header-banner-container" >
+          <img src={bannerImage ? this.state.displayMobile && bannerImage.mobile ? bannerImage.mobile.url : bannerImage.url : ""} alt={bannerImage ? bannerImage.alt : "banner image"} />
+          <div className="header-title-container">
+            <h4>{bannerSub}</h4>
+            <h1>{bannerTitle}</h1>
+          </div>
+        </div>
+
+        {children}
+
+        <Footer>
+          <FooterMain>
+            <LogoConatiner>
+              <img src="/static/images/Navbar_icon_logo.svg" alt="logo La rochelle optique" />
+            </LogoConatiner>
+            <ListConatiner>
+              <List>
+                <ListTitle>Services</ListTitle>
+                <ListeElement>Contrôle de vue</ListeElement>
+                <ListeElement>Garanties</ListeElement>
+                <ListeElement>Offre deuxième paire</ListeElement>
+                <ListeElement>Tiers payant</ListeElement>
+              </List>
+              <List>
+                <ListTitle>Spécialités</ListTitle>
+                <ListeElement>Basse vision</ListeElement>
+                <ListeElement>Lentilles de contact</ListeElement>
+                <ListeElement>Enfants et bébés</ListeElement>
+                <ListeElement>Sportifs</ListeElement>
+              </List>
+              <List>
+                <ListTitle>Blog</ListTitle>
+                <ListeElement>CGU</ListeElement>
+                <ListeElement>Mentions Légales</ListeElement>
+                <ListeElement>Confidentialité</ListeElement>
+              </List>
+            </ListConatiner>
+          </FooterMain>
+          <FooterBottom>
+            <BottomText>© 2019 La Rochelle Optique • Tous droits réservés</BottomText>
+            <BottomLogos>
+              <img src="/static/images/Footer/Homepage_footersection_icon_facebook.png" alt="facebook logo" />
+              <img src="/static/images/Footer/Homepage_footersection_icon_instagram.png" alt="instagram logo" />
+              <img src="/static/images/Footer/Homepage_footersection_icon_twitter.png" alt="twitter logo" />
+            </BottomLogos>
+          </FooterBottom>
+        </Footer>
+
+
+        <style global jsx>{`          
+            body {
+              background-color: transparent;
+              margin: 0;
+            }
+                   
+            header {
+              display: block;
+              width: 100vw;
+              z-index: 2;
+              transition: all 0.5s;
+              background-color: transparent;                       
+            }
+
+            .header-wrapper{
+              width: 100%;
+              margin: 0;
+            }
+                    
+            .header-banner-container{
+              display: ${ home ? 'none' : 'block'};
+              height: 350px;
+              background-image: url('/static/images/Banner_all_pages.png');
+              background-color: ${ white ? 'white' : '#fef2e7'};
+              background-position: cover;
+              background-size: cover;
+              width: 100vw;
+              position: relative;
+            }
+
+            .header-banner-container img{
+              position: absolute;
+              right: 0;
+            }
+            
+            .header-title-container{
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              flex-direction: column;
+              width: 100%;
+              height: 100%;
+            }
+
+            .header-title-container h1{
+              margin: 0;
+              font-family: Averta;
+              font-size: 66px;
+              font-weight: 900;
+              font-style: normal;
+              font-stretch: normal;
+              line-height: 1.03;
+              letter-spacing: normal;
+              text-align: center;
+              color: var(--dark-blue-grey);
+              border-bottom: 40px solid;
+              border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
+            }
+
+            .header-title-container h4{
+              margin-top: 0;
+              font-family: GTSectraDisplayTrial;
+              font-size: 20px;
+              font-weight: bold;
+              font-style: normal;
+              font-stretch: normal;
+              line-height: normal;
+              letter-spacing: 6.3px;
+              text-align: center;
+              color: var(--pastel-red);
+            }
+           
+
+            @media (max-width: 768px){
+               
+              header .logo-home {
+                padding-left: 0;
+              }
+              header .logo-home img {
+                width: 150px;
+              }
+
+
+              .header-title-container{
+                position: absolute;
+                top: 22%;
+                left: 10%;
+                margin-left: 0%;
+                justify-content: flex-start;
+                padding-top: 0%;
+              }
+              .header-title-container h3{
+                margin-bottom: 0;
+              }
+              .header-banner-container{
+                height: 430px;
+              background-image: url('/static/images/layout_banner_mobile_transparent.png');
+              overflow: hidden;
+              }
+              .header-banner-container img{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 270px;
+              }
+             
+              .header-title-container h1{
+                font-size: 45px;                
+              }
+  
+              .header-title-container h3{
+                font-size: 20px;                
+              }
+              }
+
+        `}
+        </style>
+
+      </React.Fragment>
+
+    )
+  }
+
+}
+
+export default Layout;
+
+const Footer = styled.footer`
+height: 450px;
+width: 100vw;
+display: flex;
+flex-direction:column;
+align-items: center;
+`
+const FooterMain = styled.div`
+width: 70%;
+padding: 0 15%;
+height: 350px;
+background-color: #f2f2ed;
+display: flex;
+justify-content: space-between;
+align-items: center;
+`
+
+const LogoConatiner = styled.div`
+width: 40%;
+`
+
+const ListConatiner = styled.div`
+width: 60%;
+display: flex;
+justify-content: space-between;
+`
+const List = styled.ul``
+const ListTitle = styled.p`
+margin-top: 0;
+font-family: Averta;
+  font-size: 17px;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--dark-grey);
+`
+const ListeElement = styled.li`
+  font-family: Averta;
+  font-size: 17px;
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.71;
+  letter-spacing: normal;
+  color: var(--dark-grey);
+  list-style-type: none;
+  `
+
+const FooterBottom = styled.div`
+height: 100px;
+width: 70%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+`
+const BottomText = styled.p`
+  font-family: Averta;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 2.23;
+  letter-spacing: normal;
+  color: var(--dark-grey);
+`
+const BottomLogos = styled.div`
+display: flex;
+justify-content: space-between;
+width: 20%;
+`

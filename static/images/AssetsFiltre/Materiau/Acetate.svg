@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="29" height="31" viewBox="0 0 29 31">
+    <g fill="none" fill-rule="evenodd" stroke="#000" stroke-width=".9">
+        <path d="M8.533 4.388V1h19.25v19.482h-2.511V4.388H8.532"/>
+        <path d="M22.76 23.87V6.93H6.023V4.387h19.25v19.483z"/>
+        <g>
+            <path d="M20.25 26.412V10.318H3.51V6.929h19.25v19.483h-2.51z"/>
+            <path d="M1 10.317h19.25V29.8H1z"/>
+        </g>
+    </g>
+</svg>

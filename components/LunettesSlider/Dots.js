@@ -1,0 +1,45 @@
+import React, { Component } from 'react';
+import styled from "styled-components"
+
+class ImageDots extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+
+    }
+  }
+
+  render() {
+    return (
+
+      <div className="lunettes-dots-container">
+        <TextNextDot onClick={this.props.goToNext}>
+          <img src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="left arrow" />
+        </TextNextDot>
+        <TextPreviousDot onClick={this.props.goToPrevious}>
+          <img src="/static/images/PageEquipe/icon_green_leftarrow.svg" alt="right arrow" />
+        </TextPreviousDot>
+      </div>
+    );
+  }
+}
+
+export default ImageDots;
+
+const TextDotsContainer = styled.div`                       
+`
+const TextNextDot = styled.div`
+  position: absolute;
+  bottom: 50%;
+  right: 4.5%;
+  cursor: pointer;
+  stroke: black;
+`
+const TextPreviousDot = styled.div`
+  position: absolute;
+  bottom: 50%;
+  left: 4.5%;
+  stroke: red;
+  cursor: pointer;
+  `

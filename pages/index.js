@@ -1,0 +1,80 @@
+import Prismic from 'prismic-javascript';
+
+
+import Layout from "Components/Layout"
+import HeroSection from "Components/HomePage/Sections/HeroSection"
+import Section2 from "Components/HomePage/Sections/Section2"
+import Section3 from "Components/BottomTextSlider/Slider"
+import Section4 from "Components/HomePage/Sections/Section4"
+import Section5 from "Components/TextSlider/Slider"
+import Section6 from "Components/HomePage/Sections/Section6"
+import Section7 from "Components/HomePage/Sections/Section7"
+
+class Index extends React.Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+
+        };
+    }
+
+    static async getInitialProps({ req, res, query }) {
+        const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
+        const API = await Prismic.api(apiEndpoint);
+        const response = await API.query(Prismic.Predicates.at('document.type', 'home_page'));
+
+        const HeroSectionData = await response.results[0] && response.results[0].data.body[0];
+        const Section2Data = await response.results[0] && response.results[0].data.body[1];
+        const Section3Data = await response.results[0] && response.results[0].data.body[2];
+        const Section4Data = await response.results[0] && response.results[0].data.body[3];
+        const Section5Data = await response.results[0] && response.results[0].data.body[4];
+        const Section6Data = await response.results[0] && response.results[0].data.body[5];
+        const Section7Data = await response.results[0] && response.results[0].data.body[6];
+
+        const MetaTitle = await response.results[0].data.title && response.results[0].data.title[0].text;
+        const MetaDescription = await response.results[0].data.meta_description && response.results[0].data.meta_description[0].text;
+        const SocialCardData = await response.results[0].data.body1 && response.results[0].data.body1[0].primary;
+
+
+        return {
+            HeroSectionData,
+            Section2Data,
+            Section3Data,
+            Section4Data,
+            Section5Data,
+            Section6Data,
+            Section7Data,
+
+            MetaTitle,
+            MetaDescription,
+            SocialCardData,
+        }
+
+    }
+
+    render() {
+        const { MetaTitle, SocialCardData, MetaDescription, HeroSectionData, Section2Data, Section3Data, Section4Data, Section5Data, Section6Data, Section7Data } = this.props;
+        return (
+            <React.Fragment>
+                <Layout home
+                    title={MetaTitle}
+                    description={MetaDescription}
+                    ogTitle={SocialCardData.og_title && SocialCardData.og_title[0].text}
+                    ogDescription={SocialCardData.og_description && SocialCardData.og_description[0].text}
+                    ogImage={SocialCardData.og_image}
+                    ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}   >
+
+                    <HeroSection HeroSectionData={HeroSectionData} />
+                    <Section2 data={Section2Data} />
+                    <Section3 data={Section3Data} />
+                    <Section4 Section4Data={Section4Data} />
+                    <Section5 data={Section5Data} />
+                    <Section6 />
+                    <Section7 data={Section7Data} />
+                </Layout>
+            </React.Fragment>
+        );
+    }
+}
+
+export default Index;
