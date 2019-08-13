@@ -35,10 +35,10 @@ base('Page montures Détail').select({
     const NumeroMarque = record.get('Numéro marque');
 
 
-    Montures.create({ Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
-      .then(console.log("created element in the database")
-      )
-      .catch(err => next(err));
+    // Montures.create({ Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
+    //   .then(console.log("created element in the database")
+    //   )
+    //   .catch(err => next(err));
 
   });
 

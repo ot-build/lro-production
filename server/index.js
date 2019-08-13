@@ -51,6 +51,10 @@ nextApp.prepare().then(() => {
         return nextApp.render(req, res, '/lunettes-details', { product_id: req.params.product_id })
     })
 
+    app.get('/blog-details/:article_uid', (req, res) => {
+        return nextApp.render(req, res, '/blog-details', { product_id: req.params.article_uid })
+    })
+
     app.get('*', (req, res) => {
         return handle(req, res) // for all the react stuff
     })

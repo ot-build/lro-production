@@ -1,0 +1,137 @@
+import React, { Component } from 'react';
+import styled from "styled-components";
+import Link from "next/link";
+import { RichText } from 'prismic-reactjs';
+import Prismic from 'prismic-javascript';
+import Layout from "Components/Layout"
+import ImageBlocText from "Components/BlogImageBlocText"
+
+class PrismicBlog extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            displayMobile: false,
+
+            specialitesPageData: [],
+            sliderData: [],
+            section1Data: [],
+            section2Data: [],
+            section3Data: [],
+            doc: null,
+            FacebookData: [],
+            metaDescription: "",
+            metaTitle: "",
+            isServer: true
+        };
+        this.mySpecInput = React.createRef()
+
+
+    }
+
+    componentDidMount() {
+        window.scrollTo(0, 0);
+    }
+
+
+    static async getInitialProps({ req, res, query }) {
+        const apiEndpoint = 'https://la-rochelle-optique-blog.prismic.io/api/v2';
+        const API = await Prismic.api(apiEndpoint);
+        const response = await API.query(Prismic.Predicates.at('document.type', 'blog_post'));
+
+        const apiEndpoint2 = 'https://la-rochelle-optique.prismic.io/api/v2';
+        const API2 = await Prismic.api(apiEndpoint2);
+        const response2 = await API2.query(Prismic.Predicates.at('document.type', 'blog_page'));
+
+
+        const LayoutImage = await response2.results[0].data.layout_image && response2.results[0].data.layout_image;
+        const LayoutTitle = await response2.results[0].data.layout_title && response2.results[0].data.layout_title[0].text;
+        const LayoutSubtitle = await response2.results[0].data.layout_subtitle && response2.results[0].data.layout_subtitle[0].text;
+
+        const MetaTitle = await response2.results[0].data.title && response2.results[0].data.title[0].text;
+        const MetaDescription = await response2.results[0].data.meta_description && response2.results[0].data.meta_description[0].text;
+        const SocialCardData = await response2.results[0].data.body1 && response2.results[0].data.body1[0].primary;
+
+        const doc = await response.results
+        return {
+            LayoutImage,
+            LayoutTitle,
+            LayoutSubtitle,
+            MetaTitle,
+            MetaDescription,
+            SocialCardData,
+
+            doc
+        }
+    }
+
+
+    render() {
+        const { doc } = this.props;
+        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+
+        console.log("blog doc:", doc)
+        var articleList;
+
+        if (doc[0]) {
+            articleList = doc.map((oneBlogArticle, index) => {
+                return (
+                    <ImageBlocText
+                        marginLeft={index % 2 ? "10%" : "0"}
+                        image={oneBlogArticle.data.thumbnail_page_blog.url}
+                        title={oneBlogArticle.data.page_title[0].text}
+                        paragraph={oneBlogArticle.data.description[0].text}
+                        button={oneBlogArticle.data.button[0].text}
+                        href={oneBlogArticle.uid}
+                    />
+                )
+            })
+        }
+
+
+
+        return (
+
+            <React.Fragment>
+                <Layout bannerSub={LayoutSubtitle}
+                    bannerTitle={LayoutTitle}
+                    bannerImage={LayoutImage}
+                    title={MetaTitle}
+                    description={MetaDescription}
+                    ogTitle={SocialCardData.og_title && SocialCardData.og_title[0].text}
+                    ogDescription={SocialCardData.og_description && SocialCardData.og_description[0].text}
+                    ogImage={SocialCardData.og_image}
+                    ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text} >
+
+                    <PageContainer>
+                        <PageWrapper>
+                            <Section1>
+                                {articleList}
+                            </Section1>
+                        </PageWrapper>
+                    </PageContainer>
+
+                </Layout>
+            </React.Fragment>
+
+        );
+    }
+}
+
+export default PrismicBlog;
+
+
+const PageContainer = styled.div`
+width: 100vw;
+`
+const PageWrapper = styled.div`
+width: 100%;
+margin: 5% 0;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+`
+
+const Section1 = styled.div`
+width: 80%;
+`

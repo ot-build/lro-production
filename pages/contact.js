@@ -1,0 +1,135 @@
+import React, { Component } from 'react';
+import Layout from "Components/Layout"
+import Prismic from 'prismic-javascript';
+import styled from "styled-components";
+import BlocText from "Components/TitleTextButton"
+import GreenContactSection from "Components/GreenContactSection"
+
+class Contact extends Component {
+    constructor(props) {
+        super(props);
+        this.state = {
+            data: [],
+        };
+    }
+
+    static async getInitialProps({ req, res, query }) {
+
+        const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
+        const API = await Prismic.api(apiEndpoint);
+        const response = await API.query(Prismic.Predicates.at('document.type', 'page_contact'));
+
+        const Section1Data = await response.results[0] && response.results[0].data.body[0];
+        const Section2Data = await response.results[0] && response.results[0].data.body[1];
+
+        const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
+        const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
+        const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
+
+        const MetaTitle = await response.results[0].data.title && response.results[0].data.title[0].text;
+        const MetaDescription = await response.results[0].data.meta_description && response.results[0].data.meta_description[0].text;
+        const SocialCardData = await response.results[0].data.body1 && response.results[0].data.body1[0].primary;
+
+        return {
+            Section1Data,
+            Section2Data,
+
+
+            LayoutImage,
+            LayoutTitle,
+            LayoutSubtitle,
+            MetaTitle,
+            MetaDescription,
+            SocialCardData,
+        }
+
+    }
+
+    render() {
+
+        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { Section1Data, Section2Data, Section3Data } = this.props
+
+        return (
+
+            <React.Fragment>
+                <Layout
+                    bannerSub={LayoutSubtitle}
+                    bannerTitle={LayoutTitle}
+                    bannerImage={LayoutImage}
+
+                    title={MetaTitle}
+                    description={MetaDescription}
+                    ogTitle={SocialCardData.og_title && SocialCardData.og_title[0].text}
+                    ogDescription={SocialCardData.og_description && SocialCardData.og_description[0].text}
+                    ogImage={SocialCardData.og_image}
+                    ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}     >
+
+                    <PageContainer>
+                        <PageWrapper>
+                            <Section1>
+                                <BlocText title={Section1Data.primary.section1_title[0].text}
+                                    paragraph={Section1Data.primary.section1_description[0].text}
+                                    align="center"
+                                />
+                            </Section1>
+
+                            <GreenContactSection data={Section2Data} /> 
+
+                            
+
+                        </PageWrapper>
+                    </PageContainer>
+
+                    
+                </Layout>
+            </React.Fragment>
+
+        );
+    }
+}
+
+export default Contact;
+
+
+const PageContainer = styled.div`
+width: 100vw;
+`
+const PageWrapper = styled.div`
+width: 100%;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+`
+const Section1 = styled.section`
+width: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+`
+const Section2 = styled.section`
+position: relative;
+width: 100%;
+padding-top: 10%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+flex-direction: column;
+background-color: #f2f2ed;
+@media (max-width: 768px){
+    width: 90%;
+    margin: 5% 10%;
+}
+`
+const ImageAsset = styled.img``
+
+
+const Section3 = styled.section`
+width: 100%;
+display: flex;
+@media (max-width: 768px){
+    flex-direction: column;
+    height: auto;
+}
+`

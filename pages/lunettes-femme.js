@@ -5,6 +5,8 @@ import Layout from "Components/Layout"
 import React from "react";
 import { connect } from "react-redux";
 import { fetchProducts, filterProduct, filtertag, filteredProductArray, reset } from "../store/actions/lunettes";
+import 'isomorphic-fetch'
+
 
 function mapStateToProps(state) {
     return {
@@ -66,6 +68,7 @@ function mapStateToProps(state) {
         Large: state.products.Large,
 
         products: state.products.items,
+
         filteredProductArray: state.products.filteredProductArray,
         loading: state.products.loading,
         error: state.products.error,
@@ -88,7 +91,7 @@ class PageLunettes extends React.Component {
 
         this.state = {
             openFilter: [],
-            products: [],
+            products: props.initialProducts,
             playEye: false,
             currentEye: ""
         }
@@ -114,6 +117,11 @@ class PageLunettes extends React.Component {
     }
 
     static async getInitialProps({ req, res, query }) {
+        const request = await fetch(`${process.env.API_URL}/lunettes`)
+        const jrequest = await request.json()
+        const initialProducts = await jrequest.filter(oneProduct => {
+            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == "Femme";
+        })
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
         const API = await Prismic.api(apiEndpoint);
 
@@ -136,6 +144,7 @@ class PageLunettes extends React.Component {
             SocialCardData,
 
             Section1Data,
+            initialProducts
         }
     }
 
@@ -360,9 +369,8 @@ class PageLunettes extends React.Component {
         const { Xsmall, Small, Medium, Large } = this.props;
 
         const { error, loading } = this.props;
+
         const { products } = this.state;
-
-
 
         const productList = products.map((oneProduct) => {
             return (
@@ -386,6 +394,9 @@ class PageLunettes extends React.Component {
             )
 
         });
+
+
+
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------

@@ -51,7 +51,7 @@ class Section2 extends Component {
                     </Plx>
                     <Title>{data.primary.section7_title[0].text}</Title>
                     <Description>{data.primary.section7_description[0].text}</Description>
-                    <Button><LinkButtonA href="tel:0546415880">{data.primary.section7_button[0].text}</LinkButtonA></Button>
+                    <Button><LinkButtonA href={`tel:${data.primary.section7_button[0].text}`}>{data.primary.section7_button[0].text}</LinkButtonA></Button>
                     <MapImage src="/static/images/HomePage/Section7/Homepage_section7_img_contactmap.png" />
                 </Wrapper>
                 <style jsx global>

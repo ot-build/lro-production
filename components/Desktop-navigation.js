@@ -32,7 +32,7 @@ class Navigation extends Component {
             </OneLink>
           </HalfNav>
 
-          <Link href="/" >
+          <Link prefetch href="/" >
             <a className="logo-home" >
               <img src="/static/images/Navbar_icon_logo.svg" alt="Regards Croisés" />
             </a>
@@ -46,10 +46,10 @@ class Navigation extends Component {
               <Link prefetch href="/services"><OneLinkA>Services</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <Link prefetch href="#0"><OneLinkA>Blog</OneLinkA></Link>
+              <Link prefetch href="/blog"><OneLinkA>Blog</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <Link prefetch href="#0"><OneLinkA>Contact</OneLinkA></Link>
+              <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
           </HalfNav>
         </MyNav>
