@@ -1,7 +1,20 @@
 import React, { Component } from 'react';
-
+import posed from 'react-pose';
 import Link from "next/link";
 import styled from "styled-components"
+
+
+const Navbar = posed.nav({
+  open: {
+    delayChildren: 500,
+    staggerChildren: 100
+  },
+  closed: { delay: 100 }
+});
+const Item = posed.li({
+  open: { opacity: 1 },
+  closed: { opacity: 0 }
+});
 
 class Navigation extends Component {
   constructor(props) {
@@ -10,13 +23,19 @@ class Navigation extends Component {
     };
   }
 
+  componentDidMount() {
+    setTimeout(this.animate, 500);
+  }
+
+  animate = () => this.setState({ isOpen: !this.state.isOpen });
+
 
   render() {
     const { isOpen } = this.state;
 
     return (
       <React.Fragment>
-        <MyNav>
+        <MyNav pose={isOpen ? 'open' : 'closed'}>
           <HalfNav>
             <OneLink>
               <Link prefetch href="/marques"><OneLinkA>Marques</OneLinkA></Link>
@@ -61,7 +80,7 @@ class Navigation extends Component {
 
 export default Navigation;
 
-const MyNav = styled.nav`
+const MyNav = styled(Navbar)`
   width: 90%;
   margin: 0 5%;
   height: 174px;
@@ -74,8 +93,10 @@ const MyNav = styled.nav`
   }
 `
 
-const OneLink = styled.div`
+const OneLink = styled(Item)`
 cursor: pointer;
+list-style-type: none;
+opacity: 0;
 `
 
 const OneLinkA = styled.a`

@@ -974,7 +974,7 @@ class PageLunettes extends React.Component {
                             
                             .product-list-item {
                               box-sizing: border-box;
-                              margin: 5%;
+                              padding: 5%;
                               display: flex;
                               flex-direction: column;
                               justify-content: center;

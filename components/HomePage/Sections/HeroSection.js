@@ -1,9 +1,35 @@
 import React, { Component } from 'react';
-
+import posed from 'react-pose';
 import styled from "styled-components"
 import Plx from 'react-plx';
 
 import Link from "next/link"
+
+
+const AnimatedTitleContainer = posed.div({
+    open: {
+        delayChildren: 500,
+        staggerChildren: 100
+    },
+    closed: { delay: 300 }
+});
+
+const AnimatedTitle = posed.h1({
+    open: { y: '0%', opacity: 1 },
+    closed: { y: '30%', opacity: 0 }
+});
+
+const AnimatedSubtitle = posed.h4({
+    open: { y: '0%', opacity: 1 },
+    closed: { y: '100%', opacity: 0 }
+});
+
+const AnimatedLinkContainer = posed.div({
+    open: { y: '0%', opacity: 1 },
+    closed: { y: '100%', opacity: 0 }
+});
+
+
 
 const parallaxData = [
     {
@@ -35,8 +61,13 @@ const parallaxLeftTree = [
             },
             {
                 startValue: 0,
-                endValue: 150,
+                endValue: 300,
                 property: 'translateY',
+            },
+            {
+                startValue: 0,
+                endValue: -50,
+                property: 'rotate',
             },
         ],
     },
@@ -50,10 +81,16 @@ const parallaxRightTree = [
                 startValue: 0,
                 endValue: 250,
                 property: 'translateX',
-            }, {
+            },
+            {
                 startValue: 0,
-                endValue: 150,
+                endValue: 300,
                 property: 'translateY',
+            },
+            {
+                startValue: 0,
+                endValue: 50,
+                property: 'rotate',
             },
         ],
     },
@@ -64,16 +101,28 @@ class HeroSection extends Component {
         this.state = {
         };
     }
+
+    componentDidMount() {
+        setTimeout(this.animate, 500);
+    }
+
+    animate = () => this.setState({ isOpen: !this.state.isOpen });
+
+
     render() {
         const { HeroSectionData } = this.props;
+        const { isOpen } = this.state;
+
         return (
             <Section>
                 <Wrapper>
                     <Topblock>
-                        <TitleContainer>
+                        <TitleContainer pose={isOpen ? 'open' : 'closed'}>
                             <Subtitle>{HeroSectionData.primary.page_subtitle[0].text}</Subtitle>
                             <Title>{HeroSectionData.primary.page_title[0].text} <span className="underlined">{HeroSectionData.primary.underlined_title_word[0].text}</span> </Title>
-                            <Link href={HeroSectionData.primary.button_href[0].text}><a className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
+                            <LinkContainer>
+                                <Link href={HeroSectionData.primary.button_href[0].text}><a className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
+                            </LinkContainer>
                         </TitleContainer>
                         <Plx className='MyAwesomeParallax' parallaxData={parallaxData}>
                             <ImageMonture src={HeroSectionData.primary.central_parallax_image.url}
@@ -180,13 +229,13 @@ align-items: center;
 position: relative;
 overflow: visible;
 `
-const TitleContainer = styled.div`
+const TitleContainer = styled(AnimatedTitleContainer)`
 width: 50%;
 display: flex;
 flex-direction: column;
 align-items: center;
 `
-const Title = styled.h1`
+const Title = styled(AnimatedTitle)`
 margin-top: 0;
 margin-bottom: 90px;
 font-size: 66px;
@@ -196,10 +245,16 @@ font-stretch: normal;
 line-height: 1.03;
 letter-spacing: normal;
 text-align: center;
+opacity: 0;
 color: var(--dark-blue-grey);`
 
-const Subtitle = styled.h4`
+const Subtitle = styled(AnimatedSubtitle)`
 margin-top: 100px;
+opacity: 0;
+`
+
+const LinkContainer = styled(AnimatedLinkContainer)`
+opacity: 0;
 `
 
 const ImageMonture = styled.img`
