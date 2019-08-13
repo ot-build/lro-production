@@ -50,7 +50,7 @@ class Section4 extends Component {
                     </Plx>
                     <WallContainer>
                         <WallColumn1>
-                            <InView id="Cadre1" threshold="0.5"
+                            {/* <InView id="Cadre1" threshold="0.5"
                                 onChange={(inView, entry) => this.handleCadre(inView, entry)}
                             >
                                 <CadreItem style={{
@@ -61,7 +61,7 @@ class Section4 extends Component {
                                     <CadreImage rotate={this.props.rotate} src={items[7].ImageMarqueThumbnail[0].url}
                                         alt={items[7].ImageMarqueThumbnail[0].alt} />
                                 </CadreItem>
-                            </InView>
+                            </InView> */}
                         </WallColumn1>
                         <WallColumn2>
                             <InView id="Cadre2" threshold="0.5"
@@ -146,8 +146,8 @@ class Section4 extends Component {
                                     transform: this.state.Cadre7 ? 'translateY(-50px)' : 'translateY(0px)',
                                     transition: "all 1s ease"
                                 }} >
-                                    <CadreImage rotate={this.props.rotate} src={items[13].ImageMarqueThumbnail[0].url}
-                                        alt={items[13].ImageMarqueThumbnail[0].alt} />
+                                    <CadreImage rotate={this.props.rotate} src={items[7].ImageMarqueThumbnail[0].url}
+                                        alt={items[7].ImageMarqueThumbnail[0].alt} />
 
                                 </CadreItem>
                             </InView>
