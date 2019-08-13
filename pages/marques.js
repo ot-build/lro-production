@@ -1,3 +1,4 @@
+require('intersection-observer');
 import React, { Component } from 'react';
 import styled from "styled-components"
 import Prismic from 'prismic-javascript';
