@@ -1,3 +1,4 @@
+require('intersection-observer');
 require('react-intersection-observer');
 require('dotenv').config();
 
