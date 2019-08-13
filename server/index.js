@@ -1,5 +1,4 @@
 require('intersection-observer');
-require('react-intersection-observer');
 require('dotenv').config();
 
 const cors = require("cors");

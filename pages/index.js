@@ -1,3 +1,4 @@
+require('intersection-observer');
 import Prismic from 'prismic-javascript';
 
 

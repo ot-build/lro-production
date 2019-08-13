@@ -1,3 +1,4 @@
+require('intersection-observer');
 import React from 'react'
 import Head from 'next/head'
 import { Provider } from 'react-redux'
