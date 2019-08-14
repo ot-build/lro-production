@@ -39,7 +39,6 @@ class Layout extends Component {
     let slideDrawer;
     if (this.state.slideDrawerOpen) {
       backdrop = <Backdrop click={this.backdropClickHandler} />
-      slideDrawer = <SlideDrawer show={this.state.slideDrawerOpen} click={this.backdropClickHandler} />;
     }
     const { children, title, description, bannerImage, titleBorder, bannerImageLeft, bannerTitle, bannerSub, white, home, ogTitle, ogDescription, ogUrl, ogImage } = this.props;
     return (
@@ -60,8 +59,11 @@ class Layout extends Component {
         <header id="header" className="fixed-header" ref={this.layoutRef}>
           <div className="header-wrapper" >
             <Navigation />
+            <Link prefetch href="/">
+              <ImageLogo src="static/images/logoLRO.svg" alt="menu-icon" />
+            </Link>
             <Toolbar drawerClickHandler={this.drawerToggleClickHandler} />
-            {slideDrawer}
+            <SlideDrawer show={this.state.slideDrawerOpen} click={this.backdropClickHandler} />
             {backdrop}
           </div>
         </header>
@@ -74,10 +76,10 @@ class Layout extends Component {
               : ""}
             alt={bannerImage ? bannerImage.alt : "banner image"} />
           <img className="banner-img-left" src={bannerImageLeft ?
-              this.state.displayMobile && bannerImageLeft.mobile ?
-                bannerImageLeft.mobile.url :
-                bannerImageLeft.url :
-              "/static/images/HomePage/Section1/Homepage_herosection_img_leftplant.png"}
+            this.state.displayMobile && bannerImageLeft.mobile ?
+              bannerImageLeft.mobile.url :
+              bannerImageLeft.url :
+            "/static/images/HomePage/Section1/Homepage_herosection_img_leftplant.png"}
             alt={bannerImageLeft ? bannerImageLeft.alt : "banner image"} />
           <div className="header-title-container">
             <h4>{bannerSub}</h4>
@@ -218,6 +220,14 @@ class Layout extends Component {
                 width: 150px;
               }
 
+                .header-wrapper{
+                  height: 90px;
+                  background-color: white;
+                  position: fixed;
+                  top: 0;
+                  left: 0;
+                  z-index: 1000;
+                }
 
               .header-title-container{
                 position: absolute;
@@ -335,4 +345,11 @@ const BottomLogos = styled.div`
 display: flex;
 justify-content: space-between;
 width: 20%;
+`
+
+const ImageLogo = styled.img`
+width: 70px;
+position: absolute;
+top: 20px;
+left: 20px;
 `

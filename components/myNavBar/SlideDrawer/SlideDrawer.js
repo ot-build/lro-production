@@ -12,21 +12,27 @@ const SlideDrawer = props => {
   return (
     <nav className={drawerClasses}>
       <img onClick={props.click} src="static/images/close.svg" alt="close logo" />
-      <img className="sidedrawer-tache-background" src="/static/images/Footer/tache-backgroun.png" alt="tache background" />
+      <img className="sidedrawer-tache-background" src="/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png" alt="tache background" />
       <ul>
-        <h1>Menu.</h1>
-        <li> <Link prefetch href="/marques"><a onClick={props.click}>Marques<div className="one-link-line-animation"></div></a></Link></li>
-        <li> <Link prefetch href="/lunettes"><a onClick={props.click} >Lunettes<div className="one-link-line-animation"></div></a></Link></li>
-        <li> <Link prefetch href="/verres"><a onClick={props.click} >Verres<div className="one-link-line-animation"></div></a></Link> </li>
-        <li> <Link prefetch href="/apropos"><a onClick={props.click} >A propos<div className="one-link-line-animation"></div></a></Link></li>
-        <li> <Link prefetch href="/services"><a onClick={props.click} >Services<div className="one-link-line-animation"></div></a></Link> </li>
-        <li> <Link prefetch href="/contact"><a onClick={props.click} className="last-one" >Nous Contacter<div className="one-link-line-animation"></div></a></Link></li>
+        <div style={{ height: "90px", width: "100%", backgroundColor: 'white', marginBottom: "10%" }}>
+          <Link prefetch href="/" >
+            <img style={{ position: 'absolute', left: '20px', top: '20px', width: "70px" }} onClick={props.click} src="static/images/logoLRO.svg" alt="close logo" />
+          </Link>
+        </div>
+        <li> <Link prefetch href="/marques"><a onClick={props.click}>Marques</a></Link></li>
+        <li> <Link prefetch href="/lunettes"><a onClick={props.click} >Lunettes</a></Link></li>
+        <li> <Link prefetch href="/verres"><a onClick={props.click} >Verres</a></Link> </li>
+        <li> <Link prefetch href="/maison"><a onClick={props.click} >La maison</a></Link></li>
+        <li> <Link prefetch href="/equipe"><a onClick={props.click} >L'équipe</a></Link></li>
+        <li> <Link prefetch href="/services"><a onClick={props.click} >Services</a></Link> </li>
+        <li> <Link prefetch href="/blog"><a onClick={props.click} >Blog</a></Link></li>
+        <li> <Link prefetch href="/contact"><a onClick={props.click} >Contact</a></Link></li>
       </ul >
       <style global jsx>
         {`
          .side-drawer {
           height: 100%;
-          background: #fef2e7;
+          background: #f2f2ed;
           position: fixed;
           top: 0;
           left: 0;
@@ -34,69 +40,54 @@ const SlideDrawer = props => {
           height: 100vh;
           z-index: 9999;
           transform: translateX(-100%);
-          transition: all 5s ease-in-out;
+          transition: transform 0.5s ease, width 0.5s ease;
         }
         
         .side-drawer.open {
           transform: translateX(0);
-          width: 80vw;
+          width: 100vw;
         }
         
+        .side-drawer ul {
+          display: none;
+        }
+
         .side-drawer.open ul {
           padding: 0;
           margin: 0;
-          margin-top: 5%;
           display: flex;
           flex-direction: column;
           align-items: center;
-          /* position: relative; */
         }
         
-        .side-drawer.open h1 {
-          font-size: 70px;
-          margin-bottom: 0;
-          margin-top: 0%;
-        }
         
+        .side-drawer img {
+          display: none;
+        }
         .side-drawer.open img {
+          display: block;
           position: absolute;
-          top: 20px;
+          top: 30px;
           right: 20px;
         }
         
         .side-drawer.open ul li {
           list-style-type: none;
-          margin: 2% 0;
         }
         
         .side-drawer.open ul a {
           text-decoration: none;
           text-align: center;
-          font-family: 'GraphicM';
-          font-size: 16px;
+          font-size: 25px;
+          font-weight: 900;
           font-style: normal;
-          position: relative;
-          color: black;
-          opacity: 0.8;
+          font-stretch: normal;
+          line-height: 2.2;
+          letter-spacing: normal;
+          text-align: center;
+          color: var(--dark-blue-grey);
         }
-        
-        .side-drawer.open ul .slidedrawer-active-link{
-          opacity: 1;
-        }
-                
-        
-        .side-drawer.open ul a:hover {
-          color: #a42a36;
-        }
-        
-        .side-drawer.open ul .last-one {
-        opacity: 1;
-        font-weight: bold;
-        background: #e16c52;
-        padding: 10px 20px;
-        color: white;
-        }
-        
+                                              
         .side-drawer.open ul .last-one:hover {
           color: white;
           border-bottom: 2px solid white;
@@ -105,15 +96,9 @@ const SlideDrawer = props => {
         .side-drawer.open .sidedrawer-tache-background{
           position: absolute;
           left: 0;
-          top: 80%;
+          bottom: 1O%;
           width: 148px;
-        }
-                              
-        @media (max-width: 320px){
-          .side-drawer.open h1 {
-            font-size: 50px;
-          }
-        }
+        }                                     
          `}
       </style>
     </nav>

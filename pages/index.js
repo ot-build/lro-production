@@ -11,12 +11,24 @@ import Section5 from "Components/TextSlider/Slider"
 import Section6 from "Components/HomePage/Sections/Section6"
 import Section7 from "Components/HomePage/Sections/Section7"
 
+
+import MobileSection1 from "Components/HomePage/Mobile/Section1"
+
 class Index extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-
+            displayMobile: false
         };
+    }
+
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
 
     static async getInitialProps({ req, res, query }) {
@@ -55,6 +67,7 @@ class Index extends React.Component {
 
     render() {
         const { MetaTitle, SocialCardData, MetaDescription, HeroSectionData, Section2Data, Section3Data, Section4Data, Section5Data, Section6Data, Section7Data } = this.props;
+        const { displayMobile } = this.state;
         return (
             <React.Fragment>
                 <Layout home
@@ -65,7 +78,11 @@ class Index extends React.Component {
                     ogImage={SocialCardData.og_image}
                     ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}   >
 
-                    <HeroSection HeroSectionData={HeroSectionData} />
+                    {displayMobile ?
+                        <MobileSection1 HeroSectionData={HeroSectionData} />
+                        :
+                        <HeroSection HeroSectionData={HeroSectionData} />
+                    }
                     <Section2 data={Section2Data} />
                     <Section3 data={Section3Data} />
                     <Section4 Section4Data={Section4Data} />
