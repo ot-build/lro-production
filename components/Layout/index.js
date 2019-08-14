@@ -66,8 +66,19 @@ class Layout extends Component {
           </div>
         </header>
         <div className="header-banner-container" >
-          <img className="banner-img-right" src={bannerImage ? this.state.displayMobile && bannerImage.mobile ? bannerImage.mobile.url : bannerImage.url : ""} alt={bannerImage ? bannerImage.alt : "banner image"} />
-          <img className="banner-img-left" src={bannerImageLeft ? this.state.displayMobile && bannerImageLeft.mobile ? bannerImageLeft.mobile.url : bannerImageLeft.url : ""} alt={bannerImageLeft ? bannerImageLeft.alt : "banner image"} />
+          <img className="banner-img-right"
+            src={bannerImage ?
+              this.state.displayMobile && bannerImage.mobile ?
+                bannerImage.mobile.url :
+                bannerImage.url
+              : ""}
+            alt={bannerImage ? bannerImage.alt : "banner image"} />
+          <img className="banner-img-left" src={bannerImageLeft ?
+              this.state.displayMobile && bannerImageLeft.mobile ?
+                bannerImageLeft.mobile.url :
+                bannerImageLeft.url :
+              "/static/images/HomePage/Section1/Homepage_herosection_img_leftplant.png"}
+            alt={bannerImageLeft ? bannerImageLeft.alt : "banner image"} />
           <div className="header-title-container">
             <h4>{bannerSub}</h4>
             <h1>{bannerTitle}</h1>

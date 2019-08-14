@@ -66,10 +66,10 @@ class MarquesDetails extends React.Component {
                             <Section2>
                                 <GreenBloc
                                     zindex="0"
-                                    image="/static/images/PageEquipe/Equipe_sectionlunettes_img_leftimage.png"
-                                    title="De nombreux modèles qui vous correspondent."
-                                    button="Découvrir les lunettes"
-                                    href="/lunettes"
+                                    image={data[0].LastSectionImage[0].url}
+                                    title={data[0].LastSectionText}
+                                    button={data[0].LastSectionButton}
+                                    href={data[0].LastSectionButtonHref}
                                 />
                             </Section2>
 
