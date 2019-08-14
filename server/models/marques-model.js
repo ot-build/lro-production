@@ -24,6 +24,11 @@ const marquesSchema = new Schema({
   BannerImageMobile: { type: Object },
   BannerHeadline: { type: String },
   BannerParagraph: { type: String },
+  LastSectionImage: { type: Object },
+  LastSectionImageMobile: { type: Object },
+  LastSectionText: { type: String },
+  LastSectionButton: { type: String },
+  LastSectionButtonHref: { type: String },
 
 }, {
     // additional settings for Schema constructor function (class)

@@ -1,17 +1,12 @@
 import React, { Component } from 'react';
-
 import Layout from "Components/Layout"
-
 import styled from "styled-components"
-
 import 'isomorphic-fetch'
 import Link from "next/link"
-
 import { connect } from "react-redux";
 import { fetchVerres, filterVerres, filtertagVerres } from "../store/actions/verres";
-
-
 import Prismic from 'prismic-javascript';
+import GreenBloc from "Components/GreenParagraphLunettes"
 
 
 function mapStateToProps(state) {
@@ -94,6 +89,7 @@ class Verres extends Component {
 
         const Section1Data = await response.results[0].data.body[0].primary;
         const Section2Data = await response.results[0].data.body[1];
+        const Section3Data = await response.results[0].data.body[2];
         return {
             TitleBorder,
             LayoutImageLeft,
@@ -106,6 +102,7 @@ class Verres extends Component {
 
             Section1Data,
             Section2Data,
+            Section3Data,
         }
 
     }
@@ -113,7 +110,7 @@ class Verres extends Component {
 
 
     render() {
-        const { Section1Data, Section2Data } = this.props;
+        const { Section1Data, Section2Data, Section3Data } = this.props;
 
         const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
 
@@ -250,7 +247,15 @@ class Verres extends Component {
                                 {verreList}
                             </VerreList>
 
-
+                            <Section3>
+                                <GreenBloc
+                                    zindex="0"
+                                    image={Section3Data.primary.section3_image.url}
+                                    title={Section3Data.primary.section3_title[0].text}
+                                    button={Section3Data.primary.section3_button[0].text}
+                                    href={Section3Data.primary.section3_button_href[0].text}
+                                />
+                            </Section3>
 
                         </PageWrapper>
 
@@ -491,3 +496,9 @@ color: var(--dark-grey);
 width: 100%;
 `
 
+const Section3 = styled.section`
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+`

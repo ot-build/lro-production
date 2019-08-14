@@ -40,6 +40,12 @@ base('Page marque détail').select({
     const BannerHeadline = record.get('Banner headline')
     const BannerParagraph = record.get('Banner paragraph')
 
+    const LastSectionImage = record.get('Last section left image')
+    const LastSectionImageMobile = record.get('Last section image mobile')
+    const LastSectionText = record.get('Last section text')
+    const LastSectionButton = record.get('Last section button')
+    const LastSectionButtonHref = record.get('Last section button href')
+
 
 
     Marques.create({
@@ -47,7 +53,8 @@ base('Page marque détail').select({
       ImageMarqueThumbnail, ImageMarqueThumbnailMobile, HeaderTitle,
       FullWidthImage, FullWidthImageMobile, LeftImage, LeftImageMobile,
       RightTextHeadline, RightTextParagraph, Quote, QuoteLegend, BannerImage,
-      BannerImageMobile, BannerHeadline, BannerParagraph
+      BannerImageMobile, BannerHeadline, BannerParagraph,
+      LastSectionImage, LastSectionImageMobile, LastSectionText, LastSectionButton, LastSectionButtonHref,
     })
       .then(console.log("created element in the database")
       )
