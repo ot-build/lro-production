@@ -84,18 +84,30 @@ class Section2 extends Component {
                     .RedAsset {
                         position: absolute;
                         top: 0;
-                        right: 400px;
+                        right: 400px;                       
                     }
                     .BlueAsset{
                         position: absolute;
                         top: 0;
-                        right: 250px;
+                        right: 250px;                       
                     }
                     .YellowAsset{
                         position: absolute;
                         bottom: 0;
-                        right: 0;
+                        right: 0;                       
                     }                    
+                        @media (max-width: 768px){
+                            .RedAsset {
+                                right: 0px;                       
+                            }
+                            .BlueAsset {
+                                display: none;
+                                right: 0px;                       
+                            }
+                            .YellowAsset {
+                                right: 0px;                       
+                            }
+                        }
                     `}
                 </style>
             </Section>
@@ -112,7 +124,7 @@ background-color: var(--dark-blue-grey);
 position: relative;
 overflow: visible;
 @media (max-width: 768px){
-  height: 570px;
+  height: 700px;
 }
 `
 const Wrapper = styled.div`
@@ -134,5 +146,9 @@ font-stretch: normal;
 line-height: 1.33;
 letter-spacing: normal;
 color: #ffffff;
+@media (max-width: 768px){
+    font-size: 40px;
+    width: 80%;
+}
 `
 const ImageAsset = styled.img``

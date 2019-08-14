@@ -84,6 +84,7 @@ export default class Slider extends Component {
       return (
         {
           image: el.item_image.url,
+          image_mobile: el.item_image_mobile.url,
           title: el.item_title[0].text,
           description: el.item_description[0].text,
           button: el.item_button ? el.item_button[0].text : '',
@@ -129,7 +130,13 @@ export default class Slider extends Component {
               width: 100vw;
               position: relative;
               margin-bottom: -5px;
-            }                                                                                                                                                                                      
+            }
+            
+            @media (max-width: 768px){
+              .bottom-text-slider{
+                background-color: #f2f2ed;
+              }
+            }
           `
           }
         </style>
@@ -146,9 +153,15 @@ const TextSlider = styled.div`
   flex-direction: column;
   justify-content: flex-start;
   z-index: 2;
+  @media (max-width: 768px){
+  background-color: #f2f2ed;
+  }
 `
 const TextSliderWrapper = styled.div`
   position: relative;
   height: 100%;
   width: 100%;
+  @media (max-width: 768px){
+    background-color: #f2f2ed;
+  }
 `

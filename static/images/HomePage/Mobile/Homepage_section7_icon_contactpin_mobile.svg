@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="33px" height="48px" viewBox="0 0 33 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 56 (81588) - https://sketch.com -->
+    <title>Homepage_section7_icon_contactpin</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Final" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="01_Homepage" transform="translate(-703.000000, -7356.000000)">
+            <g id="Homepage_section7_icon_contactpin" transform="translate(703.000000, 7355.000000)">
+                <g id="Group-2" transform="translate(-0.000000, 0.000000)">
+                    <path d="M1.26904349,13.8138504 L13.5676897,2.46671652 C15.0777579,1.07347816 17.4046644,1.07356759 18.9146255,2.46692203 L31.2111792,13.8138753 C32.0199813,14.5602177 32.48,15.6106606 32.48,16.7112003 L32.48,31.65922 C32.48,33.8365474 30.7149274,35.60162 28.5376,35.60162 L3.9424,35.60162 C1.7650726,35.60162 1.15482412e-15,33.8365474 0,31.65922 L0,16.7113809 C7.5338826e-16,15.6107357 0.460106565,14.5602021 1.26904349,13.8138504 Z" id="Rectangle" fill="#FEB523"></path>
+                    <ellipse id="Oval" fill="#FFFFFF" cx="16.4204444" cy="22.4" rx="7.75911111" ry="7.7056"></ellipse>
+                    <ellipse id="Oval" fill="#333333" cx="16.4204444" cy="22.4" rx="4.51111111" ry="4.48"></ellipse>
+                    <ellipse id="Oval" fill="#FFFFFF" cx="16.24" cy="18.6368" rx="2.16533333" ry="2.1504"></ellipse>
+                </g>
+                <circle id="Oval" fill="#F6443D" cx="16" cy="45" r="4"></circle>
+            </g>
+        </g>
+    </g>
+</svg>

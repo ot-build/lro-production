@@ -13,6 +13,8 @@ import Section7 from "Components/HomePage/Sections/Section7"
 
 
 import MobileSection1 from "Components/HomePage/Mobile/Section1"
+import MobileSection4 from "Components/HomePage/Mobile/Section4"
+
 
 class Index extends React.Component {
     constructor(props) {
@@ -85,7 +87,15 @@ class Index extends React.Component {
                     }
                     <Section2 data={Section2Data} />
                     <Section3 data={Section3Data} />
-                    <Section4 Section4Data={Section4Data} />
+
+                    {displayMobile ?
+                        <MobileSection4 Section4Data={Section4Data} />
+                        :
+                        <Section4 Section4Data={Section4Data} />
+                    }
+
+
+
                     <Section5 data={Section5Data} />
                     <Section6 />
                     <Section7 data={Section7Data} />

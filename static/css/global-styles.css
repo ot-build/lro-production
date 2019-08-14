@@ -4,12 +4,14 @@
     font-weight: normal;
     font-s: normal;
 }
+
 @font-face {
     font-family: Averta-Bold;
     src: url('/static/fonts/Averta\ Bold.otf') format('otf'), url('/static/fonts/Averta\ Bold.ttf') format('ttf'), url('/static/fonts/Averta\ Bold.woff') format('woff');
     font-weight: normal;
     font-s: normal;
 }
+
 @font-face {
     font-family: GTSectraDisplayTrial-Super;
     src: url('/static/fonts/GT-Sectra-Display-Trial-Super.otf') format('otf'), url('/static/fonts/GT-Sectra-Display-Trial-Super.ttf') format('ttf'), url('/static/fonts/GT-Sectra-Display-Trial-Super.woff') format('woff');
@@ -113,8 +115,7 @@ h5 {
     line-height: 1.5;
     letter-spacing: normal;
     color: var(--mango);
-  }
-
+}
 
 p {
     font-family: Averta;
@@ -146,4 +147,63 @@ p {
 .btn:hover {
     background-color: var(--dark-blue-grey);
     color: white;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 45px;
+        font-weight: 900;
+        line-height: 1.33;
+        letter-spacing: normal;
+        color: var(--dark-blue-grey);
+    }
+    h2 {
+        font-size: 30px;
+        font-weight: normal;
+        font-style: normal;
+        font-stretch: normal;
+        line-height: 1.9;
+        letter-spacing: normal;
+        text-align: center;
+        color: var(--mango);
+    }
+    h3 {
+        font-size: 25px;
+        font-weight: bold;
+        font-style: normal;
+        font-stretch: normal;
+        line-height: 1.4;
+        letter-spacing: normal;
+        text-align: center;
+        color: var(--dark-blue-grey);
+    }
+    h4 {
+        font-size: 15px;
+        font-weight: bold;
+        font-style: normal;
+        font-stretch: normal;
+        line-height: normal;
+        letter-spacing: 4.73px;
+        text-align: center;
+        color: var(--pastel-red);
+    }
+    h6 {
+        font-size: 25px;
+        font-weight: normal;
+        font-style: normal;
+        font-stretch: normal;
+        line-height: 1.6;
+        letter-spacing: normal;
+        text-align: center;
+        color: var(--off-white);
+    }
+    p {
+        font-size: 17px;
+        font-weight: normal;
+        font-style: normal;
+        font-stretch: normal;
+        line-height: 1.29;
+        letter-spacing: normal;
+        color: var(--dark-grey);
+    }
 }
