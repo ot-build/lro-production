@@ -13,46 +13,9 @@ export default class Slider extends Component {
       content: [],
       translateValue: 0,
       currentIndex: 0,
-      doc: []
+      doc: [],
+      isOpen: false,
     }
-  }
-
-  goToZero = () => {
-    this.setState({
-      currentIndex: 0,
-      translateValue: 0
-    })
-  }
-  goToOne = () => {
-    this.setState({
-      currentIndex: 1,
-      translateValue: -this.slideWidth()
-    })
-  }
-  goToTwo = () => {
-    this.setState({
-      currentIndex: 2,
-      translateValue: -2 * this.slideWidth()
-    })
-  }
-  goToThree = () => {
-    this.setState({
-      currentIndex: 3,
-      translateValue: -3 * this.slideWidth()
-    })
-  }
-
-  goToFour = () => {
-    this.setState({
-      currentIndex: 4,
-      translateValue: -4 * this.slideWidth()
-    })
-  }
-  goToFive = () => {
-    this.setState({
-      currentIndex: 5,
-      translateValue: -5 * this.slideWidth()
-    })
   }
 
   goToPrevious = () => {
@@ -63,6 +26,7 @@ export default class Slider extends Component {
       currentIndex: prevState.currentIndex - 1,
       translateValue: prevState.translateValue + this.slideWidth()
     }))
+    this.setState({ isOpen: !this.state.isOpen })
   }
 
   goToNext = () => {
@@ -106,11 +70,11 @@ export default class Slider extends Component {
     // })
     const content = [
       {
-        image: '/static/images/HomePage/Section6/monture1.png',
+        image: '/static/images/HomePage/Section6/Homepage_section6_img_5erwan1.png',
         marque: 'Mykita'
       },
       {
-        image: '/static/images/HomePage/Section6/monture2.png',
+        image: '/static/images/HomePage/Section6/Homepage_section6_img_5erwan2.png',
         marque: 'Théo'
       },
     ]
@@ -124,19 +88,14 @@ export default class Slider extends Component {
         <TextSliderWrapper
           style={{
             transform: `translateX(${this.state.translateValue}px)`,
-            transition: 'transform ease-out 0.4s'
+            transition: 'transform ease-out 0s'
           }}>
           {
             this.state.content.map((oneContent, i) => (
               <Slide key={i} content={oneContent}
                 displayMobile={this.state.displayMobile}
                 currentIndex={this.state.currentIndex}
-                goToOne={this.goToOne}
-                goToTwo={this.goToTwo}
-                goToThree={this.goToThree}
-                goToZero={this.goToZero}
-                goToFour={this.goToFour}
-                goToFive={this.goToFive}
+                isOpen={this.state.isOpen}
               />
             ))
           }

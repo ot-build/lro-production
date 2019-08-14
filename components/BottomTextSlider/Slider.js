@@ -126,7 +126,7 @@ export default class Slider extends Component {
             .bottom-text-slide {
               position: relative;
               display: inline-block;
-              width: 100%;
+              width: 100vw;
               position: relative;
               margin-bottom: -5px;
             }                                                                                                                                                                                      
@@ -141,10 +141,10 @@ export default class Slider extends Component {
 const TextSlider = styled.div`
   position: relative;
   width: 100%;
-  margin: 0 auto;
   white-space: nowrap;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   z-index: 2;
 `
 const TextSliderWrapper = styled.div`

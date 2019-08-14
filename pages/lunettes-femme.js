@@ -127,18 +127,12 @@ class PageLunettes extends React.Component {
 
         const response = await API.query(Prismic.Predicates.at('document.type', 'page_lunettes'));
 
-        const LayoutImage = response.results[0].data.layout_image && response.results[0].data.layout_image;
-        const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
-        const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
         const MetaTitle = await response.results[0].data.title && response.results[0].data.title[0].text;
         const MetaDescription = await response.results[0].data.meta_description && response.results[0].data.meta_description[0].text;
         const SocialCardData = await response.results[0].data.body1 && response.results[0].data.body1[0].primary;
 
         const Section1Data = await response.results[0].data.body[0].items;
         return {
-            LayoutImage,
-            LayoutTitle,
-            LayoutSubtitle,
             MetaTitle,
             MetaDescription,
             SocialCardData,
@@ -786,6 +780,8 @@ class PageLunettes extends React.Component {
                     bannerSub={Section1Data[1].banner_subtitle[0].text}
                     bannerTitle={Section1Data[1].banner_title[0].text}
                     bannerImage={Section1Data[1].layout_banner}
+                    bannerImageLeft={Section1Data[1].layout_banner_left}
+                    titleBorder={Section1Data[1].layout_title_border.url}
 
                     title={MetaTitle}
                     description={MetaDescription}

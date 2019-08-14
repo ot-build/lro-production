@@ -20,18 +20,15 @@ class Section6 extends Component {
         return (
             <Section>
                 <Wrapper>
-
                     <TitleContainer>
                         <Subtitle>Une Équipe de</Subtitle>
                         <UnderlinedTitle>CHOC</UnderlinedTitle>
                     </TitleContainer>
-
-
                     <BottomContainer>
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou1: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou1: false })}
-                            style={{ marginLeft: "0", zIndex: "4" }}>
+                        >
                             <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou1}
                                 src='/static/images/HomePage/Section6/Homepage_section6_img_1davy.png' />
@@ -40,7 +37,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou2: false })}
-                            style={{ marginLeft: "-20%", zIndex: "3" }}>
+                        >
                             <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou2}
                                 src='/static/images/HomePage/Section6/Homepage_section6_img_2alice.png' />
@@ -49,7 +46,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou3: false })}
-                            style={{ marginLeft: "-20%", zIndex: "3" }}>
+                        >
                             <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou3}
                                 src='/static/images/HomePage/Section6/Homepage_section6_img_3jeanfranck.png' />
@@ -58,7 +55,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou4: false })}
-                            style={{ marginLeft: "-12%" }}>
+                        >
                             <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou4}
                                 src='/static/images/HomePage/Section6/Homepage_section6_img_4philippe.png' />
@@ -67,22 +64,21 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou5: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou5: false })}
-                            style={{ marginLeft: "-10%", zIndex: "6" }}>
+                        >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou5: true })}
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou5} >
                                 <AnimationSlider />
                             </AnimationSliderContainer>
-                            <ImageAsset
+                            {/* <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou5}
-                                src='/static/images/HomePage/Section6/Homepage_section6_img_5erwan.png' />
-
+                                src='/static/images/HomePage/Section6/Homepage_section6_img_5erwan.png' /> */}
                         </ImageContainer>
 
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou6: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou6: false })}
-                            style={{ marginLeft: "-10%" }}>
+                        >
                             <ImageAsset
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou6}
                                 src='/static/images/HomePage/Section6/Homepage_section6_img_6elodie.png' />
@@ -151,6 +147,7 @@ border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wo
 const BottomContainer = styled.div`
 width: 100%;
 display: flex;
+justify-content: space-evenly;
 `
 
 const ImageContainer = styled.div`
@@ -162,17 +159,16 @@ padding-top: 100px;
 `
 
 const ImageAsset = styled.img`
+width: 100%;
 opacity: ${props => props.shineAll || props.shineYou ? 1 : 0.05};
 transition: all ease 0.5s;
 margin: 0;
 display: block;
 `
 const AnimationSliderContainer = styled.div`
-position: absolute;
-top: 0;
 width: 100%;
 overflow: hidden;
-opacity: ${props => props.shineYou ? 1 : 0};
+opacity: ${props => props.shineAll || props.shineYou ? 1 : 0};
 transition: all ease 0.5s;
 
 `

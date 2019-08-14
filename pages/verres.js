@@ -82,6 +82,8 @@ class Verres extends Component {
         const API = await Prismic.api(apiEndpoint);
         const response = await API.query(Prismic.Predicates.at('document.type', 'page_verres'));
 
+        const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+        const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
         const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
@@ -93,6 +95,8 @@ class Verres extends Component {
         const Section1Data = await response.results[0].data.body[0].primary;
         const Section2Data = await response.results[0].data.body[1];
         return {
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -111,7 +115,7 @@ class Verres extends Component {
     render() {
         const { Section1Data, Section2Data } = this.props;
 
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
 
 
         const { Progressifs, Unifocaux, Solaires, Traitements } = this.props;
@@ -139,6 +143,8 @@ class Verres extends Component {
                     bannerSub={LayoutSubtitle}
                     bannerTitle={LayoutTitle}
                     bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}

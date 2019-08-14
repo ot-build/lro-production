@@ -42,7 +42,8 @@ class PrismicBlog extends Component {
         const API2 = await Prismic.api(apiEndpoint2);
         const response2 = await API2.query(Prismic.Predicates.at('document.type', 'blog_page'));
 
-
+        const TitleBorder = response2.results[0].data.title_border && response2.results[0].data.title_border;
+        const LayoutImageLeft = response2.results[0].data.layout_image_left && response2.results[0].data.layout_image_left;
         const LayoutImage = await response2.results[0].data.layout_image && response2.results[0].data.layout_image;
         const LayoutTitle = await response2.results[0].data.layout_title && response2.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response2.results[0].data.layout_subtitle && response2.results[0].data.layout_subtitle[0].text;
@@ -53,6 +54,8 @@ class PrismicBlog extends Component {
 
         const doc = await response.results
         return {
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -67,7 +70,7 @@ class PrismicBlog extends Component {
 
     render() {
         const { doc } = this.props;
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
 
         console.log("blog doc:", doc)
         var articleList;
@@ -92,9 +95,13 @@ class PrismicBlog extends Component {
         return (
 
             <React.Fragment>
-                <Layout bannerSub={LayoutSubtitle}
+                <Layout
+                    bannerSub={LayoutSubtitle}
                     bannerTitle={LayoutTitle}
                     bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
+
                     title={MetaTitle}
                     description={MetaDescription}
                     ogTitle={SocialCardData.og_title && SocialCardData.og_title[0].text}

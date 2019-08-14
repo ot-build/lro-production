@@ -41,7 +41,7 @@ class Layout extends Component {
       backdrop = <Backdrop click={this.backdropClickHandler} />
       slideDrawer = <SlideDrawer show={this.state.slideDrawerOpen} click={this.backdropClickHandler} />;
     }
-    const { children, title, description, bannerImage, bannerTitle, bannerSub, white, home, ogTitle, ogDescription, ogUrl, ogImage } = this.props;
+    const { children, title, description, bannerImage, titleBorder, bannerImageLeft, bannerTitle, bannerSub, white, home, ogTitle, ogDescription, ogUrl, ogImage } = this.props;
     return (
       <React.Fragment>
 
@@ -66,7 +66,8 @@ class Layout extends Component {
           </div>
         </header>
         <div className="header-banner-container" >
-          <img src={bannerImage ? this.state.displayMobile && bannerImage.mobile ? bannerImage.mobile.url : bannerImage.url : ""} alt={bannerImage ? bannerImage.alt : "banner image"} />
+          <img className="banner-img-right" src={bannerImage ? this.state.displayMobile && bannerImage.mobile ? bannerImage.mobile.url : bannerImage.url : ""} alt={bannerImage ? bannerImage.alt : "banner image"} />
+          <img className="banner-img-left" src={bannerImageLeft ? this.state.displayMobile && bannerImageLeft.mobile ? bannerImageLeft.mobile.url : bannerImageLeft.url : ""} alt={bannerImageLeft ? bannerImageLeft.alt : "banner image"} />
           <div className="header-title-container">
             <h4>{bannerSub}</h4>
             <h1>{bannerTitle}</h1>
@@ -125,28 +126,38 @@ class Layout extends Component {
               width: 100vw;
               z-index: 2;
               transition: all 0.5s;
-              background-color: transparent;                       
+              background-color: #f2f2ed;
             }
 
             .header-wrapper{
               width: 100%;
               margin: 0;
+              background-color: #f2f2ed;
             }
                     
             .header-banner-container{
               display: ${ home ? 'none' : 'block'};
-              height: 350px;
-              background-image: url('/static/images/Banner_all_pages.png');
-              background-color: ${ white ? 'white' : '#fef2e7'};
+              height: 430px;
+              background-color: ${ white ? 'white' : '#f2f2ed'};
               background-position: cover;
               background-size: cover;
               width: 100vw;
               position: relative;
             }
 
-            .header-banner-container img{
+            .header-banner-container .banner-img-right{
               position: absolute;
               right: 0;
+              top: 0;
+              width: 484px;
+            }
+
+            .header-banner-container .banner-img-left{
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 264px;
+              height: 430px;
             }
             
             .header-title-container{
@@ -170,7 +181,7 @@ class Layout extends Component {
               text-align: center;
               color: var(--dark-blue-grey);
               border-bottom: 40px solid;
-              border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
+              border-image: url(${titleBorder ? titleBorder : '/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg'}) 40;
             }
 
             .header-title-container h4{

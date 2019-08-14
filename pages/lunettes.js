@@ -31,7 +31,9 @@ class LunettesPage extends Component {
         const API = await Prismic.api(apiEndpoint);
 
         const response = await API.query(Prismic.Predicates.at('document.type', 'page_lunettes'));
-        
+
+        const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+        const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = response.results[0].data.layout_image && response.results[0].data.layout_image;
         const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
@@ -41,6 +43,8 @@ class LunettesPage extends Component {
 
         const Section1Data = await response.results[0].data.body[0].items;
         return {
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -54,13 +58,15 @@ class LunettesPage extends Component {
 
     render() {
         const { Section1Data } = this.props;
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage,  LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         return (
             <React.Fragment>
                 <Layout
                     bannerSub={LayoutSubtitle}
                     bannerTitle={LayoutTitle}
                     bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}
@@ -143,6 +149,7 @@ justify-content: space-evenly;
 `
 const ImageContainer = styled.div`
 height: 591px;
+width: 397px;
 margin-bottom: 100px;
 display: flex;
 flex-direction: column;
@@ -172,6 +179,8 @@ border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wo
 `
 const Image = styled.img`
 margin-top: -150px;
+width: 100%;
+height: 100%;
 opacity: ${props => props.shineAll || props.shineYou ? 1 : 0.2};
 transition: all ease 0.3s;
 `

@@ -33,7 +33,7 @@ class MarquesDetails extends React.Component {
         return (
 
             <React.Fragment>
-                <Layout white title="La Rochelle Optique"
+                <Layout title="La Rochelle Optique"
                     description="Site web moderne d'un opticien d'excellence"
                     bannerTitle={data[0].HeaderTitle}
                     bannerImage={data[0].FullWidthImage[0]}

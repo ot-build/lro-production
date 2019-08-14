@@ -13,7 +13,7 @@ class ImageSlide extends Component {
     return (
       <React.Fragment>
         <div className="bottom-text-slide">
-          <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.props.content.image} alt="slide" />
           <SlidePositionContainer>
             <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>

@@ -39,12 +39,10 @@ justify-content: center;
 align-items: center;
 `
 const BlocRight = styled.div`
-margin-left: 5%;
 width: 45%;
 display: flex;
 flex-direction: column;
 justify-content: center;
-/* align-items: center; */
 `
 
 const Title = styled.h2`
@@ -69,5 +67,7 @@ color: var(--dark-grey);
 
 
 const Image = styled.img`
+width: 476px;
+height: 635px;
 z-index: ${props => props.zindex ? props.zindex : 0}
 `

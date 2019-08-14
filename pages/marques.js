@@ -52,6 +52,9 @@ class Marques extends Component {
         const Section2Data = await response.results[0] && response.results[0].data.body[1];
         const Section3Data = await response.results[0] && response.results[0].data.body[2];
 
+
+        const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+        const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
         const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
@@ -68,6 +71,8 @@ class Marques extends Component {
             AllMarques,
             SelectionMarques,
 
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -80,7 +85,7 @@ class Marques extends Component {
 
     render() {
 
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         const { Section1Data, Section2Data, Section3Data } = this.props
 
         const { SelectionMarques, AllMarques } = this.props;
@@ -103,6 +108,8 @@ class Marques extends Component {
                     bannerSub={LayoutSubtitle}
                     bannerTitle={LayoutTitle}
                     bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}

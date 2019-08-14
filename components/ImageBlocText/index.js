@@ -38,13 +38,14 @@ align-items: center;
 }
 `
 const BlocLeft = styled.div`
-width: 40%;
+/* width: 40%; */
 display: flex;
 justify-content: center;
 align-items: center;
 `
 const BlocRight = styled.div`
-width: 60%;
+/* width: 45%; */
+margin-left: 5%;
 display: flex;
 flex-direction: column;
 justify-content: center;
@@ -60,7 +61,7 @@ color: var(--dark-grey);
 }
 `
 const Paragraph = styled.p`
-width: 60%;
+width: 90%;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: var(--dark-grey);
 `
@@ -68,5 +69,7 @@ color: var(--dark-grey);
 const LinkButton = styled.div``
 
 const Image = styled.img`
+width: 769px;
+height: 514px;
 z-index: ${props => props.zindex ? props.zindex : 0}
 `

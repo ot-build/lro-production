@@ -140,7 +140,7 @@ export default class Slider extends Component {
 
 const TextSlider = styled.div`
   position: relative;
-  width: 100%;
+  width: 100vw;
   margin: 0 auto;                                    
   overflow: hidden;
   white-space: nowrap;

@@ -781,6 +781,8 @@ class PageLunettes extends React.Component {
                     bannerSub={Section1Data[0].banner_subtitle[0].text}
                     bannerTitle={Section1Data[0].banner_title[0].text}
                     bannerImage={Section1Data[0].layout_banner}
+                    bannerImageLeft={Section1Data[0].layout_banner_left}
+                    titleBorder={Section1Data[0].layout_title_border.url}
 
                     title={MetaTitle}
                     description={MetaDescription}

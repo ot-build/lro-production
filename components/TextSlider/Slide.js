@@ -11,7 +11,7 @@ class ImageSlide extends Component {
     return (
       <React.Fragment>
         <div className="text-slide">
-          <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.props.content.image} alt="slide" />
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>

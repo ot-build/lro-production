@@ -6,10 +6,10 @@ import styled from "styled-components"
 
 const Navbar = posed.nav({
   open: {
-    delayChildren: 500,
-    staggerChildren: 100
+    delayChildren: 1000,
+    staggerChildren: 100,
   },
-  closed: { delay: 100 }
+  closed: {dellay: 300 }
 });
 const Item = posed.li({
   open: { opacity: 1 },
@@ -24,7 +24,7 @@ class Navigation extends Component {
   }
 
   componentDidMount() {
-    setTimeout(this.animate, 500);
+    setTimeout(this.animate, 100);
   }
 
   animate = () => this.setState({ isOpen: !this.state.isOpen });
@@ -82,12 +82,13 @@ export default Navigation;
 
 const MyNav = styled(Navbar)`
   width: 90%;
-  margin: 0 5%;
+  padding: 0 5%;
   height: 174px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   transition: all 0.7s;
+  background-color: white;
   @media (max-width: 768px){
     display: none;
   }

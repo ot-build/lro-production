@@ -3,7 +3,7 @@ import Layout from "Components/Layout"
 import Prismic from 'prismic-javascript';
 import styled from "styled-components";
 import BlocText from "Components/TitleTextButton"
-import ImageBlocText from "Components/ImageBlocText"
+import ImageBlocText from "Components/ImageBlocTextServices"
 import UnderlinedBlocText from "Components/UnderlinedTitleTextButton"
 import Plx from 'react-plx';
 
@@ -66,6 +66,9 @@ class Services extends Component {
         const Section2Data = await response.results[0] && response.results[0].data.body[1];
         const Section3Data = await response.results[0] && response.results[0].data.body[2];
 
+
+        const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+        const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
         const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
@@ -79,6 +82,8 @@ class Services extends Component {
             Section2Data,
             Section3Data,
 
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -91,16 +96,18 @@ class Services extends Component {
 
     render() {
 
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         const { Section1Data, Section2Data, Section3Data } = this.props
 
         return (
 
             <React.Fragment>
                 <Layout
-                    bannerSub={LayoutSubtitle}
-                    bannerTitle={LayoutTitle}
-                    bannerImage={LayoutImage}
+                     bannerSub={LayoutSubtitle}
+                     bannerTitle={LayoutTitle}
+                     bannerImage={LayoutImage}
+                     bannerImageLeft={LayoutImageLeft}
+                     titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}
@@ -221,7 +228,7 @@ align-items: center;
 const Section2 = styled.section`
 position: relative;
 width: 100%;
-padding-top: 10%;
+padding: 10% 0;
 display: flex;
 justify-content: space-around;
 align-items: center;

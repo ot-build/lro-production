@@ -5,6 +5,7 @@ import styled from "styled-components";
 import BlocText from "Components/TitleTextButton"
 import Slider from "Components/BottomTextSlider/Slider"
 import ImageBlocText from "Components/ImageBlocText55"
+import ImageBlocText1 from "Components/ImageBlocText"
 import GreenSection from "Components/HomePage/Sections/Section2"
 import UnderlinedBlocText from "Components/UnderlinedTitleTextButton"
 
@@ -30,6 +31,9 @@ class Maison extends Component {
         const Section6Data = await response.results[0] && response.results[0].data.body[5];
         const Section7Data = await response.results[0] && response.results[0].data.body[6];
 
+
+        const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+        const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
         const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
@@ -47,6 +51,8 @@ class Maison extends Component {
             Section6Data,
             Section7Data,
 
+            TitleBorder,
+            LayoutImageLeft,
             LayoutImage,
             LayoutTitle,
             LayoutSubtitle,
@@ -60,7 +66,7 @@ class Maison extends Component {
 
     render() {
 
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         const { Section1Data, Section2Data, Section3Data, Section4Data, Section5Data, Section6Data, Section7Data } = this.props
 
         return (
@@ -70,6 +76,8 @@ class Maison extends Component {
                     bannerSub={LayoutSubtitle}
                     bannerTitle={LayoutTitle}
                     bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}
@@ -91,7 +99,7 @@ class Maison extends Component {
                             <Slider data={Section2Data} />
 
                             <Section3>
-                                <ImageBlocText
+                                <ImageBlocText1
                                     zindex="0"
                                     image={Section3Data.primary.section3_image.url}
                                     title={Section3Data.primary.section3_title[0].text}

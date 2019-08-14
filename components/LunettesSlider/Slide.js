@@ -1,6 +1,13 @@
 import React, { Component } from 'react';
 import styled from "styled-components"
-import Link from "next/link"
+import posed from 'react-pose';
+import Link from "next/link";
+
+
+const Item = posed.p({
+  open: { y: 0 },
+  closed: { y: "-100%" }
+});
 
 class ImageSlide extends Component {
   constructor(props) {
@@ -9,16 +16,18 @@ class ImageSlide extends Component {
     };
   }
 
+
   render() {
+    const { isOpen } = this.props;
+
     return (
       <React.Fragment>
         <div className="lunettes-slide">
           <SlideTitle>
-            <Title>Erwan avec ses</Title>
+            <Title >Erwan avec ses</Title>
             <Paragraph>{this.props.content.marque}</Paragraph>
           </SlideTitle>
-          {/* <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" /> */}
-
+          <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" />
         </div>
       </React.Fragment>
     )
@@ -47,7 +56,7 @@ text-align: center;
 color: var(--mango);
 `
 
-const Paragraph = styled.p`
+const Paragraph = styled(Item)`
 width: 50%;
 font-family: Averta;
 font-size: 17px;

@@ -8,8 +8,8 @@ import Link from "next/link"
 
 const AnimatedTitleContainer = posed.div({
     open: {
-        delayChildren: 500,
-        staggerChildren: 100
+        delayChildren: 1000,
+        staggerChildren: 200
     },
     closed: { delay: 300 }
 });
@@ -26,7 +26,7 @@ const AnimatedSubtitle = posed.h4({
 
 const AnimatedLinkContainer = posed.div({
     open: { y: '0%', opacity: 1 },
-    closed: { y: '100%', opacity: 0 }
+    closed: { y: '-100%', opacity: 0 }
 });
 
 
@@ -258,7 +258,8 @@ opacity: 0;
 `
 
 const ImageMonture = styled.img`
-width: 100%;
+width: 774px;
+height: 248px;
 `
 const LeftTree = styled.img`
 `
