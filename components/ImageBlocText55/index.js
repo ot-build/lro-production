@@ -29,7 +29,7 @@ display: flex;
 justify-content: center;
 align-items: center;
 @media (max-width: 768px){
-    width: 90%;
+    flex-direction: column;
 }
 `
 const BlocLeft = styled.div`
@@ -37,12 +37,18 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+    width: 90%;
+}
 `
 const BlocRight = styled.div`
 width: 45%;
 display: flex;
 flex-direction: column;
 justify-content: center;
+@media (max-width: 768px){
+    width: 90%;
+}
 `
 
 const Title = styled.h2`
@@ -57,12 +63,16 @@ text-align: left;
 color: ${props => props.titleColor ? props.titleColor : "var(--dark-blue-grey)"} ;
 @media (max-width: 768px){
     line-height: 1.2;
+    width: 90%;
 }
 `
 const Paragraph = styled.p`
 width: 90%;
 text-align: left;
 color: var(--dark-grey);
+@media (max-width: 768px){
+    width: 90%;
+}
 `
 
 

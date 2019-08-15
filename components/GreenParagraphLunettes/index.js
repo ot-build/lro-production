@@ -65,19 +65,28 @@ display: flex;
 justify-content: center;
 align-items: center;
 @media (max-width: 768px){
-    width: 90%;
+    width: 100%;
+    flex-direction: column;
 }
 `
 const BlocLeft = styled.div`
 width: 40%;
+@media (max-width: 768px){
+    width: 100%;
+}
 `
 const BlocRight = styled.div`
 width: 60%;
 position: relative;
-/* margin-left: 5%; */
 padding-left: 20%;
 display: flex;
 flex-direction: column;
+@media (max-width: 768px){
+    width: 100%;
+    justify-content: center;
+    padding-left: 5%;
+    padding-bottom: 10%;
+}
 `
 
 const Title = styled.h2`
@@ -86,16 +95,28 @@ margin-top: 0;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: #ffffff;
 @media (max-width: 768px){
-    line-height: 1.2;
+font-size: 40px;
+margin: 10%;
+line-height: 1.2;
+width: 80%;
 }
 `
 const Paragraph = styled.p`
 width: 60%;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: var(--dark-grey);
+@media (max-width: 768px){
+/* margin: 10%; */
+/* width: 80%; */
+}
 `
 
 const LinkButton = styled.div`
+@media (max-width: 768px){
+margin: 10%;
+margin-top: 0%;
+width: 80%;
+}
 `
 
 const LinkButtonA = styled.a`
@@ -126,4 +147,5 @@ width: 100%;
 height: 100%;
 `
 const YellowImage = styled.img`
+width: 150px;
 `

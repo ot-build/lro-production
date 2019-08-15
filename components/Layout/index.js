@@ -231,33 +231,42 @@ class Layout extends Component {
 
               .header-title-container{
                 position: absolute;
-                top: 22%;
-                left: 10%;
+                top: 30%;
                 margin-left: 0%;
                 justify-content: flex-start;
                 padding-top: 0%;
               }
-              .header-title-container h3{
-                margin-bottom: 0;
-              }
+
               .header-banner-container{
-                height: 430px;
-              background-image: url('/static/images/layout_banner_mobile_transparent.png');
-              overflow: hidden;
+              height: 475px;
               }
-              .header-banner-container img{
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                height: 270px;
-              }
-             
+
+
+            .header-banner-container .banner-img-right{
+              display: none;
+              position: absolute;
+              right: 0;
+              bottom: 0;
+              top: auto;
+              width: 375px;
+            }
+
+            .header-banner-container .banner-img-left{
+              position: absolute;
+              left: 0;
+              top: auto;
+              bottom: 10%;
+              width: 90px;
+              height: auto;
+            }
+
+
               .header-title-container h1{
                 font-size: 45px;                
               }
   
-              .header-title-container h3{
-                font-size: 20px;                
+              .header-title-container h4{
+                font-size: 15px;                
               }
               }
 

@@ -58,7 +58,7 @@ class LunettesPage extends Component {
 
     render() {
         const { Section1Data } = this.props;
-        const { TitleBorder, LayoutImageLeft, LayoutImage,  LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         return (
             <React.Fragment>
                 <Layout
@@ -84,7 +84,7 @@ class LunettesPage extends Component {
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou1: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou1: false })}>
-                                        <Image src={Section1Data[0].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou1}
+                                        <Image src={this.state.displayMobile ? Section1Data[0].image_mobile.url : Section1Data[0].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou1}
                                         />
                                         <ImageTitle shineText={this.state.shineYou1} >{Section1Data[0].title[0].text}</ImageTitle>
                                     </ImageContainer>
@@ -94,7 +94,7 @@ class LunettesPage extends Component {
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou2: false })}>
-                                        <Image src={Section1Data[1].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou2}
+                                        <Image src={this.state.displayMobile ? Section1Data[1].image_mobile.url : Section1Data[1].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou2}
                                         />
                                         <ImageTitle shineText={this.state.shineYou2}  >{Section1Data[1].title[0].text}</ImageTitle>
                                     </ImageContainer>
@@ -104,7 +104,7 @@ class LunettesPage extends Component {
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou3: false })} >
-                                        <Image src={Section1Data[2].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou3}
+                                        <Image src={this.state.displayMobile ? Section1Data[2].image_mobile.url : Section1Data[2].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou3}
                                         />
                                         <ImageTitle shineText={this.state.shineYou3}>{Section1Data[2].title[0].text}</ImageTitle>
                                     </ImageContainer>
@@ -143,8 +143,8 @@ display: flex;
 justify-content: space-evenly;
 @media (max-width: 768px){
     flex-direction: column;
-    margin-top: 10%;
-
+    justify-content: center;
+    align-items: center;
 }
 `
 const ImageContainer = styled.div`
@@ -158,7 +158,10 @@ align-items: center;
 cursor: pointer;
 position: relative;
 @media (max-width: 768px){
-    width: 100%;
+    width: 335px;
+    height: 275px;
+    margin-bottom: 5%;
+
 }
 `
 const ImageTitle = styled.h3`

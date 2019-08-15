@@ -8,12 +8,19 @@ import GreenBloc from "Components/GreenParagraphLunettes"
 
 class MarquesDetails extends React.Component {
     constructor(props) {
-        super(props)
-
+        super(props);
         this.state = {
-            playAnime: false,
+            displayMobile: false
         };
-        this.myLunettesDetailsInput = React.createRef()
+    }
+
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
 
     static async getInitialProps({ req, res, query }) {
@@ -56,7 +63,7 @@ class MarquesDetails extends React.Component {
                             </Section2>
 
                             <Section3>
-                                <Section3Image src={data[0].BannerImage[0].url} />
+                                <Section3Image src={this.state.displayMobile? data[0].BannerImageMobile[0].url : data[0].BannerImage[0].url} />
                                 <Section3TextWrapper>
                                     <Section3Title>{data[0].BannerHeadline}</Section3Title>
                                     <Section3Paragraph>{data[0].BannerParagraph}</Section3Paragraph>
@@ -112,6 +119,9 @@ const Section3 = styled.div`
 width: 100%;
 position: relative;
 padding-bottom: 10%;
+@media (max-width: 768px) {
+padding-bottom: 50%;
+}
 `
 
 const Section3Image = styled.img`
@@ -131,16 +141,30 @@ display: flex;
 flex-direction: column;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px) {
+padding: 0%;
+width: 90%;
+margin: 0% 5% 0 5%;
+bottom: 0;
+padding-bottom: 5%;
+}
 `
 
 const Section3Title = styled.h2`
 margin: 0;
 width: 100%;
 color: var(--mango);
+@media (max-width: 768px) {
+margin-top: 10%;
+}
 `
 const Section3Paragraph = styled.p`
 width: 60%;
 text-align: center;
 color: var(--dark-grey);
+@media (max-width: 768px) {
+width: 90%;
+bottom: 0;
+}
 `
 

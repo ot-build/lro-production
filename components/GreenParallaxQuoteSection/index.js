@@ -89,7 +89,28 @@ class GreenQuoteSection extends Component {
                         position: absolute;
                         bottom: 0;
                         right: 0;
-                    }                    
+                    }
+                    
+                    @media (max-width: 768px){
+                        .RedAsset {
+                            position: absolute;
+                            top: 0;
+                            right: 10px;
+                        }
+                        .BlueAsset{
+                            display: none;
+                            position: absolute;
+                            top: 0;
+                            right: 250px;
+                        }
+                        .YellowAsset{
+                            width: 25px;
+                            height: 16px;
+                            position: absolute;
+                            bottom: 10%;
+                            right: 20%;
+                        }
+                    }
                     `}
                 </style>
             </Section>
@@ -106,7 +127,9 @@ background-image: url('/static/images/MarquesDetails/Quote_banner.png') ;
 position: relative;
 overflow: visible;
 @media (max-width: 768px){
-  height: 570px;
+  height: auto;
+  background-size: cover;
+  padding-bottom: 10%;
 }
 `
 const Wrapper = styled.div`
@@ -128,11 +151,22 @@ font-stretch: normal;
 line-height: 1.33;
 letter-spacing: normal;
 color: #ffffff;
+@media (max-width: 768px){
+margin-left: 5%;
+width: 90%;
+font-size: 40px;
+margin-bottom: 0;
+}
 `
 const ImageAsset = styled.img``
 
 const QuoteLegend = styled.p`
 margin-left: 10%;
-  font-size: 31px;
-  color: var(--off-white);
+font-size: 31px;
+color: var(--off-white);
+@media (max-width: 768px){
+width: 90%;
+margin: 10% 5%;
+font-size: 21px;
+}
 `

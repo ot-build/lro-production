@@ -90,6 +90,8 @@ class Marques extends Component {
 
         const { SelectionMarques, AllMarques } = this.props;
 
+        // console.log("AllMarques",AllMarques)
+
         const marqueArray = SelectionMarques.map(oneMarque => {
             return (
                 <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
@@ -98,6 +100,26 @@ class Marques extends Component {
 
             )
         })
+
+        const MobileMarquesArray = SelectionMarques.map(oneMarque => {
+            return (
+                <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
+                    <MobileMarquesImage src={oneMarque.ImageSelection[0].url} alt="slide" />
+                </Link>
+
+            )
+        })
+
+        const MobileAllMarquesArray = AllMarques.map(oneMarque => {
+            return (
+                <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
+                    <MobileMarquesImage src={oneMarque.ImageMarqueThumbnailMobile[0].url} alt="slide" />
+                </Link>
+
+            )
+        })
+
+
 
         return (
 
@@ -124,24 +146,57 @@ class Marques extends Component {
 
                             <Section1>
                                 <Section1Title>{Section1Data.primary.section1_title[0].text}</Section1Title>
-                                <Section1CadreContainer>
-                                    {marqueArray}
-                                </Section1CadreContainer>
+
+                                {this.state.displayMobile ?
+                                    <MobileMarquesSlider>
+                                        {MobileMarquesArray}
+                                    </MobileMarquesSlider>
+                                    :
+                                    <Section1CadreContainer>
+                                        {marqueArray}
+                                    </Section1CadreContainer>
+                                }
+
                                 <Section1AllMArquesTitle onClick={() => { this.displayAll() }}>{Section1Data.primary.section1_button[0].text}</Section1AllMArquesTitle>
                             </Section1>
 
+
+
                             <Section2>
-                                <Wall1 rotate description={Section2Data.primary.section2_description1[0].text}
-                                    items={AllMarques}
-                                />
+                                {this.state.displayMobile ?
+                                    <MobileWrapper>
+                                        <MobileParagraph>
+                                            {Section2Data.primary.section2_description1[0].text}
+                                        </MobileParagraph>
+                                        <MobileMarquesSlider>
+                                            {MobileAllMarquesArray.slice(0, 7)}
+                                        </MobileMarquesSlider>
+                                    </MobileWrapper>
+
+                                    :
+                                    <Wall1 rotate description={Section2Data.primary.section2_description1[0].text}
+                                        items={AllMarques}
+                                    />
+                                }
                             </Section2>
 
                             <Section3>
-                                <Wall2 description={Section2Data.primary.section2_description2[0].text}
-                                    items={AllMarques}
-                                />
+                                {this.state.displayMobile ?
+                                    <MobileWrapper2>
+                                    <MobileParagraph>
+                                        {Section2Data.primary.section2_description2[0].text}
+                                    </MobileParagraph>
+                                    <MobileMarquesSlider>
+                                        {MobileAllMarquesArray.slice(7)}
+                                    </MobileMarquesSlider>
+                                </MobileWrapper2>
+                                    :
+                                    <Wall2 description={Section2Data.primary.section2_description2[0].text}
+                                        items={AllMarques}
+                                    />
+                                }
                             </Section3>
-                            
+
                             <Section4>
                                 <GreenBloc
                                     zindex="0"
@@ -239,4 +294,54 @@ width: 100%;
 `
 const Section4 = styled.div`
 width: 100%;
+`
+
+
+const MobileMarquesSlider = styled.section`
+@media (max-width: 768px){
+    /* margin-top: 10%; */
+    width: 90%;
+    padding-left: 10%;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    white-space: nowrap;
+    margin-left: 0%;
+    justify-content: flex-start;
+    padding-bottom: 10%;
+}
+    ::-webkit-scrollbar{
+        width: 3px;
+        height: 3px;
+      }
+    ::-webkit-scrollbar-thumb {
+        background: var(--dark-grey);
+    }
+`
+
+const MobileMarquesImage = styled.img`
+@media (max-width: 768px){
+    width: 65%;
+    padding-right: 7%;
+}
+`
+
+const MobileParagraph = styled.p`
+width: 80%;
+margin-left: 10%;
+font-family: GTSectraDisplayTrial-Super;
+font-size: 30px;
+font-weight: normal;
+font-style: normal;
+font-stretch: normal;
+line-height: 1.5;
+letter-spacing: normal;
+color: var(--dark-grey);
+`
+const MobileWrapper = styled.div`
+padding: 10% 0;
+`
+const MobileWrapper2 = styled.div`
+background-color: #f2f2ed;
+padding: 10% 0;
 `
