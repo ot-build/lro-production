@@ -105,8 +105,9 @@ class Section2 extends Component {
                                 right: 0px;                       
                             }
                             .YellowAsset {
-                                right: 0px;                       
-                            }
+                                right: 0px;
+                                width: 50px;                       
+                            }                            
                         }
                     `}
                 </style>

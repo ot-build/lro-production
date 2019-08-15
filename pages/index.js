@@ -97,7 +97,12 @@ class Index extends React.Component {
 
 
                     <Section5 data={Section5Data} />
-                    <Section6 />
+
+                    {displayMobile ?
+                        <div style={{ display: "none" }} ></div>
+                        :
+                        <Section6 />
+                    }
                     <Section7 data={Section7Data} />
                 </Layout>
             </React.Fragment>

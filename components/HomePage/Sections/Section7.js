@@ -35,8 +35,19 @@ class Section2 extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            displayMobile: false
         };
     }
+
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
+    }
+
     render() {
         const { data } = this.props;
         return (
@@ -52,7 +63,8 @@ class Section2 extends Component {
                     <Title>{data.primary.section7_title[0].text}</Title>
                     <Description>{data.primary.section7_description[0].text}</Description>
                     <Button><LinkButtonA href={`tel:${data.primary.section7_button[0].text}`}>{data.primary.section7_button[0].text}</LinkButtonA></Button>
-                    <MapImage src="/static/images/HomePage/Section7/Homepage_section7_img_contactmap.png" />
+                    <MapImage src={this.state.displayMobile ? data.primary.section7_image.mobile.url : data.primary.section7_image.url}
+                        alt={data.primary.section7_image.alt} />
                 </Wrapper>
                 <style jsx global>
                     {`
@@ -72,7 +84,12 @@ class Section2 extends Component {
                         position: absolute;
                         bottom: 0;
                         right: 50px;
-                    }                    
+                    }       
+                    @media (max-width: 768px){
+                        .Contact-YellowAsset {
+                           display: none;
+                        }  
+                    }             
                     `}
                 </style>
             </Section>
@@ -90,7 +107,7 @@ background-color: var(--dark-blue-grey);
 position: relative;
 overflow: visible;
 @media (max-width: 768px){
-  height: 570px;
+padding-bottom: 0;
 }
 `
 const Wrapper = styled.div`
@@ -101,6 +118,9 @@ flex-direction: column;
 justify-content: center;
 align-items: center;
 position: relative;
+@media (max-width: 768px){
+    justify-content: space-between;
+}
 `
 const ImageAsset = styled.img``
 
@@ -114,27 +134,35 @@ background-color: var(--dark-blue-grey);
 filter: blur(10px) brightness(95%);
 `
 
-const MapImage = styled.img``
+const MapImage = styled.img`
+@media (max-width: 768px){
+width: 100vw;
+}
+`
 
 const Title = styled.h2`
 margin-top: 10%;
 color: var(--off-white);
+@media (max-width: 768px){
+margin-top: 5%;
+}
 `
 const Description = styled.p`
 margin-bottom: 0;
 width: 45%;
 text-align: center;
 font-size: 31px;
-font-weight: normal;
-font-style: normal;
-font-stretch: normal;
-line-height: 1.29;
-letter-spacing: normal;
-text-align: center;
 color: var(--off-white);
+@media (max-width: 768px){
+font-size: 25px;
+width: 80%;
+}
 `
 const Button = styled.div`
 margin: 5% 0;
+@media (max-width: 768px){
+margin: 20%;
+}
 `
 const LinkButtonA = styled.a`
 text-decoration: none;

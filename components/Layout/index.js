@@ -279,6 +279,10 @@ width: 100vw;
 display: flex;
 flex-direction:column;
 align-items: center;
+@media (max-width: 768px){
+ height: auto;
+}
+
 `
 const FooterMain = styled.div`
 width: 70%;
@@ -288,18 +292,40 @@ background-color: #f2f2ed;
 display: flex;
 justify-content: space-between;
 align-items: center;
+@media (max-width: 768px){
+  height: 640px;
+  flex-direction: column;
+  width: 100%;
+justify-content: space-evenly;
+}
 `
 
 const LogoConatiner = styled.div`
 width: 40%;
+@media (max-width: 768px){
+  width: auto;
+  flex-wrap: wrap;
+}
 `
 
 const ListConatiner = styled.div`
 width: 60%;
 display: flex;
 justify-content: space-between;
+@media (max-width: 768px){
+width: auto;
+justify-content: flex-start;
+  flex-wrap: wrap;
+}
 `
-const List = styled.ul``
+const List = styled.ul`
+@media (max-width: 768px){
+  width: 45%;
+  padding: 0;
+  margin-left: 5%;
+}
+`
+
 const ListTitle = styled.p`
 margin-top: 0;
 font-family: Averta;
@@ -329,6 +355,12 @@ width: 70%;
 display: flex;
 justify-content: space-between;
 align-items: center;
+@media (max-width: 768px){
+flex-direction: column;
+height: 167px;
+justify-content: space-evenly;
+width: 80%;
+}
 
 `
 const BottomText = styled.p`
@@ -345,11 +377,19 @@ const BottomLogos = styled.div`
 display: flex;
 justify-content: space-between;
 width: 20%;
+@media (max-width: 768px){
+width: 60%;
+}
 `
 
 const ImageLogo = styled.img`
+display: none;
+@media (max-width: 768px){
+display: block;
 width: 70px;
 position: absolute;
 top: 20px;
 left: 20px;
+}
+
 `
