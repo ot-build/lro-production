@@ -80,7 +80,7 @@ class LunettesPage extends Component {
                         <PageWrapper>
 
                             <Section1>
-                                <Link prefetch href={this.state.displayMobile ? "/mobile-lunettes-homme" : "lunettes-homme"}>
+                                <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Homme"}` : `lunettes-genre?type=${"Homme"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou1: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou1: false })}>
@@ -90,7 +90,7 @@ class LunettesPage extends Component {
                                     </ImageContainer>
                                 </Link>
 
-                                <Link prefetch href={this.state.displayMobile ? "/mobile-lunettes-femme" : "lunettes-femme"}>
+                                <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Femme"}` : `lunettes-genre?type=${"Femme"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou2: false })}>
@@ -100,7 +100,7 @@ class LunettesPage extends Component {
                                     </ImageContainer>
                                 </Link>
 
-                                <Link prefetch href={this.state.displayMobile ? "/mobile-lunettes-enfant" : "lunettes-enfant"}>
+                                <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou3: false })} >

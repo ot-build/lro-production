@@ -1,12 +1,15 @@
 import 'isomorphic-fetch'
 import Link from "next/link"
 import Prismic from 'prismic-javascript';
+
+import { withRouter } from 'next/router'
+
+// import "../static/css/Lunettes.css"
 import Layout from "Components/Layout"
+
 import React from "react";
 import { connect } from "react-redux";
 import { fetchProducts, filterProduct, filtertag, filteredProductArray, reset } from "../store/actions/lunettes";
-import 'isomorphic-fetch'
-
 
 function mapStateToProps(state) {
     return {
@@ -68,7 +71,6 @@ function mapStateToProps(state) {
         Large: state.products.Large,
 
         products: state.products.items,
-
         filteredProductArray: state.products.filteredProductArray,
         loading: state.products.loading,
         error: state.products.error,
@@ -84,6 +86,8 @@ function mapStateToProps(state) {
 };
 
 
+
+
 class PageLunettes extends React.Component {
 
     constructor(props) {
@@ -92,35 +96,37 @@ class PageLunettes extends React.Component {
         this.state = {
             openFilter: [],
             products: props.initialProducts,
-            playEye: false,
-            currentEye: ""
+            mobileFilterOpen: false
         }
         this.openType = this.openType.bind(this);
         this.handleFliter = this.handleFliter.bind(this);
+        this.openMobileFilter = this.openMobileFilter.bind(this);
+        this.closeMobileFilter = this.closeMobileFilter.bind(this);
+
     }
 
-    playEye(e) {
-        this.setState({ playEye: true })
-        this.setState({ currentEye: e.target.id })
+    openMobileFilter() {
+        window.scrollTo(0, 0);
+        this.setState({ mobileFilterOpen: true })
     }
-    stopEye() {
-        this.setState({ playEye: false })
-        this.setState({ currentEye: "" })
 
+    closeMobileFilter() {
+        this.setState({ mobileFilterOpen: false })
     }
 
     componentDidMount() {
-        this.props.dispatch(fetchProducts("Femme"))
+        this.props.dispatch(fetchProducts(this.props.type))
             .then(() => {
                 this.handleFliter()
             })
     }
-
     static async getInitialProps({ req, res, query }) {
+        const type = query.type;
+
         const request = await fetch(`${process.env.API_URL}/lunettes`)
         const jrequest = await request.json()
         const initialProducts = await jrequest.filter(oneProduct => {
-            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == "Femme";
+            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == type;
         })
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
         const API = await Prismic.api(apiEndpoint);
@@ -136,14 +142,15 @@ class PageLunettes extends React.Component {
             MetaTitle,
             MetaDescription,
             SocialCardData,
+            type,
 
             Section1Data,
             initialProducts
         }
     }
-
     resetItems() {
-        this.props.dispatch(fetchProducts("Femme"))
+        window.scrollTo(0, 0);
+        this.props.dispatch(fetchProducts(this.props.type))
             .then(() => {
                 this.handleFliter()
             })
@@ -227,8 +234,6 @@ class PageLunettes extends React.Component {
                 return selectedTailleOptions.some(oneCat => oneProduct.Marque.includes(oneCat))
             })
         }
-
-
 
         this.props.dispatch(filteredProductArray(products))
         this.setState({ products })
@@ -345,14 +350,15 @@ class PageLunettes extends React.Component {
 
 
     render() {
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
 
+        const { MetaTitle, MetaDescription, SocialCardData } = this.props;
         const { Section1Data } = this.props;
 
         const { Optique, Solaire } = this.props;
-        const { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
-        const { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
 
+        const { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
+
+        const { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
 
         const { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
 
@@ -362,22 +368,31 @@ class PageLunettes extends React.Component {
 
         const { Xsmall, Small, Medium, Large } = this.props;
 
-        const { error, loading } = this.props;
 
+        const { error, loading } = this.props;
         const { products } = this.state;
+
+
+
+        // if (error) {
+        //     return <div>Error! {error.message}</div>;
+        // }
+
+        // if (loading) {
+        //     return <div>Loading...</div>;
+        // }
+
 
         const productList = products.map((oneProduct) => {
             return (
                 <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`}
-                    key={oneProduct._id} >
-                    <li ref={this.setRef}
-                        id={oneProduct._id}
-                    >
-                        <div className="product-list-item"
-                            id={oneProduct._id}
-                        >
+                    key={oneProduct._id}
+                // as={`/lunettes-details/${oneProduct._id}`}
+                >
+                    <li ref={this.setRef} id={oneProduct._id} >
+                        <div className="product-list-item" >
                             {oneProduct.Photo ?
-                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.Reference} /> :
+                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.id} /> :
                                 <img src="" alt={oneProduct.Reference} />
                             }
                             <h2>{oneProduct.Reference}</h2>
@@ -388,9 +403,6 @@ class PageLunettes extends React.Component {
             )
 
         });
-
-
-
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
@@ -516,7 +528,7 @@ class PageLunettes extends React.Component {
         const MarquesItems = Marques.map((oneItem) => {
             return (
                 <label key={oneItem.label} className={`dropdown-item ${this.filterClass(oneItem.name)}`}>
-                    <img className="drop-down-item-img"
+                    <img className="drop-down-item-img drop-down-item-img-marques"
                         src={`./static/images/AssetsFiltre/Marque/${oneItem.label}.png`}
                         alt={oneItem.shownlabel} />
                     <input
@@ -534,8 +546,8 @@ class PageLunettes extends React.Component {
         const MarquesItemsBottom = Marques.map((oneItem) => {
             return (
                 <label key={oneItem.label} style={{ display: oneItem.name ? "flex" : "none" }}
-                    className={`dropdown-item-bottom ${this.filterClass(oneItem.name)}`}>
-                    <img className="drop-down-item-img drop-down-item-img-marques"
+                    className={`dropdown-item-bottom  ${this.filterClass(oneItem.name)}`}>
+                    <img className="drop-down-item-img drop-down-item-img-marques "
                         src={`./static/images/AssetsFiltre/Marque/${oneItem.label}.png`}
                         alt={oneItem.shownlabel} />
                     <input
@@ -774,14 +786,15 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
 
 
+
         return (
             <React.Fragment>
-                <Layout
-                    bannerSub={Section1Data[1].banner_subtitle[0].text}
-                    bannerTitle={Section1Data[1].banner_title[0].text}
-                    bannerImage={Section1Data[1].layout_banner}
-                    bannerImageLeft={Section1Data[1].layout_banner_left}
-                    titleBorder={Section1Data[1].layout_title_border.url}
+                 <Layout
+                    bannerSub={this.props.type === "Homme" ? Section1Data[0].banner_subtitle[0].text : this.props.type === "Femme" ? Section1Data[1].banner_subtitle[0].text : Section1Data[2].banner_subtitle[0].text}
+                    bannerTitle={this.props.type === "Homme" ? Section1Data[0].banner_title[0].text : this.props.type === "Femme" ? Section1Data[1].banner_title[0].text : Section1Data[2].banner_title[0].text}
+                    bannerImage={this.props.type === "Homme" ? Section1Data[0].layout_banner : this.props.type === "Femme" ? Section1Data[1].layout_banner : Section1Data[2].layout_banner}
+                    bannerImageLeft={this.props.type === "Homme" ? Section1Data[0].layout_banner_left : this.props.type === "Femme" ? Section1Data[1].layout_banner_left : Section1Data[2].layout_banner_left}
+                    titleBorder={this.props.type === "Homme" ? Section1Data[0].layout_title_border.url : this.props.type === "Femme" ? Section1Data[1].layout_title_border.url : Section1Data[2].layout_title_border.url}
 
                     title={MetaTitle}
                     description={MetaDescription}
@@ -799,150 +812,137 @@ class PageLunettes extends React.Component {
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
+                        <div className="mobile-filter">
+                            <h4 onClick={this.openMobileFilter}  >filtrer les produits</h4>
+
+                            <div className="mobile-filter-sidedrawer" style={{ display: `${this.state.mobileFilterOpen ? 'block' : 'none'}` }} >
+                                <div className="mobile-filter-container">
+                                    <img className="close-filter-logo" src="static/images/close.svg" alt="close filtre" onClick={this.closeMobileFilter} />
 
 
-                        <div className="filter-list">
+                                    <div className="filter-list">
+                                        {/* ------------------------------open-dropdown-menu-bottom---------------------------------- */}
+                                        {/* ----------------------------------------------------------------------------------------- */}
+                                        {/* ----------------------------------------------------------------------------------------- */}
 
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openCategorie" ? "active-filter-item" : "filter-item"}   >
-                                    <p id="openCategorie" onClick={this.openType} >Catégorie</p>
-                                    {this.state.openFilter === "openCategorie" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openCategorie" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openCategorie" onClick={this.openType} />}
+                                        <div className="open-filter-container" >
+                                            <div className="open-dropdown-menu-bottom" >
+                                                {CategorieItemsBottom}
+                                                {StylesItemsBottom}
+                                                {MarquesItemsBottom}
+                                                {FormeItemsBottom}
+                                                {ColorsItemsBottom}
+                                                {MaterialItemsBottom}
+                                                {TailleItemsBottom}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openCategorie" ? "active-filter-item" : "filter-item"}   >
+                                                <p id="openCategorie" onClick={this.openType} >Catégorie</p>
+                                                {this.state.openFilter === "openCategorie" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openCategorie" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openCategorie" onClick={this.openType} />}
+
+                                            </div>
+                                            <div className={this.state.openFilter === "openCategorie" ? "open-dropdown-menu open-dropdown-menu-categorie" : "dropdown-menu"} >
+                                                {CategorieItems}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openStyle" ? "active-filter-item" : "filter-item"}   >
+                                                <p id="openStyle" onClick={this.openType} >Style</p>
+                                                {this.state.openFilter === "openStyle" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openStyle" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openStyle" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openStyle" ? "open-dropdown-menu" : "dropdown-menu"} >
+                                                {StylesItems}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openMarque" ? "active-filter-item" : "filter-item"}   >
+                                                <p id="openMarque" onClick={this.openType} >Marque</p>
+                                                {this.state.openFilter === "openMarque" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openMarque" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openMarque" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openMarque" ? "open-dropdown-menu open-dropdown-menu-marques" : "dropdown-menu"} >
+                                                {MarquesItems}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openForme" ? "active-filter-item" : "filter-item"}   >
+                                                <p id="openForme" onClick={this.openType} >Forme</p>
+                                                {this.state.openFilter === "openForme" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openForme" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openForme" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openForme" ? "open-dropdown-menu" : "dropdown-menu"} >
+                                                {FormeItems}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openCouleur" ? "active-filter-item" : "filter-item"}   >
+                                                <p id="openCouleur" onClick={this.openType} >Couleur</p>
+                                                {this.state.openFilter === "openCouleur" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openCouleur" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openCouleur" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openCouleur" ? "open-dropdown-menu open-dropdown-menu-colors" : "dropdown-menu"} >
+                                                {ColorsItems}
+                                            </div>
+                                        </div>
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openMaterial" ? "active-filter-item " : "filter-item"}   >
+                                                <p id="openMaterial" onClick={this.openType} >Matériau</p>
+                                                {this.state.openFilter === "openMaterial" ?
+                                                    <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openMaterial" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openMaterial" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openMaterial" ? "open-dropdown-menu" : "dropdown-menu"} >
+                                                {MaterialItems}
+                                            </div>
+                                        </div>
+
+
+                                        <div className="dropdown">
+                                            <div className={this.state.openFilter === "openTaille" ? "active-filter-item  active-filter-last-item " : "filter-item  filter-last-item"}   >
+                                                <p id="openTaille" onClick={this.openType} >Taille</p>
+                                                {this.state.openFilter === "openTaille" ?
+                                                    <img src="/static/images/triangle-jaune.png" alt="filter jaune arrow" id="openTaille" onClick={this.openType} /> :
+                                                    <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openTaille" onClick={this.openType} />}
+                                            </div>
+                                            <div className={this.state.openFilter === "openTaille" ? "open-dropdown-menu" : "dropdown-menu"} >
+                                                {TailleItems}
+                                            </div>
+                                        </div>
+
+                                        <h4 className="results-btn" onClick={this.closeMobileFilter} > Afficher les résultats <b>{this.props.filteredProductArray.length}</b>  </h4>
+                                        <p style={{ alignSelf: "center", marginTop: "5%" }} onClick={() => {
+                                            this.props.dispatch(reset());
+                                            this.resetItems();
+                                        }}>
+                                            Réinitialiser tous les filtres</p>
+                                    </div>
+
+
+
+                                    {/* ----------------------------------------------------------------------------------------- */}
+                                    {/* ----------------------------------------------------------------------------------------- */}
+                                    {/* ----------------------------------------------------------------------------------------- */}
+                                    {/* ----------------------------------------------------------------------------------------- */}
+                                    {/* ----------------------------------------------------------------------------------------- */}
+                                    {/* ----------------------------------------------------------------------------------------- */}
 
                                 </div>
                             </div>
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openStyle" ? "active-filter-item" : "filter-item"}   >
-                                    <p id="openStyle" onClick={this.openType} >Style</p>
-                                    {this.state.openFilter === "openStyle" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openStyle" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openStyle" onClick={this.openType} />}
-                                </div>
-                            </div>
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openMarque" ? "active-filter-item" : "filter-item"}   >
-                                    <p id="openMarque" onClick={this.openType} >Marque</p>
-                                    {this.state.openFilter === "openMarque" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openMarque" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openMarque" onClick={this.openType} />}
-                                </div>
-                            </div>
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openForme" ? "active-filter-item" : "filter-item"}   >
-                                    <p id="openForme" onClick={this.openType} >Forme</p>
-                                    {this.state.openFilter === "openForme" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openForme" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openForme" onClick={this.openType} />}
-                                </div>
-                            </div>
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openCouleur" ? "active-filter-item" : "filter-item"}   >
-                                    <p id="openCouleur" onClick={this.openType} >Couleur</p>
-                                    {this.state.openFilter === "openCouleur" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openCouleur" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openCouleur" onClick={this.openType} />}
-                                </div>
-                            </div>
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openMaterial" ? "active-filter-item " : "filter-item"}   >
-                                    <p id="openMaterial" onClick={this.openType} >Matériau</p>
-                                    {this.state.openFilter === "openMaterial" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openMaterial" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openMaterial" onClick={this.openType} />}
-                                </div>
-                            </div>
-
-
-                            <div className="dropdown">
-                                <div className={this.state.openFilter === "openTaille" ? "active-filter-item  active-filter-last-item " : "filter-item  filter-last-item"}   >
-                                    <p id="openTaille" onClick={this.openType} >Taille</p>
-                                    {this.state.openFilter === "openTaille" ?
-                                        <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openTaille" onClick={this.openType} /> :
-                                        <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openTaille" onClick={this.openType} />}
-                                </div>
-                            </div>
-
                         </div>
-
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-
-                        <div className="open-filter-container" >
-
-
-                            <div className={this.state.openFilter === "openCategorie" ? "open-dropdown-menu" : "dropdown-menu"} >
-                                {CategorieItems}
-                            </div>
-
-                            <div className={this.state.openFilter === "openStyle" ? "open-dropdown-menu" : "dropdown-menu"} >
-                                {StylesItems}
-                            </div>
-
-
-                            <div className={this.state.openFilter === "openMarque" ? "open-dropdown-menu open-dropdown-menu-marques" : "dropdown-menu"} >
-                                {MarquesItems}
-                            </div>
-
-                            <div className={this.state.openFilter === "openForme" ? "open-dropdown-menu" : "dropdown-menu"} >
-                                {FormeItems}
-                            </div>
-
-                            <div className={this.state.openFilter === "openCouleur" ? "open-dropdown-menu open-dropdown-menu-colors" : "dropdown-menu"} >
-                                {ColorsItems}
-                            </div>
-
-                            <div className={this.state.openFilter === "openMaterial" ? "open-dropdown-menu" : "dropdown-menu"} >
-                                {MaterialItems}
-                            </div>
-
-                            <div className={this.state.openFilter === "openTaille" ? "open-dropdown-menu" : "dropdown-menu"} >
-                                {TailleItems}
-                            </div>
-
-
-
-                        </div>
-
-
-                        {/* ------------------------------open-dropdown-menu-bottom---------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-                        {/* ----------------------------------------------------------------------------------------- */}
-
-
-                        <div className="open-filter-container" >
-                            <div className="open-dropdown-menu open-dropdown-menu-bottom" >
-                                {CategorieItemsBottom}
-                                {StylesItemsBottom}
-                                {MarquesItemsBottom}
-                                {FormeItemsBottom}
-                                {ColorsItemsBottom}
-                                {MaterialItemsBottom}
-                                {TailleItemsBottom}
-                                <p style={{
-                                    display: this.props.filteredProductArray.length === this.props.products.length ? 'none' : 'block',
-                                    marginBottom: "3.5%",
-                                    cursor: "pointer",
-                                    color: "var(--dark-grey)"
-                                }} onClick={() => {
-                                    this.props.dispatch(reset());
-                                    this.resetItems();
-                                }}>
-                                    Réinitialiser tous les filtres</p>
-                            </div>
-
-                        </div>
-
-
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
@@ -953,116 +953,89 @@ class PageLunettes extends React.Component {
                         </ul>
                     </div>
 
+
+
+
                     <style global jsx>
-                        {
-                            `
-                            /* ------------------------------------------------ */
-                            /* ------------------------------------------------ */
-                            /* ------------------------------------------------ */
-                            /* ---------------Products------------------------- */
-                            
-                            .product-list {
-                              width: 80vw;
-                              margin: 5% 10vw;
-                              display: flex;
-                              flex-wrap: wrap;
-                              justify-content: space-around;
-                              padding: 0;
-                              list-style-type: none;
-                            }
-                            
-                            .product-list li{
-                            width: 40%;
-                            }
-                            
-                            .product-list-item {
-                              box-sizing: border-box;
-                              padding: 5%;
-                              display: flex;
-                              flex-direction: column;
-                              justify-content: center;
-                              align-items: center;
-                              border: 2px solid transparent;
-                              cursor: pointer;
-                              position: relative;
-                            }
-                            
-                            .product-list-item h2 {
-                              margin-top: -25%;
-                              font-family: Averta;
-                              font-size: 20px;
-                              font-weight: normal;
-                              font-style: normal;
-                              font-stretch: normal;
-                              line-height: 2;
-                              letter-spacing: normal;
-                              text-align: center;
-                              color: var(--dark-grey);
-                              opacity: 0;
-                              position: relative;
-                            }
-                            .product-list-item h3 {
-                                margin-top: 0%;
-                                font-family: GTSectraDisplayTrial;
-                                font-size: 20px;
-                                font-weight: bold;
-                                font-style: normal;
-                                font-stretch: normal;
-                                line-height: normal;
-                                letter-spacing: 6.3px;
-                                text-align: center;
-                                color: var(--pastel-red);
-                                text-transform: uppercase;
-                                opacity: 0;
-                                position: relative;
-                              }
-                                                                                   
-                            .product-list-item img {
-                              width: 615px;
-                              height: 430px;
-                            }
-                                                        
-                            
-                            .product-list-item:hover h2, .product-list-item:hover h3 {
-                              opacity: 1;
-                            }
+                        {`
 
-                            .product-list-item:hover {
-                                background-color: #f2f2ed;
-                            }
-                                                       
-                            .no-result {
-                              margin: 100px 0;
-                              display: flex;
-                              justify-content: center;
-                              font-size: 25px;
-                            }
-                                   
-                    /* ------------------------------------------------ */
-                    /* ------------------------------------------------ */
-                    /* ------------------------------------------------ */
-                    /* ------------------------------------------------ */
-                    /* ------------------------------------------------ */
-                    /* -------------------- Filter ------------------------ */
+                        @media (max-width: 768px) {
 
-                    .filter-list {
-                      margin: 5% 0 2% 0;
-                      display: flex;
-                      justify-content: center;
-                      position: relative;
+                        // ---------------------------------------------------
+                        // ---------------------------------------------------                        
+                        // MOBILE PRODUCTS
+                        // ---------------------------------------------------
+                        // ---------------------------------------------------
+
+                        .product-list {
+                            width: 100vw;
+                            margin: 5% 0;
+                            display: flex;
+                            flex-direction: column;
+                            flex-wrap: wrap;
+                            justify-content: center;
+                            align-items: center;
+                            padding: 0;
+                            list-style-type: none;
+                          }
+                                                    
+                          .product-list-item h2 {
+                            margin-top: -15%;
+                            // margin-bottom: 10%;
+                            font-family: Averta;
+                            font-size: 17px;
+                            font-weight: normal;
+                            font-style: normal;
+                            font-stretch: normal;
+                            line-height: 1.43;
+                            letter-spacing: normal;
+                            text-align: center;
+                            color: var(--dark-grey);
+                            position: relative;
+                          }
+
+                          .product-list-item h3 {
+                            font-family: GTSectraDisplayTrial;
+                            font-size: 15px;
+                            font-weight: bold;
+                            font-style: normal;
+                            font-stretch: normal;
+                            line-height: normal;
+                            letter-spacing: 4.73px;
+                            text-align: center;
+                            color: var(--pastel-red);
+                            position: relative;
+                          }
+                                                    
+                          .product-list-item img {
+                            width: 375px;
+                            height: 262px;
+                          }
+
+                          .no-result {
+                            margin: 100px 0;
+                            display: flex;
+                            justify-content: center;
+                            font-size: 25px;
+                          }
+
+                        // ---------------------------------------------------
+                        // ---------------------------------------------------                        
+                        // MOBILE FILTER
+                        // ---------------------------------------------------
+                        // ---------------------------------------------------
+
+                    .mobile-filter {
+                    margin-top: 10%;
+                    display: flex;
+                    justify-content: center;
                     }
 
-                    .filter-item {
-                      height: 20px;
-                      padding-right: 40px;
-                      margin-left: 40px;
-                      border-right: solid 2px var(--mango);
-                      display: flex;
-                      align-items: center;
-                      cursor: pointer;
+                    .mobile-filter .menu-filter-logo {
+                    width: 20px;
                     }
 
-                    .filter-item p {            
+                    .mobile-filter h4{
                     font-family: Averta;
                     font-size: 16px;
                     font-weight: normal;
@@ -1073,68 +1046,55 @@ class PageLunettes extends React.Component {
                     text-align: center;
                     color: var(--dark-grey);
                     }
-
-                    .filter-last-item {
-                      border: none;
+                                        
+                    .mobile-filter-sidedrawer {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 200vh;
+                    background-color: white;
+                    z-index: 1200;
                     }
-
-                    .filter-item img, .filter-last-item img {
-                      margin-left: 5px;
-                      width: 10px;
+                    
+                    .mobile-filter-sidedrawer .results-btn {
+                    padding: 4%;
+                    background-color: var(--dark-blue-grey);
+                    font-family: Averta;
+                    font-size: 16px;
+                    font-weight: normal;
+                    font-style: normal;
+                    font-stretch: normal;
+                    line-height: 2.5;
+                    letter-spacing: normal;
+                    text-align: center;
+                    color: white;
+                    width: fit-content;
+                    align-self: center;
+                    margin-top: 10%;
                     }
-
-                    .active-filter-item {
-                      height: 20px;
-                      padding-right: 40px;
-                      margin-left: 40px;
-                      border-right: solid 2px var(--mango);
-                      display: flex;
-                      align-items: center;
-                      cursor: pointer;
+                    
+                    .mobile-filter-sidedrawer .close-filter-logo {
+                    position: absolute;
+                    top: 1%;
+                    right: 5%;
+                    width: 20px;
                     }
-
-                    .active-filter-item p {
-                        font-family: Averta;
-                        font-size: 16px;
-                        font-weight: normal;
-                        font-style: normal;
-                        font-stretch: normal;
-                        line-height: 2.5;
-                        letter-spacing: normal;
-                        text-align: center;
-                        color: var(--mango);
-                    }
-
-                    .active-filter-item img {
-                      fill: white;
-                      margin-left: 5px;
-                      width: 10px;
-                    }
-
-                    .active-filter-last-item {
-                      border: none;
-                    }
-
-                    /* -------------------------------------------- */
-
-                    .dropdown-menu {
-                      display: none;
-                    }
-
-                    .open-dropdown-menu {
-                      display: flex;
-                    }
-
+                    
+                                        
                     /* --------------------------------------------- */
 
 
                     .open-dropdown-menu-bottom {
                         display: flex;
                         margin-top: 3%;
+                        overflow-x: scroll;
+                        -webkit-overflow-scrolling: touch;
+                        margin-right: 15%;
                       }
 
                     .dropdown-item-bottom {
-                        padding: 0% 2%;
+                        padding: 1% 5%;
                         margin-right: 35px; 
                         flex-direction: row;
                         align-items: center;
@@ -1145,25 +1105,13 @@ class PageLunettes extends React.Component {
                         white-space: nowrap;
                         margin-bottom: 2%;
                     }
-                    .dropdown-item-bottom p{
-                        font-family: Averta;
-                        font-size: 16px;
-                        font-weight: normal;
-                        font-style: normal;
-                        font-stretch: normal;
-                        line-height: 2.5;
-                        letter-spacing: normal;
-                        text-align: center;
-                        color: var(--dark-grey);
+
+                    .open-dropdown-menu-bottom img{
+                        padding: 0 3%;
                     }
 
                     .open-dropdown-menu-bottom .drop-down-item-img-marques{
-                        width: 74px;
-                        height: 61px;
-                    }
-
-                    .open-dropdown-menu-bottom img{
-                        padding: 0 5%;
+                        width: 88px;
                     }
 
                     .open-dropdown-menu-bottom .filter-selected{
@@ -1173,120 +1121,175 @@ class PageLunettes extends React.Component {
                         border: 1px solid black;
                     }                                        
 
-                    .open-dropdown-menu-bottom .filter-selected:hover{
-                        border: 1px solid black;
-                    }
 
                     /* ------------------------------------------------ */
-
-                     
-                    .open-filter-container {
-                      width: 80vw;
-                      margin: 0 10%;
-                    } 
-
                     
-                    .open-dropdown-menu {
-                      display: flex;
-                      justify-content: center;
-                      align-items: center;
-                      flex-flow: wrap;
+                    .filter-list {
+                        margin: 10% 0;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        position: relative;
                     }
-
-                    .open-dropdown-menu-style {
-                      flex-flow: nowrap;
+                    .filter-item {
+                        width: 90%;
+                        height: 20px;
+                        padding: 5% 0;
+                        margin-left: 5%;
+                        border-right: none;
+                        border-bottom: 2px solid rgba(0, 0, 0, 0.23);
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        cursor: pointer;
                     }
-
-                    .dropdown-item {
-                      padding: 1%;
-                      margin-bottom: 1%;
-                      margin-right: 35px;
-                      display: flex;
-                      flex-direction: column;
-                      align-items: center;
-                      justify-content: flex-start;
-                      border: 1px solid #ffbf0000;
-                    }
-                    
-
-                    .dropdown-item .filter-input {
-                      font-size: 20px;
-                      font-weight: normal;
-                      font-style: normal;
-                      font-stretch: normal;
-                      line-height: normal;
-                      letter-spacing: 0.4px;
-                      text-align: center;
-                      color: #333333;
-                    }
-
-                    .dropdown-item p{
-                        margin: 0;
+                    .filter-item p {
                         font-family: Averta;
+                    font-size: 16px;
+                    font-weight: normal;
+                    font-style: normal;
+                    font-stretch: normal;
+                    line-height: 2.5;
+                    letter-spacing: normal;
+                    }
+                    .filter-item img, .filter-last-item img {
+                        margin-left: 5px;
+                        width: 10px;
+                    }
+                    .active-filter-item {
+                        width: 90%;
+                        height: 20px;
+                        padding: 5% 0;
+                        margin-left: 5%;
+                        border-right: none;
+                        border-bottom: none;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        cursor: pointer;
+                    }
+                    .active-filter-item p {
                         font-size: 16px;
                         font-weight: normal;
                         font-style: normal;
                         font-stretch: normal;
                         line-height: 2.5;
-                        letter-spacing: normal;
+                        letter-spacing: 1.3px;
+                        color: var(--dark-blue-grey);
+                    }
+                    .active-filter-item img, .active-filter-last-item img {
+                        margin-left: 5px;
+                        width: 10px;
+                        height: 5px;
+                    }
+                    /* -------------------------------------------- */
+                    .dropdown-menu {
+                        display: none;
+                    }
+                    .open-dropdown-menu {
+                        display: block;
+                    }
+                    /* ------------------------------------------------ */
+                        
+                    .open-filter-container {
+                        width: 100vw;
+                        margin: 0 5%;
+                    } 
+                    .open-dropdown-menu {
+                        display: flex;
+                        align-items: center;
+                        flex-flow: wrap;
+                        width: 100vw;
+                        height: 30vh;
+                        overflow-x: scroll;
+                        -webkit-overflow-scrolling: touch;
+                    }
+                    .open-dropdown-menu::-webkit-scrollbar{
+                        width: 3px;
+                        height: 8px;
+                      }
+                      .open-dropdown-menu::-webkit-scrollbar-thumb {
+                        background:#e16c52; 
+                    }
+                    .open-dropdown-menu-categorie p{
+                        white-space: nowrap;
+                    }
+                    .open-dropdown-menu-categorie {
+                        height: 25vh;
+                    }  
+                    .open-dropdown-menu-categorie .dropdown-item {
+                        margin: auto 6%;
+                        padding: 6%;
+                    } 
+                    .dropdown-item {
+                        padding: 1%;
+                        margin:1%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        // border: 1px solid #ffbf0000;
+                        width: 20%;
+                        height: 43%;
                         text-align: center;
-                        color: var(--dark-grey);
                     }
-
-                    .dropdown-item:hover {
-                      cursor: pointer;
-                      border: 1px solid var(--mango);
+                    .dropdown-item p{
+                        margin: 0;
+                        font-size: 16px;
+                        font-weight: normal;
+                        font-style: normal;
+                        font-stretch: normal;
+                        line-height: 2.5;
+                        letter-spacing: 1.3px;
+                        color: #000000;
                     }
+                    .active-dropdown-item{
 
+                    }
                     .dropdown-item img {
-                      margin-bottom: 5%;
-                    }
+                        margin-bottom: 5%;
+                      }
+                      
+                      .dropdown-item .drop-down-item-img {
+                        width: 60px;
+                        height: 30px;
+                      }
 
-                    .dropdown-item .drop-down-item-img {
-                      width: 60px;
-                      height: 30px;
-                      margin-bottom: 15px;
-                    }
-
-                    .dropdown-item .drop-down-item-img-tailles {
+                      .dropdown-item .drop-down-item-img-tailles {
                         width: auto;
                         height: auto;
                       }
-
-                    .open-dropdown-menu-marques .drop-down-item-img{
+  
+                      .open-dropdown-menu-marques .drop-down-item-img{
                         width: 88px;
                         height: auto;
                     }
 
-                    .dropdown-item .drop-down-forme-img {
-                      width: 60px;
-                      height: 20px;
-                    }
-
-                    .dropdown-item .color-filter-image {
-                      width: 20px;
-                      height: 20px;
-                    }
-
+                      .dropdown-item .drop-down-forme-img {
+                        width: 60px;
+                        height: 20px;
+                      }
+  
+                      .dropdown-item .color-filter-image {
+                        width: 20px;
+                        height: 20px;
+                      }
+                    
                     /* -------------------------------------------- */
-
                     .filter-input {
-                      display: none;
+                        display: none;
                     }
-
+              
                     .filter-selected {
-                      background-color: #f2f2ed;                      
-                    }
-
-                    .filter-selected:hover {
-                        border: 1px solid transparent;
-                    }
-                        `
-                        }
+                        background-color: #DEDEDE;                      
+                      }
+                      }
+                    `}
                     </style>
 
+
                 </Layout>
-            </React.Fragment >
+            </React.Fragment>
         );
     }
 }

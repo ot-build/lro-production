@@ -5,6 +5,8 @@ import Layout from "Components/Layout"
 import React from "react";
 import { connect } from "react-redux";
 import { fetchProducts, filterProduct, filtertag, filteredProductArray, reset } from "../store/actions/lunettes";
+import 'isomorphic-fetch'
+
 
 function mapStateToProps(state) {
     return {
@@ -66,6 +68,7 @@ function mapStateToProps(state) {
         Large: state.products.Large,
 
         products: state.products.items,
+
         filteredProductArray: state.products.filteredProductArray,
         loading: state.products.loading,
         error: state.products.error,
@@ -107,38 +110,35 @@ class PageLunettes extends React.Component {
     }
 
     componentDidMount() {
-        this.props.dispatch(fetchProducts("Homme"))
+        this.props.dispatch(fetchProducts(this.props.type))
             .then(() => {
                 this.handleFliter()
             })
     }
 
     static async getInitialProps({ req, res, query }) {
+        const type = query.type;
+
         const request = await fetch(`${process.env.API_URL}/lunettes`)
         const jrequest = await request.json()
         const initialProducts = await jrequest.filter(oneProduct => {
-            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == "Homme";
+            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == type;
         })
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
         const API = await Prismic.api(apiEndpoint);
 
         const response = await API.query(Prismic.Predicates.at('document.type', 'page_lunettes'));
 
-        const LayoutImage = response.results[0].data.layout_image && response.results[0].data.layout_image;
-        const LayoutTitle = await response.results[0].data.layout_title && response.results[0].data.layout_title[0].text;
-        const LayoutSubtitle = await response.results[0].data.layout_subtitle && response.results[0].data.layout_subtitle[0].text;
         const MetaTitle = await response.results[0].data.title && response.results[0].data.title[0].text;
         const MetaDescription = await response.results[0].data.meta_description && response.results[0].data.meta_description[0].text;
         const SocialCardData = await response.results[0].data.body1 && response.results[0].data.body1[0].primary;
 
         const Section1Data = await response.results[0].data.body[0].items;
         return {
-            LayoutImage,
-            LayoutTitle,
-            LayoutSubtitle,
             MetaTitle,
             MetaDescription,
             SocialCardData,
+            type,
 
             Section1Data,
             initialProducts
@@ -146,7 +146,7 @@ class PageLunettes extends React.Component {
     }
 
     resetItems() {
-        this.props.dispatch(fetchProducts("Homme"))
+        this.props.dispatch(fetchProducts(this.props.type))
             .then(() => {
                 this.handleFliter()
             })
@@ -348,7 +348,7 @@ class PageLunettes extends React.Component {
 
 
     render() {
-        const { LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
+        const { MetaTitle, MetaDescription, SocialCardData } = this.props;
 
         const { Section1Data } = this.props;
 
@@ -366,9 +366,8 @@ class PageLunettes extends React.Component {
         const { Xsmall, Small, Medium, Large } = this.props;
 
         const { error, loading } = this.props;
+
         const { products } = this.state;
-
-
 
         const productList = products.map((oneProduct) => {
             return (
@@ -392,6 +391,9 @@ class PageLunettes extends React.Component {
             )
 
         });
+
+
+
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
@@ -778,11 +780,11 @@ class PageLunettes extends React.Component {
         return (
             <React.Fragment>
                 <Layout
-                    bannerSub={Section1Data[0].banner_subtitle[0].text}
-                    bannerTitle={Section1Data[0].banner_title[0].text}
-                    bannerImage={Section1Data[0].layout_banner}
-                    bannerImageLeft={Section1Data[0].layout_banner_left}
-                    titleBorder={Section1Data[0].layout_title_border.url}
+                    bannerSub={this.props.type === "Homme" ? Section1Data[0].banner_subtitle[0].text : this.props.type === "Femme" ? Section1Data[1].banner_subtitle[0].text : Section1Data[2].banner_subtitle[0].text}
+                    bannerTitle={this.props.type === "Homme" ? Section1Data[0].banner_title[0].text : this.props.type === "Femme" ? Section1Data[1].banner_title[0].text : Section1Data[2].banner_title[0].text}
+                    bannerImage={this.props.type === "Homme" ? Section1Data[0].layout_banner : this.props.type === "Femme" ? Section1Data[1].layout_banner : Section1Data[2].layout_banner}
+                    bannerImageLeft={this.props.type === "Homme" ? Section1Data[0].layout_banner_left : this.props.type === "Femme" ? Section1Data[1].layout_banner_left : Section1Data[2].layout_banner_left}
+                    titleBorder={this.props.type === "Homme" ? Section1Data[0].layout_title_border.url : this.props.type === "Femme" ? Section1Data[1].layout_title_border.url : Section1Data[2].layout_title_border.url}
 
                     title={MetaTitle}
                     description={MetaDescription}

@@ -55,6 +55,14 @@ nextApp.prepare().then(() => {
         return nextApp.render(req, res, '/blog-details', { product_id: req.params.article_uid })
     })
 
+    app.get('/lunettes-genre-mobile/:type', (req, res) => {
+        return nextApp.render(req, res, '/lunettes-genre-mobile', { type: req.params.type })
+    })
+
+    app.get('/lunettes-genre/:type', (req, res) => {
+        return nextApp.render(req, res, '/lunettes-genre-mobile', { type: req.params.type })
+    })
+
     app.get('*', (req, res) => {
         return handle(req, res) // for all the react stuff
     })

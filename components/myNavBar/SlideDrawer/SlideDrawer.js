@@ -16,7 +16,7 @@ const SlideDrawer = props => {
       <ul>
         <div style={{ height: "90px", width: "100%", backgroundColor: 'white', marginBottom: "10%" }}>
           <Link prefetch href="/" >
-            <img style={{ position: 'absolute', left: '20px', top: '20px', width: "70px" }} onClick={props.click} src="static/images/logoLRO.svg" alt="close logo" />
+            <img style={{ position: 'absolute', left: '20px', top: '20px', width: "70px" }} onClick={props.click} src="/static/images/Navbar_icon_logo.svg" alt="close logo" />
           </Link>
         </div>
         <li> <Link prefetch href="/marques"><a onClick={props.click}>Marques</a></Link></li>

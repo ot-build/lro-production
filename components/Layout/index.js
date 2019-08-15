@@ -60,7 +60,7 @@ class Layout extends Component {
           <div className="header-wrapper" >
             <Navigation />
             <Link prefetch href="/">
-              <ImageLogo src="static/images/logoLRO.svg" alt="menu-icon" />
+              <ImageLogo src="/static/images/Navbar_icon_logo.svg" alt="menu-icon" />
             </Link>
             <Toolbar drawerClickHandler={this.drawerToggleClickHandler} />
             <SlideDrawer show={this.state.slideDrawerOpen} click={this.backdropClickHandler} />
@@ -230,11 +230,7 @@ class Layout extends Component {
                 }
 
               .header-title-container{
-                position: absolute;
-                top: 30%;
-                margin-left: 0%;
-                justify-content: flex-start;
-                padding-top: 0%;
+                
               }
 
               .header-banner-container{
