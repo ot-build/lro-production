@@ -408,8 +408,8 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
         const Categorie = [
-            { name: Optique, label: "Optique", shownlabel: "Lunettes de vue" },
-            { name: Solaire, label: "Solaire", shownlabel: "Lunettes de soleil" },
+            { name: Optique, label: "Optique", shownlabel: "Optique" },
+            { name: Solaire, label: "Solaire", shownlabel: "Solaire" },
         ];
         const CategorieItems = Categorie.map((oneItem) => {
             return (

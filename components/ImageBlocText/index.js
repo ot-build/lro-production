@@ -34,22 +34,20 @@ display: flex;
 justify-content: center;
 align-items: center;
 @media (max-width: 768px){
-    width: 90%;
+    width: 100%;
+    flex-direction: column;
 }
 `
 const BlocLeft = styled.div`
-/* width: 40%; */
 display: flex;
 justify-content: center;
 align-items: center;
 `
 const BlocRight = styled.div`
-/* width: 45%; */
 margin-left: 5%;
 display: flex;
 flex-direction: column;
 justify-content: center;
-/* align-items: center; */
 `
 
 const Title = styled.h2`
@@ -71,5 +69,9 @@ const LinkButton = styled.div``
 const Image = styled.img`
 width: 769px;
 height: 514px;
-z-index: ${props => props.zindex ? props.zindex : 0}
+z-index: ${props => props.zindex ? props.zindex : 0};
+@media (max-width: 768px){
+width: 375px;
+height: 447px; 
+}
 `

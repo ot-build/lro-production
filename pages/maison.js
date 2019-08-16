@@ -14,10 +14,18 @@ class Maison extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            data: [],
+            displayMobile: false
         };
     }
 
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
+    }
     static async getInitialProps({ req, res, query }) {
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
         const API = await Prismic.api(apiEndpoint);
@@ -101,7 +109,7 @@ class Maison extends Component {
                             <Section3>
                                 <ImageBlocText1
                                     zindex="0"
-                                    image={Section3Data.primary.section3_image.url}
+                                    image={this.state.displayMobile ? Section3Data.primary.section3_image_mobile.url : Section3Data.primary.section3_image.url}
                                     title={Section3Data.primary.section3_title[0].text}
                                     paragraph={Section3Data.primary.section3_description[0].text}
                                 />
@@ -127,7 +135,7 @@ class Maison extends Component {
                                 />
                             </Section6>
 
-                            <LargeImage src={Section6Data.primary.section6_image.url}
+                            <LargeImage src={this.state.displayMobile? Section6Data.primary.section6_image_mobile.url : Section6Data.primary.section6_image.url}
                                 alt={Section5Data.primary.section5_image.alt} />
 
                             <Section7>
@@ -170,6 +178,9 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+    width: 100%;
+}
 `
 const Section3 = styled.section`
 width: 100%;
@@ -177,7 +188,8 @@ padding: 17% 0 5% 0;
 display: flex;
 justify-content: center;
 align-items: center;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-position: cover;
 `
 
 const Section5 = styled.section`
@@ -186,7 +198,8 @@ padding: 5%;
 display: flex;
 justify-content: center;
 align-items: center;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-position: cover;
 `
 
 const Section6 = styled.section`
@@ -194,6 +207,9 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+width: 100%;
+}
 `
 
 const LargeImage = styled.img`

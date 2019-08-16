@@ -174,7 +174,8 @@ export default Section4;
 const Section = styled.div`
 width: 100vw;
 height: 1400px;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-position: cover;
 position: relative;
 overflow: visible;
 z-index: 0;

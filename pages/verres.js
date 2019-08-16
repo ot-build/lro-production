@@ -387,7 +387,13 @@ class Verres extends Component {
                             .verre-list {
                                 flex-direction: column;
                                 align-items: center;
-                            }                           
+                            } 
+                            .verres-dropdown-item {
+                                font-size: 17px;
+                            }      
+                            .verres-paragraph-container p{
+                                color: #ffffff;
+                            }                    
                           }
                                 
                           `
@@ -443,6 +449,10 @@ text-align: center;
 const VerreList = styled.ul`
 width: 80%;
 margin: 0 10%;
+@media (max-width: 768px){
+margin: 5%;
+padding: 0;
+}
 `
 
 const VerreItem = styled.li`
@@ -450,6 +460,11 @@ list-style-type: none;
 display: flex;
 justify-content: space-between;
 margin: 5%;
+@media (max-width: 768px){
+flex-direction: column;
+align-items: center;
+margin: 0;
+}
 `
 
 const VerreCardLeft = styled.div`
@@ -460,6 +475,10 @@ align-items: center;
 justify-content: center;
 background-color: #f2f2ed;
 padding: 3% 0;
+@media (max-width: 768px){
+width: 100%;
+padding: 10% 0;
+}
 `
 
 const VerreCardLeftTextContainer = styled.div``
@@ -472,10 +491,13 @@ const VerreCardLeftMarque = styled.h4`
 color: var(--dark-grey);
 margin-top: 0;
 margin-bottom: 80px;
+@media (max-width: 768px){
+    margin-bottom: 40px;
+}
 `
 const LogoImg = styled.img`
 display: block;
-/* width: 200px; */
+width: 200px;
 `
 
 const VerrCardRight = styled.div`
@@ -483,6 +505,9 @@ width: 60%;
 display: flex;
 flex-direction: column;
 justify-content: center;
+@media (max-width: 768px){
+width: 100%;
+}
 `
 
 
@@ -490,10 +515,16 @@ const VerrCardRightTitle = styled.h5`
 color: var(--mango);
 width: 100%;
 margin: 0;
+@media (max-width: 768px){
+    margin-top: 20px;
+}
 `
 const VerrCardRighParagraph = styled.p`
 color: var(--dark-grey);
 width: 100%;
+@media (max-width: 768px){
+    margin-bottom: 100px;
+}
 `
 
 const Section3 = styled.section`

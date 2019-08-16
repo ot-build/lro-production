@@ -108,7 +108,8 @@ display: flex;
 flex-direction: column;
 justify-content: space-between;
 padding-top: 5%;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-size: cover;
 `
 
 const TitleContainer = styled.div`

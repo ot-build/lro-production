@@ -29,7 +29,7 @@ flex-direction: column;
 justify-content: center;
 align-items: flex-start;
 @media (max-width: 768px){
-    width: 90%;
+width: 100%;
 }
 `
 const Title = styled.h2`

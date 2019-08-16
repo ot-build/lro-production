@@ -113,6 +113,9 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+    width: 90%;
+}
 `
 const Section2 = styled.section`
 position: relative;

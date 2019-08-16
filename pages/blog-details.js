@@ -8,11 +8,18 @@ class BlogDetails extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            displayMobile: false,
         };
     }
 
     componentDidMount() {
         window.scrollTo(0, 0);
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
 
     static async getInitialProps({ req, res, query }) {
@@ -57,7 +64,7 @@ class BlogDetails extends Component {
                 ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text} >
 
 
-                <img style={{ width: "100vw" }} src={doc.data.banner_image.url} alt={doc.data.banner_image.alt} />
+                <img className="blog-details-banner-image" style={{ width: "100vw" }} src={this.state.displayMobile ? doc.data.banner_image_mobile.url : doc.data.banner_image.url} alt={doc.data.banner_image.alt} />
 
                 <div className="blog-title-container">
                     <h1>{doc.data.page_title[0].text}</h1>
@@ -103,7 +110,8 @@ class BlogDetails extends Component {
                         z-index: 2;
                         padding: 5%;
                         margin: auto;
-                        background-color: #f2f2ed;
+                        background-image: url('/static/images/Beige_background-min.png');
+                        background-position: cover;
                         margin-top: -5%;
                         position: relative;
                         margin-bottom: 5%;
@@ -121,6 +129,27 @@ class BlogDetails extends Component {
                         letter-spacing: normal;
                         text-align: center;
                         color: var(--dark-blue-grey);
+                    }
+
+                    @media (max-width: 768px){
+                        .blog-wrapper {
+                            width: 90%;                            
+                        }
+                        .blog-wrapper h2 {
+                            line-height: 1.5;
+                        }
+                        .blog-title-container h1 {
+                            line-height: 1.5;
+                            font-size: 30px;
+                        }
+
+                        .blog-title-container {
+                            margin-top: -15%;
+                        }
+
+                        .blog-details-banner-image{
+                            margin-top: 90px;
+                        }
                     }
                                         
                     `}

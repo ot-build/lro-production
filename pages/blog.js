@@ -29,7 +29,12 @@ class PrismicBlog extends Component {
     }
 
     componentDidMount() {
-        window.scrollTo(0, 0);
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
 
 
@@ -79,8 +84,8 @@ class PrismicBlog extends Component {
             articleList = doc.map((oneBlogArticle, index) => {
                 return (
                     <ImageBlocText
-                        marginLeft={index % 2 ? "10%" : "0"}
-                        image={oneBlogArticle.data.thumbnail_page_blog.url}
+                        marginLeft={index % 2 && !this.state.displayMobile ? "10%" : "0"}
+                        image={this.state.displayMobile ? oneBlogArticle.data.thumbnail_page_blog.mobile.url : oneBlogArticle.data.thumbnail_page_blog.url}
                         title={oneBlogArticle.data.page_title[0].text}
                         paragraph={oneBlogArticle.data.description[0].text}
                         button={oneBlogArticle.data.button[0].text}
@@ -137,8 +142,14 @@ display: flex;
 flex-direction: column;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+ margin-top: 0;
+}
 `
 
 const Section1 = styled.div`
 width: 80%;
+@media (max-width: 768px){
+    width: 100%;
+}
 `

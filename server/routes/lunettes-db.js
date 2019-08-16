@@ -31,11 +31,12 @@ base('Page montures Détail').select({
     const Categorie = record.get('Catégorie');
     const Photo = record.get('Photo page lunettes');
     const PhotoLarge = record.get('Photo page produit');
+    const PhotoLargeMobile = record.get('Photo page produit mobile');
     const Marque = record.get('Marque');
     const NumeroMarque = record.get('Numéro marque');
 
 
-    // Montures.create({ Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
+    // Montures.create({ PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
     //   .then(console.log("created element in the database")
     //   )
     //   .catch(err => next(err));
@@ -72,6 +73,13 @@ router.get("/lunettes/:id", (req, res, next) => {
 
 });
 
+router.get("/remove-lunettes", (req, res, next) => {
+  Montures.remove()
+    .then(response => {
+      console.log("removed lunettes")
+    })
+    .catch(err => next(err))
 
+});
 
 module.exports = router;

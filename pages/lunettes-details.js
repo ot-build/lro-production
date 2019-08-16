@@ -95,7 +95,7 @@ class LunetteDetails extends React.Component {
                     <section ref={this.myLunettesDetailsInput} className="product-details">
                         <div className="lunettes-detail-wrapper" >
                             <div className="lunettes-img-container" >
-                                <img className="central-img" src={data.PhotoLarge[0].url} alt="Product " />
+                                <img className="central-img" src={data.PhotoLargeMobile[0].url} alt="Product " />
                                 <div className="lunettes-title-container">
                                     <h4>{data.Marque}</h4>
                                     <h1>{data.Reference}</h1>
@@ -107,8 +107,6 @@ class LunetteDetails extends React.Component {
                                     <img className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
                                 </Link>
                             </div>
-
-                            <h4>Caractéristiques de la monture</h4>
 
                             <div className="table-container" >
                                 <table>
@@ -326,14 +324,18 @@ class LunetteDetails extends React.Component {
                                 margin-top: 50px;
                                 }
 
-                                .lunettes-img-conatiner {
-                                justify-content: space-between;
-                                overflow: hidden;
-                                }
+                                .lunettes-img-container  {                                 
+                                    display: flex;
+                                    flex-direction: column-reverse;
+                                    }
+
+                                .lunettes-title-container {                                 
+                                    position: relative;
+                                    }
 
                                 .lunettes-img-container .central-img {                                 
                                 width: auto;
-                                height: 140px;
+                                height: 177px;
                                 margin: 0 1%;
                                 }
 
@@ -355,21 +357,31 @@ class LunetteDetails extends React.Component {
                                 }
 
 
-                                .lunettes-title-container h3{
-                                font-size: 40px;
+                                .lunettes-title-container h1{
+                                font-size: 45px;
                                 width: 100%;
-                                order: 3;
-                                margin-top:0;
                                 }
 
-                                .lunettes-detail-wrapper  h4{
-                                    font-size: 30px;
+                                .lunettes-title-container  h4{
+                                    font-size: 15px;
+                                }
+
+                                .lunettes-details-previous-product, .lunettes-details-next-product{
+                                    position: absolute;
+                                    top: 40%;
+                                    cursor: pointer;
+                                }
+                                .lunettes-details-previous-product{
+                                    left: 35%;
+                                }
+                                .lunettes-details-next-product{
+                                    right: 35%;
                                 }
 
                                 .table-container {
-                                width: 80vw;
+                                    margin: 10% auto;
+                                    width: 80vw;
                                 flex-direction: column;
-                                // justify-content: center;
                                 }
 
                                 .table-container table{

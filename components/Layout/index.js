@@ -152,6 +152,7 @@ class Layout extends Component {
               display: ${ home ? 'none' : 'block'};
               height: 430px;
               background-color: ${ white ? 'white' : '#f2f2ed'};
+              background-image: url('/static/images/Beige_background-min.png');
               background-position: cover;
               background-size: cover;
               width: 100vw;
@@ -211,6 +212,8 @@ class Layout extends Component {
             }
            
 
+
+
             @media (max-width: 768px){
                
               header .logo-home {
@@ -230,24 +233,30 @@ class Layout extends Component {
                 }
 
               .header-title-container{
-                
+                justify-content: flex-start;
+              }
+
+              .header-title-container h4{
+                margin-top: 60px;
               }
 
               .header-banner-container{
+              margin-top: 90px;
               height: 475px;
+              background-image: url('/static/images/background_mobile.png');
+              background-size: cover;
               }
 
 
             .header-banner-container .banner-img-right{
-              display: none;
               position: absolute;
               right: 0;
-              bottom: 0;
-              top: auto;
+              top: 142px;
               width: 375px;
             }
 
             .header-banner-container .banner-img-left{
+              display: none;
               position: absolute;
               left: 0;
               top: auto;
@@ -293,7 +302,8 @@ const FooterMain = styled.div`
 width: 70%;
 padding: 0 15%;
 height: 350px;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-position: cover;
 display: flex;
 justify-content: space-between;
 align-items: center;

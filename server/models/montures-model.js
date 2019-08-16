@@ -14,6 +14,7 @@ const monturesSchema = new Schema({
   Categorie: [String],
   Photo: {type: Object},
   PhotoLarge: {type: Object},
+  PhotoLargeMobile: {type: Object},
   Marque: {type: Object},
   NumeroMarque: {type: Number}
 }, {

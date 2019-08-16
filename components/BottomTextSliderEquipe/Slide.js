@@ -6,14 +6,24 @@ class ImageSlide extends Component {
   constructor(props) {
     super(props);
     this.state = {
+      displayMobile: false
     };
+  }
+
+  componentDidMount() {
+    window.addEventListener("resize", this.resize.bind(this));
+    this.resize();
+  }
+
+  resize() {
+    this.setState({ displayMobile: window.innerWidth <= 760 });
   }
 
   render() {
     return (
       <React.Fragment>
         <div className="bottom-text-slide">
-          <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
           <SlidePositionContainer>
             <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
@@ -25,10 +35,6 @@ class ImageSlide extends Component {
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>
-            {/* {this.props.content.button ?
-              <Link href={this.props.content.button_href}><a style={{ marginTop: "30px" }} className="btn">{this.props.content.button}</a></Link>
-              :
-              ""} */}
           </SlideOverlay>
         </div>
       </React.Fragment>
@@ -50,6 +56,11 @@ flex-direction: column;
 justify-content: space-evenly;
 align-items: center;
 background-color: white;
+@media (max-width: 768px){
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
 `
 
 const Title = styled.h2`
@@ -77,6 +88,9 @@ letter-spacing: normal;
 text-align: center;
 color: var(--dark-grey);
 white-space: pre-wrap;
+@media (max-width: 768px){
+  width: 90%;
+}
 `
 
 const SlidePositionContainer = styled.div`

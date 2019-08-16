@@ -38,7 +38,7 @@ const parallaxData = [
         properties: [
             {
                 startValue: 50,
-                endValue: 90,
+                endValue: 70,
                 property: 'translateY',
             },
         ],

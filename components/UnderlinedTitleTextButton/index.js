@@ -31,13 +31,15 @@ justify-content: center;
 align-items: center;
 @media (max-width: 768px){
     width: 90%;
+    padding-top: 5%;
 }
 `
 const Subtitle = styled.h3`
 margin-top: 0;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 @media (max-width: 768px){
-    line-height: 1.2;
+margin-top: auto;
+/* margin-bottom: auto; */
 }
 `
 
@@ -56,7 +58,7 @@ padding-bottom: 20px;
 border-bottom: 40px solid;
 border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
 @media (max-width: 768px){
-    line-height: 1.2;
+    font-size: 80px;
 }
 `
 const Paragraph = styled.p`
@@ -64,6 +66,14 @@ margin: 50px 0;
 width: 60%;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: var(--dark-grey);
+@media (max-width: 768px){
+    width: 100%;
+    margin-bottom: auto;
+}
 `
 
-const LinkButton = styled.div``
+const LinkButton = styled.div`
+@media (max-width: 768px){
+ margin: 10% auto;
+}
+`

@@ -35,7 +35,17 @@ class Section2 extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            displayMobile: false
         };
+    }
+
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
     render() {
         const { data } = this.props;
@@ -51,7 +61,7 @@ class Section2 extends Component {
                     <Title>{data.primary.section2_title[0].text}</Title>
                     <Description>{data.primary.section2_description[0].text}</Description>
                     <Button><LinkButtonA href={`tel:${data.primary.section2_button[0].text}`}>{data.primary.section2_button[0].text}</LinkButtonA></Button>
-                    <MapImage src={data.primary.section2_image.url} alt={data.primary.section2_image.alt} />
+                    <MapImage src={this.state.displayMobile ? data.primary.section2_image.mobile.url : data.primary.section2_image.url} alt={data.primary.section2_image.alt} />
                 </Wrapper>
                 <style jsx global>
                     {`
@@ -71,7 +81,15 @@ class Section2 extends Component {
                         position: absolute;
                         bottom: 0;
                         right: 50px;
-                    }                    
+                    }   
+                    @media (max-width: 768px){
+                        .Contact-YellowAsset {
+                           display: none;
+                        }
+                        .Contact-RedAsset{
+                            right: 10px;
+                        } 
+                    }                 
                     `}
                 </style>
             </Section>
@@ -89,7 +107,7 @@ background-color: var(--dark-blue-grey);
 position: relative;
 overflow: visible;
 @media (max-width: 768px){
-  height: 570px;
+padding-bottom: 0;
 }
 `
 const Wrapper = styled.div`
@@ -103,7 +121,11 @@ position: relative;
 `
 const ImageAsset = styled.img``
 
-const MapImage = styled.img``
+const MapImage = styled.img`
+@media (max-width: 768px){
+width: 100%;
+}
+`
 
 const Title = styled.h2`
 margin-top: 10%;
@@ -121,9 +143,17 @@ line-height: 1.29;
 letter-spacing: normal;
 text-align: center;
 color: var(--off-white);
+@media (max-width: 768px){
+ width: 90%;   
+ font-size: 25px;
+margin-top: 0;
+}
 `
 const Button = styled.div`
 margin: 5% 0;
+@media (max-width: 768px){
+margin: 70px 0 90px 0;
+}
 `
 const LinkButtonA = styled.a`
 text-decoration: none;

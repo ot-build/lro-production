@@ -63,7 +63,7 @@ text-align: left;
 color: ${props => props.titleColor ? props.titleColor : "var(--dark-blue-grey)"} ;
 @media (max-width: 768px){
     line-height: 1.2;
-    width: 90%;
+    width: 100%;
 }
 `
 const Paragraph = styled.p`
@@ -71,7 +71,7 @@ width: 90%;
 text-align: left;
 color: var(--dark-grey);
 @media (max-width: 768px){
-    width: 90%;
+    width: 100%;
 }
 `
 
@@ -79,5 +79,9 @@ color: var(--dark-grey);
 const Image = styled.img`
 width: 476px;
 height: 635px;
-z-index: ${props => props.zindex ? props.zindex : 0}
+z-index: ${props => props.zindex ? props.zindex : 0};
+@media (max-width: 768px){
+    width: 335px;
+height: 447px;
+}
 `

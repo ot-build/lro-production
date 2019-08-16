@@ -43,7 +43,7 @@ const parallaxData = [
             },
             {
                 startValue: 120,
-                endValue: 552,
+                endValue: 502,
                 property: 'translateY',
             },
         ],
@@ -56,7 +56,7 @@ const parallaxLeftTree = [
         properties: [
             {
                 startValue: 0,
-                endValue: -250,
+                endValue: -450,
                 property: 'translateX',
             },
             {
@@ -79,7 +79,7 @@ const parallaxRightTree = [
         properties: [
             {
                 startValue: 0,
-                endValue: 250,
+                endValue: 450,
                 property: 'translateX',
             },
             {
@@ -222,7 +222,8 @@ align-items: space-evenly;
 const Topblock = styled.div`
 width: 100%;
 height: 600px;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-size: cover;
 display: flex;
 flex-direction: column;
 align-items: center;

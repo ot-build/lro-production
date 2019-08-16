@@ -33,7 +33,6 @@ const parallaxBlueAsset = [
         ],
     },
 ];
-
 const parallaxYellowAsset = [
     {
         start: 'self',
@@ -52,12 +51,19 @@ class Services extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            data: [],
+            displayMobile: false
         };
     }
 
-    static async getInitialProps({ req, res, query }) {
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
 
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
+    }
+    static async getInitialProps({ req, res, query }) {
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
         const API = await Prismic.api(apiEndpoint);
         const response = await API.query(Prismic.Predicates.at('document.type', 'page_services'));
@@ -103,11 +109,11 @@ class Services extends Component {
 
             <React.Fragment>
                 <Layout
-                     bannerSub={LayoutSubtitle}
-                     bannerTitle={LayoutTitle}
-                     bannerImage={LayoutImage}
-                     bannerImageLeft={LayoutImageLeft}
-                     titleBorder={TitleBorder.url}
+                    bannerSub={LayoutSubtitle}
+                    bannerTitle={LayoutTitle}
+                    bannerImage={LayoutImage}
+                    bannerImageLeft={LayoutImageLeft}
+                    titleBorder={TitleBorder.url}
 
                     title={MetaTitle}
                     description={MetaDescription}
@@ -128,30 +134,30 @@ class Services extends Component {
                             <Section2>
                                 <ImageBlocText
                                     zindex="1"
-                                    image={Section2Data.items[0].item_image.url}
+                                    image={this.state.displayMobile ? Section2Data.items[0].item_image_mobile.url : Section2Data.items[0].item_image.url}
                                     title={Section2Data.items[0].item_title[0].text}
                                     paragraph={Section2Data.items[0].item_description[0].text}
                                 />
                                 <ImageBlocText
-                                    marginLeft="10%"
-                                    marginTop="-5%"
+                                    marginLeft={this.state.displayMobile ? "0" : "10%"}
+                                    marginTop={this.state.displayMobile ? "0" : "-5%"}
                                     zindex="2"
-                                    image={Section2Data.items[1].item_image.url}
+                                    image={this.state.displayMobile ? Section2Data.items[1].item_image_mobile.url : Section2Data.items[1].item_image.url}
                                     title={Section2Data.items[1].item_title[0].text}
                                     paragraph={Section2Data.items[1].item_description[0].text}
                                 />
                                 <ImageBlocText
-                                    marginTop="-5%"
+                                    marginTop={this.state.displayMobile ? "0" : "-5%"}
                                     zindex="3"
-                                    image={Section2Data.items[2].item_image.url}
+                                    image={this.state.displayMobile ? Section2Data.items[2].item_image_mobile.url : Section2Data.items[2].item_image.url}
                                     title={Section2Data.items[2].item_title[0].text}
                                     paragraph={Section2Data.items[2].item_description[0].text}
                                 />
                                 <ImageBlocText
-                                    marginLeft="10%"
-                                    marginTop="-5%"
+                                    marginLeft={this.state.displayMobile ? "0" : "10%"}
+                                    marginTop={this.state.displayMobile ? "0" : "-5%"}
                                     zindex="4"
-                                    image={Section2Data.items[3].item_image.url}
+                                    image={this.state.displayMobile ? Section2Data.items[3].item_image_mobile.url : Section2Data.items[3].item_image.url}
                                     title={Section2Data.items[3].item_title[0].text}
                                     paragraph={Section2Data.items[3].item_description[0].text}
                                 />
@@ -196,7 +202,19 @@ class Services extends Component {
                             position: absolute;
                             bottom: 0;
                             right: 0;
-                        }                    
+                        } 
+                        @media (max-width: 768px){
+                            .Services-RedAsset {
+                                display: none;
+                            }
+                            .Services-BlueAsset {
+                                display: none;
+                            }
+                            .Services-YellowAsset{
+                               display: none;
+                            }  
+                        }
+                        
                         `}
                     </style>
                 </Layout>
@@ -224,6 +242,10 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+    width: 90%;
+    margin: 5% 10%;
+}
 `
 const Section2 = styled.section`
 position: relative;
@@ -233,14 +255,13 @@ display: flex;
 justify-content: space-around;
 align-items: center;
 flex-direction: column;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-position: cover;
 @media (max-width: 768px){
-    width: 90%;
-    margin: 5% 10%;
+    padding: 0;
 }
 `
 const ImageAsset = styled.img``
-
 
 const Section3 = styled.section`
 width: 100%;
