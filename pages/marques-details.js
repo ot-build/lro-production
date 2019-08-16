@@ -110,6 +110,7 @@ padding: 5%;
 display: flex;
 justify-content: center;
 align-items: center;
+margin-top: 70px;
 `
 const Section2 = styled.div`
 width: 100%;
