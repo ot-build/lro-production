@@ -112,6 +112,14 @@ router.get("/marques/:id", (req, res, next) => {
 
 });
 
+router.get("/remove-marques", (req, res, next) => {
+  Marques.remove()
+    .then(response => {
+      console.log("removed marques")
+    })
+    .catch(err => next(err))
+
+});
 
 
 module.exports = router;
