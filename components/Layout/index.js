@@ -214,6 +214,9 @@ class Layout extends Component {
               color: var(--pastel-red);
             }
            
+            .header-wrapper .btn{
+              display: none;
+            }
 
 
 
@@ -282,6 +285,7 @@ class Layout extends Component {
 
 
               .header-wrapper .btn{
+                display: block;
                 border: solid 1px var(--dark-blue-grey);
                 color: var(--dark-blue-grey);
               }
