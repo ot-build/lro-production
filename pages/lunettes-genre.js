@@ -1161,8 +1161,8 @@ class PageLunettes extends React.Component {
                     }
 
                     .open-dropdown-menu-bottom .drop-down-item-img-marques{
-                        width: 74px;
-                        height: 61px;
+                        width: 80px;
+                        height: 72px;
                     }
 
                     .open-dropdown-menu-bottom img{

@@ -21,12 +21,16 @@ class ImageSlide extends Component {
     return (
       <React.Fragment>
         <div className="bottom-text-slide">
-          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile? this.props.content.image_mobile : this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
           <SlidePositionContainer>
             <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToTwo} color={this.props.currentIndex == 2 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToThree} color={this.props.currentIndex == 3 ? 'white' : 'grey'} ></Position>
+            <Position onClick={this.props.goToFour} color={this.props.currentIndex == 4 ? 'white' : 'grey'} ></Position>
+            <Position onClick={this.props.goToFive} color={this.props.currentIndex == 5 ? 'white' : 'grey'} ></Position>
+            <Position onClick={this.props.goToSix} color={this.props.currentIndex == 6 ? 'white' : 'grey'} ></Position>
+            <Position onClick={this.props.goToSeven} color={this.props.currentIndex == 7 ? 'white' : 'grey'} ></Position>
           </SlidePositionContainer>
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
@@ -105,7 +109,7 @@ white-space: pre-wrap;
 const SlidePositionContainer = styled.div`
 position: absolute;
 bottom: 25%;
-width: 30%;
+width: 60%;
 margin-left: auto;
 margin-right: auto;
 left: 0;

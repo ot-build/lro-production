@@ -84,7 +84,7 @@ class BlogDetails extends Component {
                         flex-direction: column;
                         align-items: center;
                         width: 70%;
-                        margin: 0 auto;
+                        margin: 0 auto 5%;
                     }
                     
                     .blog-wrapper * {

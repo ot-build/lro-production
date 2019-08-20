@@ -106,8 +106,7 @@ width: 60%;
 text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: var(--dark-grey);
 @media (max-width: 768px){
-/* margin: 10%; */
-/* width: 80%; */
+
 }
 `
 

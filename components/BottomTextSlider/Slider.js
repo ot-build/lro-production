@@ -41,6 +41,32 @@ export default class Slider extends Component {
     })
   }
 
+  goToFour = () => {
+    this.setState({
+      currentIndex: 4,
+      translateValue: -4 * this.slideWidth()
+    })
+  }
+
+  goToFive = () => {
+    this.setState({
+      currentIndex: 5,
+      translateValue: -5 * this.slideWidth()
+    })
+  }
+  goToSix = () => {
+    this.setState({
+      currentIndex: 6,
+      translateValue: -6 * this.slideWidth()
+    })
+  }
+  goToSeven = () => {
+    this.setState({
+      currentIndex: 7,
+      translateValue: -7 * this.slideWidth()
+    })
+  }
+
   goToPrevious = () => {
     if (this.state.currentIndex === 0)
       return;
@@ -110,10 +136,15 @@ export default class Slider extends Component {
               <Slide key={i} content={oneContent}
                 displayMobile={this.state.displayMobile}
                 currentIndex={this.state.currentIndex}
+                goToZero={this.goToZero}
                 goToOne={this.goToOne}
                 goToTwo={this.goToTwo}
                 goToThree={this.goToThree}
-                goToZero={this.goToZero} />
+                goToFour={this.goToFour}
+                goToFive={this.goToFive}
+                goToSix={this.goToSix}
+                goToSeven={this.goToSeven}
+              />
             ))
           }
         </TextSliderWrapper>

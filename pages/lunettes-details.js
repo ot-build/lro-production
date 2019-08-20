@@ -22,8 +22,8 @@ class LunetteDetails extends React.Component {
             previousImg: "",
             nextImg: "",
             currentId: "",
+            displayMobile: false,
         };
-        this.myLunettesDetailsInput = React.createRef()
         this.defineId = this.defineId.bind(this);
 
     }
@@ -48,6 +48,12 @@ class LunetteDetails extends React.Component {
         // window.scrollTo(0, 0);
         const { filteredProductArray, id } = this.props;
         this.defineId(id, filteredProductArray);
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
     }
 
     defineId(id, filteredProductArray) {
@@ -92,10 +98,10 @@ class LunetteDetails extends React.Component {
                 >
 
 
-                    <section ref={this.myLunettesDetailsInput} className="product-details">
+                    <section className="product-details">
                         <div className="lunettes-detail-wrapper" >
                             <div className="lunettes-img-container" >
-                                <img className="central-img" src={data.PhotoLargeMobile[0].url} alt="Product " />
+                                <img className="central-img" src={this.state.displayMobile?data.PhotoLargeMobile[0].url:data.PhotoLarge[0].url} alt="Product " />
                                 <div className="lunettes-title-container">
                                     <h4>{data.Marque}</h4>
                                     <h1>{data.Reference}</h1>
@@ -265,12 +271,13 @@ class LunetteDetails extends React.Component {
                             /* width: 100vw; */
                             display: flex;
                             justify-content: center;
+                            margin-top: 5%;
                             }
 
                             .table-container table {
                             width: 45vw;
                             border-collapse: collapse;
-                            margin: 0 2% 0 0;
+                            margin: 0;
                             }
 
                             .table-container tr {

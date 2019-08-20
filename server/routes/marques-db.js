@@ -48,17 +48,17 @@ base('Page marque détail').select({
 
 
 
-    Marques.create({
-      Nom, Numero, ImageSelection, ImageSelectionMobile,
-      ImageMarqueThumbnail, ImageMarqueThumbnailMobile, HeaderTitle,
-      FullWidthImage, FullWidthImageMobile, LeftImage, LeftImageMobile,
-      RightTextHeadline, RightTextParagraph, Quote, QuoteLegend, BannerImage,
-      BannerImageMobile, BannerHeadline, BannerParagraph,
-      LastSectionImage, LastSectionImageMobile, LastSectionText, LastSectionButton, LastSectionButtonHref,
-    })
-      .then(console.log("created element in the database")
-      )
-      .catch(err => next(err));
+    // Marques.create({
+    //   Nom, Numero, ImageSelection, ImageSelectionMobile,
+    //   ImageMarqueThumbnail, ImageMarqueThumbnailMobile, HeaderTitle,
+    //   FullWidthImage, FullWidthImageMobile, LeftImage, LeftImageMobile,
+    //   RightTextHeadline, RightTextParagraph, Quote, QuoteLegend, BannerImage,
+    //   BannerImageMobile, BannerHeadline, BannerParagraph,
+    //   LastSectionImage, LastSectionImageMobile, LastSectionText, LastSectionButton, LastSectionButtonHref,
+    // })
+    //   .then(console.log("created element in the database")
+    //   )
+    //   .catch(err => next(err));
 
 
   });

@@ -9,7 +9,7 @@ const Navbar = posed.nav({
     delayChildren: 1000,
     staggerChildren: 100,
   },
-  closed: {dellay: 300 }
+  closed: {delay: 300 }
 });
 const Item = posed.li({
   open: { opacity: 1 },

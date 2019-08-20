@@ -29,7 +29,10 @@ const AnimatedLinkContainer = posed.div({
     closed: { y: '-100%', opacity: 0 }
 });
 
-
+const AnimatedMonture = posed.img({
+    open: { y: '0%', opacity: 1, delay: 1000, },
+    closed: { y: '-100%', opacity: 0 }
+});
 
 const parallaxData = [
     {
@@ -43,7 +46,7 @@ const parallaxData = [
             },
             {
                 startValue: 120,
-                endValue: 502,
+                endValue: 525,
                 property: 'translateY',
             },
         ],
@@ -125,7 +128,7 @@ class HeroSection extends Component {
                             </LinkContainer>
                         </TitleContainer>
                         <Plx className='MyAwesomeParallax' parallaxData={parallaxData}>
-                            <ImageMonture src={HeroSectionData.primary.central_parallax_image.url}
+                            <ImageMonture pose={isOpen ? 'open' : 'closed'} src={HeroSectionData.primary.central_parallax_image.url}
                                 alt={HeroSectionData.primary.central_parallax_image.alt} />
                         </Plx>
                         <Plx className='Lefttree' parallaxData={parallaxLeftTree}>
@@ -221,7 +224,7 @@ align-items: space-evenly;
 `
 const Topblock = styled.div`
 width: 100%;
-height: 600px;
+height: 691px;
 background-image: url('/static/images/Beige_background-min.png');
 background-size: cover;
 display: flex;
@@ -258,13 +261,15 @@ const LinkContainer = styled(AnimatedLinkContainer)`
 opacity: 0;
 `
 
-const ImageMonture = styled.img`
+const ImageMonture = styled(AnimatedMonture)`
 width: 774px;
 height: 248px;
 `
 const LeftTree = styled.img`
+display: block;
 `
 const RightTree = styled.img`
+display: block;
 `
 const Bottomblock = styled.div`
 width: 100%;
@@ -286,9 +291,9 @@ margin: 25px;
 position: relative;
 box-shadow: 0px 10px 30px -5px rgba(0, 0, 0, 0.3);
 transition: all 0.5s ease;
-&:hover{
+/* &:hover{
 box-shadow: 0px 30px 100px -10px rgba(0, 0, 0, 0.4);
-}
+} */
 `
 
 const Marque = styled.img`
@@ -303,7 +308,7 @@ right: 0;
 left: 0;
 opacity: 0;
 z-index: 3;
-&:hover{
+/* &:hover{
     opacity: 1;
-}
+} */
 `

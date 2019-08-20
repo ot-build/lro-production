@@ -76,15 +76,13 @@ class PrismicBlog extends Component {
     render() {
         const { doc } = this.props;
         const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
-
-        console.log("blog doc:", doc)
         var articleList;
-
         if (doc[0]) {
             articleList = doc.map((oneBlogArticle, index) => {
                 return (
                     <ImageBlocText
-                        marginLeft={index % 2 && !this.state.displayMobile ? "10%" : "0"}
+                        marginLeft={index % 2 && !this.state.displayMobile ? "5%" : "-5%"}
+                        marginTop={index == 0 ? "5%" : "10%"}
                         image={this.state.displayMobile ? oneBlogArticle.data.thumbnail_page_blog.mobile.url : oneBlogArticle.data.thumbnail_page_blog.url}
                         title={oneBlogArticle.data.page_title[0].text}
                         paragraph={oneBlogArticle.data.description[0].text}
@@ -94,8 +92,6 @@ class PrismicBlog extends Component {
                 )
             })
         }
-
-
 
         return (
 
