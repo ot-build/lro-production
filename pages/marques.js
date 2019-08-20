@@ -87,17 +87,13 @@ class Marques extends Component {
 
         const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         const { Section1Data, Section2Data, Section3Data } = this.props
-
         const { SelectionMarques, AllMarques } = this.props;
-
-        // console.log("AllMarques",AllMarques)
 
         const marqueArray = SelectionMarques.map(oneMarque => {
             return (
                 <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
                     <ImageSelection src={oneMarque.ImageSelection[0].url} alt="slide" />
                 </Link>
-
             )
         })
 
@@ -115,7 +111,6 @@ class Marques extends Component {
                 <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
                     <MobileMarquesImage src={oneMarque.ImageMarqueThumbnailMobile[0].url} alt="slide" />
                 </Link>
-
             )
         })
 
@@ -183,13 +178,13 @@ class Marques extends Component {
                             <Section3>
                                 {this.state.displayMobile ?
                                     <MobileWrapper2>
-                                    <MobileParagraph>
-                                        {Section2Data.primary.section2_description2[0].text}
-                                    </MobileParagraph>
-                                    <MobileMarquesSlider>
-                                        {MobileAllMarquesArray.slice(7)}
-                                    </MobileMarquesSlider>
-                                </MobileWrapper2>
+                                        <MobileParagraph>
+                                            {Section2Data.primary.section2_description2[0].text}
+                                        </MobileParagraph>
+                                        <MobileMarquesSlider>
+                                            {MobileAllMarquesArray.slice(7)}
+                                        </MobileMarquesSlider>
+                                    </MobileWrapper2>
                                     :
                                     <Wall2 description={Section2Data.primary.section2_description2[0].text}
                                         items={AllMarques}
@@ -247,9 +242,8 @@ justify-content: space-evenly;
 align-items:center;
 background-color: var(--dark-blue-grey);
 `
-const Section1Title = styled.p`
-font-family: Averta;
-font-size: 31px;
+const Section1Title = styled.h3`
+font-size: 25px;
 font-weight: bold;
 font-style: normal;
 font-stretch: normal;
@@ -300,8 +294,8 @@ width: 100%;
 const MobileMarquesSlider = styled.section`
 @media (max-width: 768px){
     /* margin-top: 10%; */
-    width: 90%;
-    padding-left: 10%;
+    width: 95%;
+    padding-left: 5%;
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
@@ -327,8 +321,8 @@ const MobileMarquesImage = styled.img`
 `
 
 const MobileParagraph = styled.p`
-width: 80%;
-margin-left: 10%;
+width: 90%;
+margin-left: 5%;
 font-family: GTSectraDisplayTrial-Super;
 font-size: 30px;
 font-weight: normal;

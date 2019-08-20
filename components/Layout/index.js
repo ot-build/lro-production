@@ -59,6 +59,9 @@ class Layout extends Component {
         <header id="header" className="fixed-header" ref={this.layoutRef}>
           <div className="header-wrapper" >
             <Navigation />
+            <LinkContainer>
+              <Link href="tel:0546415880"><a className="btn">05 46 41 58 80</a></Link>
+            </LinkContainer>
             <Link prefetch href="/">
               <ImageLogo src="/static/images/Navbar_icon_logo.svg" alt="menu-icon" />
             </Link>
@@ -230,6 +233,9 @@ class Layout extends Component {
                   top: 0;
                   left: 0;
                   z-index: 1000;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
                 }
 
               .header-title-container{
@@ -272,6 +278,16 @@ class Layout extends Component {
   
               .header-title-container h4{
                 font-size: 15px;                
+              }
+
+
+              .header-wrapper .btn{
+                border: solid 1px var(--dark-blue-grey);
+                color: var(--dark-blue-grey);
+              }
+
+              .header-wrapper .btn:hover{            
+                color: white;
               }
               }
 
@@ -406,5 +422,8 @@ position: absolute;
 top: 20px;
 left: 20px;
 }
+`
 
+const LinkContainer = styled.div`
+margin-left: 20%;
 `

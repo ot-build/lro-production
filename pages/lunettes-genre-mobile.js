@@ -1010,6 +1010,7 @@ class PageLunettes extends React.Component {
                           .product-list-item img {
                             width: 375px;
                             height: 262px;
+                              transform: scale(1.2);
                           }
 
                           .no-result {

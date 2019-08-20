@@ -327,7 +327,7 @@ class LunetteDetails extends React.Component {
                             @media (max-width: 768px){
                                 
                                 .lunettes-detail-wrapper {
-                                width: 80vw;
+                                width: 90vw;
                                 margin-top: 50px;
                                 }
 
@@ -386,8 +386,8 @@ class LunetteDetails extends React.Component {
                                 }
 
                                 .table-container {
-                                    margin: 10% auto;
-                                    width: 80vw;
+                                    margin: 10% 0;
+                                    width: 100%;
                                 flex-direction: column;
                                 }
 

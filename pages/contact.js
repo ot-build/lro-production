@@ -114,7 +114,7 @@ display: flex;
 justify-content: center;
 align-items: center;
 @media (max-width: 768px){
-    width: 90%;
+    width: 100%;
 }
 `
 const Section2 = styled.section`

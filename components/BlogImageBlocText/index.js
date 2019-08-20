@@ -36,6 +36,7 @@ justify-content: center;
 align-items: center;
 @media (max-width: 768px){
     flex-direction: column;
+margin-left: 10%;
 }
 `
 const BlocLeft = styled.div`
@@ -56,6 +57,7 @@ justify-content: space-between;
 @media (max-width: 768px){
 width: 90%;
 justify-content: center;
+margin-left: 0;
 }
 `
 

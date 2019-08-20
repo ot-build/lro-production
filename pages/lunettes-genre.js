@@ -348,25 +348,20 @@ class PageLunettes extends React.Component {
 
 
     render() {
+
+
         const { MetaTitle, MetaDescription, SocialCardData } = this.props;
 
+        console.log("this.state.products", this.state.products)
         const { Section1Data } = this.props;
 
         const { Optique, Solaire } = this.props;
         const { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
         const { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
-
-
         const { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
-
         const { Pantos, Rectangle, Carree, Ronde, Papillon, Ovale } = this.props;
-
         const { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
-
         const { Xsmall, Small, Medium, Large } = this.props;
-
-        const { error, loading } = this.props;
-
         const { products } = this.state;
 
         const productList = products.map((oneProduct) => {
@@ -385,6 +380,14 @@ class PageLunettes extends React.Component {
                             }
                             <h2>{oneProduct.Reference}</h2>
                             <h3>{oneProduct.Marque}</h3>
+                            <div className="couleur-container">
+                                {oneProduct.Couleur.map(oneColor => {
+                                    return (
+                                        <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
+                                    )
+                                })}
+                            </div>
+
                         </div>
                     </li>
                 </Link>
@@ -988,6 +991,21 @@ class PageLunettes extends React.Component {
                               border: 2px solid transparent;
                               cursor: pointer;
                               position: relative;
+                            }
+
+                            .product-list-item .couleur-container{
+                                width: 80%;
+                                display: flex;
+                                justify-content: space-evenly;
+                                opacity: 0;
+                            }
+                            .product-list-item:hover .couleur-container{
+                                opacity: 1;
+                            }
+
+                            .product-list-item .couleur-container img{
+                                width: 30px;
+                                height: 30px;
                             }
                             
                             .product-list-item h2 {

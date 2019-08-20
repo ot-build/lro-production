@@ -393,7 +393,11 @@ class Verres extends Component {
                             }      
                             .verres-paragraph-container p{
                                 color: #ffffff;
-                            }                    
+                            } 
+                            .verres-background-green { 
+                                padding : 10% 5%;
+                                margin-top: 5%; 
+                           }                   
                           }
                                 
                           `

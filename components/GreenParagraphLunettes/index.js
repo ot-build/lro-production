@@ -43,13 +43,13 @@ const GreenBlocText = (props) => {
                 </BlocRight>
             </Wrapper>
             <style jsx global>
-                    {`
+                {`
                     .Lunettes-YellowAsset{
                         position: absolute;
                         left: -55px;
                     }                    
                     `}
-                </style>
+            </style>
         </Bloc>
     );
 }
@@ -84,7 +84,7 @@ flex-direction: column;
 @media (max-width: 768px){
     width: 100%;
     justify-content: center;
-    padding-left: 5%;
+    padding-left: 0;
     padding-bottom: 10%;
 }
 `
@@ -96,9 +96,9 @@ text-align: ${props => props.align == 'center' ? 'center' : 'left'};
 color: #ffffff;
 @media (max-width: 768px){
 font-size: 40px;
-margin: 10%;
+width: 90%; 
+margin: 10% 5%;
 line-height: 1.2;
-width: 80%;
 }
 `
 const Paragraph = styled.p`
@@ -112,9 +112,8 @@ color: var(--dark-grey);
 
 const LinkButton = styled.div`
 @media (max-width: 768px){
-margin: 10%;
-margin-top: 0%;
-width: 80%;
+width: 90%;
+ margin: 0 5% 10%;
 }
 `
 

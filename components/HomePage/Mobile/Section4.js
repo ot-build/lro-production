@@ -67,15 +67,15 @@ color: var(--dark-grey);
 @media (max-width: 768px){
     font-size: 30px;
     width: 90%;
-    margin-left: 10%;
+    margin-left: 5%;
 }
 `
 
 const CadreSlider = styled.section`
 @media (max-width: 768px){
     margin-top: 10%;
-    width: 90%;
-    padding-left: 10%;
+    width: 95%;
+    padding-left: 5%;
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
@@ -89,7 +89,7 @@ const CadreSlider = styled.section`
         height: 3px;
       }
     ::-webkit-scrollbar-thumb {
-        background: rgba(20, 57, 49, 0.3);;
+        background: var(--dark-blue-grey);;
     }
 `
 

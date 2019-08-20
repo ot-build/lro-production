@@ -70,6 +70,7 @@ class Section2 extends Component {
                     {`
                     
                     span.section2-underlined{
+                        border: none;
                         border-bottom: 15px solid;
                         padding: 0;
                         color: var(--mango);

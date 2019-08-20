@@ -55,6 +55,8 @@ flex-direction: column;
 justify-content: center;
 @media (max-width: 768px){
     width: 90%;
+    margin-left: 0;
+
 }
 `
 

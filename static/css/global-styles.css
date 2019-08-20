@@ -176,6 +176,7 @@ p {
         letter-spacing: normal;
         text-align: center;
         color: var(--dark-blue-grey);
+        text-decoration:uppercase;
     }
     h4 {
         font-size: 15px;

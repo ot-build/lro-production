@@ -76,6 +76,7 @@ class Section2 extends Component {
                     {`
                     
                     span.section2-underlined{
+                        border: none;
                         border-bottom: 15px solid;
                         padding: 0;
                         color: var(--mango);
@@ -149,7 +150,8 @@ letter-spacing: normal;
 color: #ffffff;
 @media (max-width: 768px){
     font-size: 40px;
-    width: 80%;
+    width: 90%;
+    margin-left: 5%;
 }
 `
 const ImageAsset = styled.img``

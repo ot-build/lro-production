@@ -35,12 +35,12 @@ const SlideDrawer = props => {
           background: #f2f2ed;
           position: fixed;
           top: 0;
-          left: 0;
+          right: 0;
           width: 0;
           height: 100vh;
           z-index: 9999;
-          transform: translateX(-100%);
-          transition: transform 0.5s ease, width 0.5s ease;
+          transform: translateX(100%);
+          transition: all 1s ease;
         }
         
         .side-drawer.open {
@@ -58,6 +58,7 @@ const SlideDrawer = props => {
           display: flex;
           flex-direction: column;
           align-items: center;
+          transition: all 1s ease;
         }
         
         

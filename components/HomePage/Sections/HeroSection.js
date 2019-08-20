@@ -184,6 +184,7 @@ class HeroSection extends Component {
                         z-index: 2;
                     }
                     span.underlined{
+                        border: none;
                         border-bottom: 40px solid;
                         border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
                     }

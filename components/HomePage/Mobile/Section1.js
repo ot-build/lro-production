@@ -125,10 +125,10 @@ class HeroSection extends Component {
                                 <Link href={HeroSectionData.primary.button_href[0].text}><a className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
                             </LinkContainer>
                         </TitleContainer>
-                        <Plx className='MyAwesomeParallax' parallaxData={parallaxData}>
+                        {/* <Plx className='MyAwesomeParallax' parallaxData={parallaxData}> */}
                             <ImageMonture src={HeroSectionData.primary.central_parallax_image.url}
                                 alt={HeroSectionData.primary.central_parallax_image.alt} />
-                        </Plx>
+                        {/* </Plx> */}
                         <Plx className='Lefttree' parallaxData={parallaxLeftTree}>
                             <LeftTree src='/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png'
                                 alt={HeroSectionData.primary.left_side_parallax_image.alt} />
@@ -156,6 +156,7 @@ class HeroSection extends Component {
                         z-index: 2;
                     }
                     span.underlined{
+                        border: none;
                         border-bottom: 40px solid;
                         border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
                     }
@@ -193,7 +194,8 @@ align-items: space-evenly;
 const Topblock = styled.div`
 width: 100%;
 height: 600px;
-background-color: #f2f2ed;
+background-image: url('/static/images/Beige_background-min.png');
+background-size: cover;
 display: flex;
 flex-direction: column;
 align-items: center;
@@ -224,6 +226,8 @@ opacity: 0;
 `
 
 const ImageMonture = styled.img`
+position: absolute;
+bottom: -30px;
 width: 337px;
 height: 108px;
 `
@@ -251,8 +255,8 @@ display: flex;
 const MarquesSlider = styled.section`
 @media (max-width: 768px){
     margin-top: 10%;
-    width: 90%;
-    padding-left: 10%;
+    width: 95%;
+    padding-left: 5%;
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
@@ -266,7 +270,7 @@ const MarquesSlider = styled.section`
         height: 3px;
       }
     ::-webkit-scrollbar-thumb {
-        background: rgba(20, 57, 49, 0.3);;
+        background: var(--dark-blue-grey);
     }
 `
 
