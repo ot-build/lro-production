@@ -5,7 +5,11 @@ import Navigation from "Components/Desktop-navigation";
 import Toolbar from 'Components/myNavBar/Toolbar/Toolbar';
 import SlideDrawer from 'Components/myNavBar/SlideDrawer/SlideDrawer';
 import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
+import GoogleTagManager from 'Components/_Abstract/TagManager'
 import styled from "styled-components"
+
+// 
+// GTM-ND5LH2S
 
 class Layout extends Component {
   constructor(props) {
@@ -53,6 +57,7 @@ class Layout extends Component {
           <meta property="og:image" content={ogImage && ogImage.url} />
           <meta property="og:image:alt" content={ogImage && ogImage.alt} />
           <meta property="og:url" content={ogUrl} />
+          <GoogleTagManager gtmId="GTM-ND5LH2S" />
         </Head>
 
 
@@ -313,6 +318,7 @@ width: 100vw;
 display: flex;
 flex-direction:column;
 align-items: center;
+justify-content: flex-end;
 @media (max-width: 768px){
  height: auto;
 }

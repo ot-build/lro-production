@@ -36,7 +36,7 @@ const SlideDrawer = props => {
           position: fixed;
           top: 0;
           right: 0;
-          width: 0;
+          width: 100vw;
           height: 100vh;
           z-index: 9999;
           transform: translateX(100%);
@@ -45,22 +45,15 @@ const SlideDrawer = props => {
         
         .side-drawer.open {
           transform: translateX(0);
-          width: 100vw;
         }
         
-        .side-drawer ul {
-          display: none;
-        }
-
-        .side-drawer.open ul {
+        .side-drawer ul, .side-drawer.open ul {
+          display: flex;
           padding: 0;
           margin: 0;
-          display: flex;
           flex-direction: column;
           align-items: center;
-          transition: all 1s ease;
         }
-        
         
         .side-drawer img {
           display: none;
@@ -72,11 +65,11 @@ const SlideDrawer = props => {
           right: 20px;
         }
         
-        .side-drawer.open ul li {
+        .side-drawer ul li {
           list-style-type: none;
         }
         
-        .side-drawer.open ul a {
+        .side-drawer ul a, .side-drawer.open ul a {
           text-decoration: none;
           text-align: center;
           font-size: 25px;
