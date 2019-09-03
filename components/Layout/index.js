@@ -8,6 +8,9 @@ import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
 import GoogleTagManager from 'Components/_Abstract/TagManager'
 import styled from "styled-components"
 
+import ReactGA from 'react-ga';
+ReactGA.initialize('UA-146911573-1');
+
 // 
 // GTM-ND5LH2S
 
