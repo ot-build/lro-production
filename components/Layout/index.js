@@ -8,8 +8,6 @@ import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
 import GoogleTagManager from 'Components/_Abstract/TagManager'
 import styled from "styled-components"
 
-import ReactGA from 'react-ga';
-ReactGA.initialize('UA-146911573-1');
 
 // 
 // GTM-ND5LH2S
@@ -52,7 +50,7 @@ class Layout extends Component {
       <React.Fragment>
 
         <Head>
-          <GoogleTagManager gtmId="GTM-ND5LH2S" />
+          {/* <GoogleTagManager gtmId="GTM-ND5LH2S" /> */}
           <title>{title}</title>
           <meta name="description" content={description} />
           {/* Facebook cards */}

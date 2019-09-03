@@ -5,8 +5,10 @@ import { ServerStyleSheet } from 'styled-components'
 
 export default class MyDocument extends Document {
   static async getInitialProps(ctx) {
+
     const sheet = new ServerStyleSheet()
     const originalRenderPage = ctx.renderPage
+    const isProduction = process.env.NODE_DEV === 'production';
 
     try {
       ctx.renderPage = () =>
@@ -17,6 +19,7 @@ export default class MyDocument extends Document {
       const initialProps = await Document.getInitialProps(ctx)
       return {
         ...initialProps,
+        isProduction,
         styles: (
           <>
             {initialProps.styles}
@@ -28,12 +31,20 @@ export default class MyDocument extends Document {
       sheet.seal()
     }
   }
+  setGoogleTags() {
+    return {
+      __html: `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-146911573-1');
+      `
+    };
+  }
   render() {
     return (
       <html lang="en-US">
         <Head>
-
-
           <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
 
           <meta name="google-site-verification" content="P8rqvN29psSSZfO-zSsdo0-RVorGa0O2FVRcZxvrW0Y" />
@@ -59,6 +70,14 @@ export default class MyDocument extends Document {
 
           <Main />
           <NextScript />
+          <React.Fragment>
+            <script
+              async
+              src="https://www.googletagmanager.com/gtag/js?id=UA-146911573-1"
+            />
+            {/* We call the function above to inject the contents of the script tag */}
+            <script dangerouslySetInnerHTML={this.setGoogleTags()} />
+          </React.Fragment>
         </body>
       </html>
     );
