@@ -32,6 +32,8 @@ export default class MyDocument extends Document {
     return (
       <html lang="en-US">
         <Head>
+
+
           <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
 
           <meta name="google-site-verification" content="P8rqvN29psSSZfO-zSsdo0-RVorGa0O2FVRcZxvrW0Y" />
@@ -53,8 +55,6 @@ export default class MyDocument extends Document {
 
         </Head>
         <body>
-          {/* <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ND5LH2S"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> */}
           <title>La Rochelle Optique</title>
 
           <Main />

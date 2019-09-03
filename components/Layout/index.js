@@ -49,6 +49,7 @@ class Layout extends Component {
       <React.Fragment>
 
         <Head>
+          <GoogleTagManager gtmId="GTM-ND5LH2S" />
           <title>{title}</title>
           <meta name="description" content={description} />
           {/* Facebook cards */}
@@ -57,8 +58,8 @@ class Layout extends Component {
           <meta property="og:image" content={ogImage && ogImage.url} />
           <meta property="og:image:alt" content={ogImage && ogImage.alt} />
           <meta property="og:url" content={ogUrl} />
-          <GoogleTagManager gtmId="GTM-ND5LH2S" />
         </Head>
+
 
 
         <header id="header" className="fixed-header" ref={this.layoutRef}>
