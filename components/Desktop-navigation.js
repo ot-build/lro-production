@@ -9,7 +9,7 @@ const Navbar = posed.nav({
     delayChildren: 1000,
     staggerChildren: 100,
   },
-  closed: {delay: 300 }
+  closed: { delay: 300 }
 });
 const Item = posed.li({
   open: { opacity: 1 },
@@ -70,6 +70,10 @@ class Navigation extends Component {
             <OneLink>
               <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
+            {/* <OneLink>
+              <a href="#" class="snipcart-checkout">Panier</a>
+              
+            </OneLink> */}
           </HalfNav>
         </MyNav>
       </React.Fragment>

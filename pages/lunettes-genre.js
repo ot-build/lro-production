@@ -387,7 +387,7 @@ class PageLunettes extends React.Component {
                                     )
                                 })}
                             </div>
-                            <button
+                            {/* <button
                                 className="snipcart-add-item product__button btn"
                                 data-item-id={oneProduct._id}
                                 data-item-name={oneProduct.Reference}
@@ -395,8 +395,8 @@ class PageLunettes extends React.Component {
                                 data-item-url={`/lunettes-details?product_id=${oneProduct._id}`}
                                 data-item-image={oneProduct.Photo[0].url}
                             >
-                                Add to cart
-                        </button>
+                                Ajouter au panier
+                        </button> */}
 
                         </div>
 

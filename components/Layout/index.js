@@ -59,7 +59,9 @@ class Layout extends Component {
           <meta property="og:description" content={ogDescription} />
           <meta property="og:image" content={ogImage && ogImage.url} />
           <meta property="og:image:alt" content={ogImage && ogImage.alt} />
-          <meta property="og:url" content={ogUrl} />          
+          <meta property="og:url" content={ogUrl} />
+          <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
+          <script src="https://cdn.snipcart.com/scripts/2.0/snipcart.js" data-api-key={process.env.SNIPCART_API_KEY} id="snipcart"></script>
         </Head>
 
 
