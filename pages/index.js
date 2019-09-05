@@ -109,7 +109,7 @@ class Index extends React.Component {
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
-                    // transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
+                    transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
                     transition: "all ease 1s",
                 }}>
                     {/* <div style={{
@@ -120,7 +120,7 @@ class Index extends React.Component {
                     }} > */}
                         <Lottie isPaused={this.state.animationPause} options={{
                             animationData: data,
-                            loop: true,
+                            loop: false,
                             autoplay: false,
                         }}
                         />
