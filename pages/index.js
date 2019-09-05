@@ -1,6 +1,14 @@
 require('intersection-observer');
 import Prismic from 'prismic-javascript';
 
+import Lottie from 'lottie-react-web'
+// import data from '/static/LRO_preloaderV2.json'
+import data from '/static/lottie-transform.json'
+import mobileData from '/static/LRO_preloader_mobile_lottiedl.json'
+
+// import data from '/static/LRO_preloader_converted.json'
+
+// import data from '/static/Preloader_3sec.json'
 
 import Layout from "Components/Layout"
 import HeroSection from "Components/HomePage/Sections/HeroSection"
@@ -15,6 +23,14 @@ import Section7 from "Components/HomePage/Sections/Section7"
 import MobileSection1 from "Components/HomePage/Mobile/Section1"
 import MobileSection4 from "Components/HomePage/Mobile/Section4"
 
+import { connect } from "react-redux";
+import { homeAnimationCount } from "~/store/actions/homeanimation";
+
+function mapStateToProps(state) {
+    return {
+        count: state.homeAnime.count,
+    }
+};
 
 class Index extends React.Component {
     constructor(props) {
@@ -25,6 +41,15 @@ class Index extends React.Component {
     }
 
     componentDidMount() {
+        setTimeout(() => {
+            this.setState({ AnimationDone: true }, () => {
+                this.props.dispatch(homeAnimationCount(1))
+            })
+        }, 4500)
+
+        setTimeout(() => {
+            this.setState({ animationPause: false })
+        }, 500)
         window.addEventListener("resize", this.resize.bind(this));
         this.resize();
     }
@@ -32,6 +57,7 @@ class Index extends React.Component {
     resize() {
         this.setState({ displayMobile: window.innerWidth <= 760 });
     }
+
 
     static async getInitialProps({ req, res, query }) {
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
@@ -70,8 +96,36 @@ class Index extends React.Component {
     render() {
         const { MetaTitle, SocialCardData, MetaDescription, HeroSectionData, Section2Data, Section3Data, Section4Data, Section5Data, Section6Data, Section7Data } = this.props;
         const { displayMobile } = this.state;
+        const { count } = this.props;
         return (
             <React.Fragment>
+                <div ref={this.homeRef} style={{
+                    width: "100vw",
+                    height: "100vh",
+                    backgroundImage: `url('/static/images/Beige_background-min.png')`,
+                    position: "fixed",
+                    top: "0",
+                    zIndex: "9999",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    // transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
+                    transition: "all ease 1s",
+                }}>
+                    {/* <div style={{
+                        width: "100%",
+                        height: "100vh",
+                        transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
+                        transition: "height ease 1s",
+                    }} > */}
+                        <Lottie isPaused={this.state.animationPause} options={{
+                            animationData: data,
+                            loop: true,
+                            autoplay: false,
+                        }}
+                        />
+                    {/* </div> */}
+                </div>
                 <Layout home
                     title={MetaTitle}
                     description={MetaDescription}
@@ -110,4 +164,4 @@ class Index extends React.Component {
     }
 }
 
-export default Index;
+export default connect(mapStateToProps)(Index);
