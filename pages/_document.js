@@ -43,7 +43,7 @@ export default class MyDocument extends Document {
   }
   render() {
     return (
-      <html lang="en-US">
+      <html lang="fr">
         <Head>
           <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
 
@@ -70,14 +70,12 @@ export default class MyDocument extends Document {
 
           <Main />
           <NextScript />
-          <React.Fragment>
-            <script
-              async
-              src="https://www.googletagmanager.com/gtag/js?id=UA-146911573-1"
-            />
-            {/* We call the function above to inject the contents of the script tag */}
-            <script dangerouslySetInnerHTML={this.setGoogleTags()} />
-          </React.Fragment>
+          {/* <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=UA-146911573-1"
+          /> */}
+          {/* We call the function above to inject the contents of the script tag */}
+          {/* <script dangerouslySetInnerHTML={this.setGoogleTags()} /> */}
         </body>
       </html>
     );

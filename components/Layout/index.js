@@ -5,8 +5,8 @@ import Navigation from "Components/Desktop-navigation";
 import Toolbar from 'Components/myNavBar/Toolbar/Toolbar';
 import SlideDrawer from 'Components/myNavBar/SlideDrawer/SlideDrawer';
 import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
-import GoogleTagManager from 'Components/_Abstract/TagManager'
 import styled from "styled-components"
+import GoogleTagManager from 'Components/_Abstract/TagManager'
 
 
 // 
@@ -52,6 +52,7 @@ class Layout extends Component {
         <Head>
           {/* <ScrollLocator /> */}
           <GoogleTagManager gtmId="GTM-ND5LH2S" />
+
           <title>{title}</title>
           <meta name="description" content={description} />
           {/* Facebook cards */}

@@ -124,7 +124,7 @@ class HeroSection extends Component {
                             <Subtitle>{HeroSectionData.primary.page_subtitle[0].text}</Subtitle>
                             <Title>{HeroSectionData.primary.page_title[0].text} <span className="underlined">{HeroSectionData.primary.underlined_title_word[0].text}</span> </Title>
                             <LinkContainer>
-                                <Link href={HeroSectionData.primary.button_href[0].text}><a className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
+                                <Link href={HeroSectionData.primary.button_href[0].text}><a id="gtm-hp-marques" className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
                             </LinkContainer>
                         </TitleContainer>
                         <Plx className='MyAwesomeParallax' parallaxData={parallaxData}>
