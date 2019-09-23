@@ -70,10 +70,9 @@ class Navigation extends Component {
             <OneLink>
               <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
-            {/* <OneLink>
-              <a href="#" class="snipcart-checkout">Panier</a>
-              
-            </OneLink> */}
+            <OneLink>
+              <a href="#" class="snipcart-checkout"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
+            </OneLink>
           </HalfNav>
         </MyNav>
       </React.Fragment>

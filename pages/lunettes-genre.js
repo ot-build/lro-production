@@ -366,42 +366,45 @@ class PageLunettes extends React.Component {
 
         const productList = products.map((oneProduct) => {
             return (
-                <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`}
-                    key={oneProduct._id} >
-                    <li ref={this.setRef}
-                        id={oneProduct._id}
-                    >
-                        <div className="product-list-item"
+                <React.Fragment>
+                    <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`}
+                        key={oneProduct._id} >
+                        <li ref={this.setRef}
                             id={oneProduct._id}
                         >
-                            {oneProduct.Photo ?
-                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.Reference} /> :
-                                <img src="" alt={oneProduct.Reference} />
-                            }
-                            <h2>{oneProduct.Reference}</h2>
-                            <h3>{oneProduct.Marque}</h3>
-                            <div className="couleur-container">
-                                {oneProduct.Couleur.map(oneColor => {
-                                    return (
-                                        <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
-                                    )
-                                })}
-                            </div>
-                            {/* <button
-                                className="snipcart-add-item product__button btn"
-                                data-item-id={oneProduct._id}
-                                data-item-name={oneProduct.Reference}
-                                data-item-price="20"
-                                data-item-url={`/lunettes-details?product_id=${oneProduct._id}`}
-                                data-item-image={oneProduct.Photo[0].url}
+                            <div className="product-list-item"
+                                id={oneProduct._id}
                             >
-                                Ajouter au panier
-                        </button> */}
+                                {oneProduct.Photo ?
+                                    <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.Reference} /> :
+                                    <img src="" alt={oneProduct.Reference} />
+                                }
+                                <h2>{oneProduct.Reference}</h2>
+                                <h3>{oneProduct.Marque}</h3>
+                                <div className="couleur-container">
+                                    {oneProduct.Couleur.map(oneColor => {
+                                        return (
+                                            <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
+                                        )
+                                    })}
+                                </div>
 
-                        </div>
 
-                    </li>
-                </Link>
+                            </div>
+
+                        </li>
+                    </Link>
+                    <div 
+                        className="snipcart-add-item product__button"
+                        data-item-id={oneProduct._id}
+                        data-item-name={oneProduct.Reference}
+                        data-item-price="20"
+                        data-item-url={`/lunettes-details?product_id=${oneProduct._id}`}
+                        data-item-image={oneProduct.Photo[0].url}
+                    >
+                        <img src="/static/images/shopping-cart.svg" alt="shopping cart" />
+                    </div>
+                </React.Fragment>
             )
 
         });

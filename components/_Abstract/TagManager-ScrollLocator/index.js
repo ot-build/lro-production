@@ -2,7 +2,7 @@ import React from 'react'
 import styled from 'styled-components'
 
 
-export class ScrollLocator extends React.Component {
+export default class ScrollLocator extends React.Component {
 
     mainDiv = null
 
@@ -24,7 +24,7 @@ export class ScrollLocator extends React.Component {
 
 const ScrollLoc = styled.div`
   position: absolute;
-  top: ${props => props.div && props.div.scrollHeight * props.perCent}px;
+  top: ${props => props.div && `${props.div.scrollHeight * props.perCent} px`};
   height: 50px;
   width: 50px;
 `

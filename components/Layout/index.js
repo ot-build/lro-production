@@ -7,6 +7,7 @@ import SlideDrawer from 'Components/myNavBar/SlideDrawer/SlideDrawer';
 import Backdrop from 'Components/myNavBar/Backdrop/Backdrop';
 import styled from "styled-components"
 import GoogleTagManager from 'Components/_Abstract/TagManager'
+import ScrollLocator from 'Components/_Abstract/TagManager-ScrollLocator'
 
 
 // 
@@ -50,7 +51,7 @@ class Layout extends Component {
       <React.Fragment>
 
         <Head>
-          {/* <ScrollLocator /> */}
+          <ScrollLocator />
           <GoogleTagManager gtmId="GTM-ND5LH2S" />
 
           <title>{title}</title>
@@ -62,7 +63,7 @@ class Layout extends Component {
           <meta property="og:image:alt" content={ogImage && ogImage.alt} />
           <meta property="og:url" content={ogUrl} />
           <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.2/jquery.min.js"></script>
-          <script src="https://cdn.snipcart.com/scripts/2.0/snipcart.js" data-api-key={process.env.SNIPCART_API_KEY} id="snipcart"></script>
+          <script src="https://cdn.snipcart.com/scripts/2.0/snipcart.js" data-api-key={process.env.SNIPCART_API_KEY} id="snipcart" ></script>
         </Head>
 
 
