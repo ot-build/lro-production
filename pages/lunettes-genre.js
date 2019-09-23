@@ -366,11 +366,8 @@ class PageLunettes extends React.Component {
 
         const productList = products.map((oneProduct) => {
             return (
-                <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`}
-                    key={oneProduct._id} >
-                    <li ref={this.setRef}
-                        id={oneProduct._id}
-                    >
+                <li ref={this.setRef} id={oneProduct._id}>
+                    <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`} key={oneProduct._id} >
                         <div className="product-list-item"
                             id={oneProduct._id}
                         >
@@ -388,8 +385,19 @@ class PageLunettes extends React.Component {
                                 })}
                             </div>
                         </div>
-                    </li>
-                </Link>
+
+                    </Link>
+                    <div
+                        className="snipcart-add-item product__button snip-prod"
+                        data-item-id={oneProduct._id}
+                        data-item-name={oneProduct.Reference}
+                        data-item-price="2"
+                        data-item-url={`/lunettes-genre?type=${this.props.type}`}
+                        data-item-image={oneProduct.Photo[0].url}
+                    >
+                        <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
+                    </div>
+                </li>
             )
 
         });
@@ -978,6 +986,7 @@ class PageLunettes extends React.Component {
                             
                             .product-list li{
                             width: 40%;
+                            position: relative;
                             }
                             
                             .product-list-item {
@@ -1007,8 +1016,11 @@ class PageLunettes extends React.Component {
                                 height: 30px;
                             }
 
-                            .product-list-item .snip-prod{
+                            .product-list li .snip-prod{
                                 opacity: 0;
+                                position: absolute;
+                                top: 10px;
+                                right: 10px;
                             }
                             
                             .product-list-item h2 {
@@ -1047,10 +1059,13 @@ class PageLunettes extends React.Component {
                             }
                                                         
                             
-                            .product-list-item:hover h2, .product-list-item:hover h3, .product-list-item:hover .snip-prod {
+                            .product-list li:hover h2, .product-list li:hover h3 {
                               opacity: 1;
-                            }                           
+                            }                                                         
 
+                            .product-list li:hover .snip-prod{
+                                opacity: 1;
+                            }
                             .product-list-item:hover {
                                 background-color: #f2f2ed;
                             }

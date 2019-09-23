@@ -107,26 +107,17 @@ class LunetteDetails extends React.Component {
                                     <h1>{data.Reference}</h1>
                                 </div>
                                 <Link prefetch href={`/lunettes-details?product_id=${this.state.previousId}`}>
-                                    <img className="lunettes-details-previous-product" src="/static/images/PageEquipe/icon_green_leftarrow.svg" alt="arrow previous product" />
+                                    <img style={{ display: this.state.previousId ? "block" : 'none' }} className="lunettes-details-previous-product" src="/static/images/PageEquipe/icon_green_leftarrow.svg" alt="arrow previous product" />
                                 </Link>
                                 <Link prefetch href={`/lunettes-details?product_id=${this.state.nextId}`}>
-                                    <img className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
+                                    <img style={{ display: this.state.nextId ? "block" : 'none' }} className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
                                 </Link>
 
                             </div>
 
 
                             <div className="table-container" >
-                                <div
-                                    className="snipcart-add-item product__button"
-                                    data-item-id={data._id}
-                                    data-item-name={data.Reference}
-                                    data-item-price="2"
-                                    data-item-url={`/lunettes-details?product_id=${data._id}`}
-                                    data-item-image={data.Photo[0].url}
-                                >
-                                    <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
-                                </div>
+                                
                                 <table>
                                     <tbody>
                                         <tr>
