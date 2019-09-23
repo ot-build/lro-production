@@ -1007,7 +1007,7 @@ class PageLunettes extends React.Component {
                                 justify-content: space-evenly;
                                 opacity: 0;
                             }
-                            .product-list-item:hover .couleur-container{
+                            .product-list li:hover .couleur-container{
                                 opacity: 1;
                             }
 
@@ -1021,6 +1021,8 @@ class PageLunettes extends React.Component {
                                 position: absolute;
                                 top: 10px;
                                 right: 10px;
+                                cursor: pointer;
+                                transition: transform 0.5s ease;
                             }
                             
                             .product-list-item h2 {
@@ -1066,7 +1068,12 @@ class PageLunettes extends React.Component {
                             .product-list li:hover .snip-prod{
                                 opacity: 1;
                             }
-                            .product-list-item:hover {
+
+                            .product-list li .snip-prod:hover {
+                                transform: scale(1.2);
+                            }
+
+                            .product-list li:hover .product-list-item {
                                 background-color: #f2f2ed;
                             }
                                                        
