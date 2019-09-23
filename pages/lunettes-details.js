@@ -101,7 +101,7 @@ class LunetteDetails extends React.Component {
                     <section className="product-details">
                         <div className="lunettes-detail-wrapper" >
                             <div className="lunettes-img-container" >
-                                <img className="central-img" src={this.state.displayMobile?data.PhotoLargeMobile[0].url:data.PhotoLarge[0].url} alt="Product " />
+                                <img className="central-img" src={this.state.displayMobile ? data.PhotoLargeMobile[0].url : data.PhotoLarge[0].url} alt="Product " />
                                 <div className="lunettes-title-container">
                                     <h4>{data.Marque}</h4>
                                     <h1>{data.Reference}</h1>
@@ -112,9 +112,21 @@ class LunetteDetails extends React.Component {
                                 <Link prefetch href={`/lunettes-details?product_id=${this.state.nextId}`}>
                                     <img className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
                                 </Link>
+
                             </div>
 
+
                             <div className="table-container" >
+                                <div
+                                    className="snipcart-add-item product__button"
+                                    data-item-id={data._id}
+                                    data-item-name={data.Reference}
+                                    data-item-price="2"
+                                    data-item-url="https://la-rochelle-optique-production.herokuapp.com"
+                                    data-item-image={data.Photo[0].url}
+                                >
+                                    <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
+                                </div>
                                 <table>
                                     <tbody>
                                         <tr>

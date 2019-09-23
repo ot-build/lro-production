@@ -387,19 +387,7 @@ class PageLunettes extends React.Component {
                                     )
                                 })}
                             </div>
-                            <div
-                                className="snipcart-add-item product__button snip-prod"
-                                data-item-id={oneProduct._id}
-                                data-item-name={oneProduct.Reference}
-                                data-item-price="2"
-                                data-item-url="https://la-rochelle-optique-production.herokuapp.com"
-                                data-item-image={oneProduct.Photo[0].url}
-                            >
-                                <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
-                            </div>
-
                         </div>
-
                     </li>
                 </Link>
             )
