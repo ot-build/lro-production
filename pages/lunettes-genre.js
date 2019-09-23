@@ -388,14 +388,14 @@ class PageLunettes extends React.Component {
                                 })}
                             </div>
                             <div
-                                className="snipcart-add-item product__button"
+                                className="snipcart-add-item product__button snip-prod"
                                 data-item-id={oneProduct._id}
                                 data-item-name={oneProduct.Reference}
                                 data-item-price="2"
-                                data-item-url={`/lunettes-details?product_id=${oneProduct._id}`}
+                                data-item-url="https://la-rochelle-optique-production.herokuapp.com"
                                 data-item-image={oneProduct.Photo[0].url}
                             >
-                                <img style={{ width: "20px", height: "20px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
+                                <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
                             </div>
 
                         </div>
@@ -1018,6 +1018,10 @@ class PageLunettes extends React.Component {
                                 width: 30px;
                                 height: 30px;
                             }
+
+                            .product-list-item .snip-prod{
+                                opacity: 0;
+                            }
                             
                             .product-list-item h2 {
                               margin-top: -25%;
@@ -1055,9 +1059,9 @@ class PageLunettes extends React.Component {
                             }
                                                         
                             
-                            .product-list-item:hover h2, .product-list-item:hover h3 {
+                            .product-list-item:hover h2, .product-list-item:hover h3, .product-list-item:hover .snip-prod {
                               opacity: 1;
-                            }
+                            }                           
 
                             .product-list-item:hover {
                                 background-color: #f2f2ed;
