@@ -122,7 +122,7 @@ class LunetteDetails extends React.Component {
                                     data-item-id={data._id}
                                     data-item-name={data.Reference}
                                     data-item-price="2"
-                                    data-item-url="/"
+                                    data-item-url={`/lunettes-details?product_id=${data._id}`}
                                     data-item-image={data.Photo[0].url}
                                 >
                                     <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
