@@ -36,16 +36,19 @@ class Index extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            displayMobile: false
+            displayMobile: false,
+            goAnime: false,
+            animationPause: true,
         };
     }
 
     componentDidMount() {
+        this.setState({ goAnime: true })
         setTimeout(() => {
             this.setState({ AnimationDone: true }, () => {
                 this.props.dispatch(homeAnimationCount(1))
             })
-        }, 4500)
+        }, 5500)
 
         setTimeout(() => {
             this.setState({ animationPause: false })
@@ -53,6 +56,7 @@ class Index extends React.Component {
         window.addEventListener("resize", this.resize.bind(this));
         this.resize();
     }
+
 
     resize() {
         this.setState({ displayMobile: window.innerWidth <= 760 });
@@ -101,30 +105,22 @@ class Index extends React.Component {
             <React.Fragment>
                 <div ref={this.homeRef} style={{
                     width: "100vw",
-                    height: "100vh",
+                    height: this.state.AnimationDone ? "0" : count === 0 ? "100vh" : "0",
                     backgroundImage: `url('/static/images/Beige_background-min.png')`,
                     position: "fixed",
                     top: "0",
-                    zIndex: "9999",
+                    zIndex: this.state.goAnime ? "9999" : "-1",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",
-                    transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
                     transition: "all ease 1s",
                 }}>
-                    {/* <div style={{
-                        width: "100%",
-                        height: "100vh",
-                        transform: this.state.AnimationDone ? "translateY(-100%)" : count === 0 ? "translateY(0)" : "translateY(-100%)",
-                        transition: "height ease 1s",
-                    }} > */}
-                        <Lottie isPaused={this.state.animationPause} options={{
-                            animationData: data,
-                            loop: false,
-                            autoplay: false,
-                        }}
-                        />
-                    {/* </div> */}
+                    <Lottie isPaused={this.state.animationPause} options={{
+                        animationData: data,
+                        loop: false,
+                        autoplay: false,
+                    }}
+                    />
                 </div>
                 <Layout home
                     title={MetaTitle}
