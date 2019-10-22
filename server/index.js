@@ -41,6 +41,7 @@ nextApp.prepare().then(() => {
     app.use('/api', require('./routes/lunettes-db'));
     app.use('/api', require('./routes/verres-db'));
     app.use('/api', require('./routes/marques-db'));
+    app.use('/api', require('./routes/lunettes-outlet-db'));
 
 
     app.get('/marques-details/:product_id', (req, res) => {
@@ -49,6 +50,10 @@ nextApp.prepare().then(() => {
 
     app.get('/lunettes-details/:product_id', (req, res) => {
         return nextApp.render(req, res, '/lunettes-details', { product_id: req.params.product_id })
+    })
+
+    app.get('/lunettes-details-outlet/:product_id', (req, res) => {
+        return nextApp.render(req, res, '/lunettes-details-outlet', { product_id: req.params.product_id })
     })
 
     app.get('/blog-details/:article_uid', (req, res) => {

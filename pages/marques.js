@@ -157,7 +157,7 @@ class Marques extends Component {
 
 
 
-                            <Section2>
+                            <Section2 style={{ display: !this.state.displayAll ? "none" : "block" }}>
                                 {this.state.displayMobile ?
                                     <MobileWrapper>
                                         <MobileParagraph>
@@ -175,7 +175,7 @@ class Marques extends Component {
                                 }
                             </Section2>
 
-                            <Section3>
+                            <Section3 style={{ display: !this.state.displayAll ? "none" : "block" }} >
                                 {this.state.displayMobile ?
                                     <MobileWrapper2>
                                         <MobileParagraph>
@@ -192,7 +192,7 @@ class Marques extends Component {
                                 }
                             </Section3>
 
-                            <Section4>
+                            <Section4 style={{ display: !this.state.displayAll ? "none" : "block" }} >
                                 <GreenBloc
                                     zindex="0"
                                     image={Section3Data.primary.section3_image.url}

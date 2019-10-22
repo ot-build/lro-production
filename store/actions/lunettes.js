@@ -20,6 +20,20 @@ export function fetchProducts(kind) {
   };
 }
 
+export function fetchProductsOutlet(kind) {
+  return dispatch => {
+    dispatch(fetchProductsBegin());
+    return fetch(`${process.env.API_URL}/lunettes-outlet`, { mode: 'cors' })
+      .then(handleErrors)
+      .then(res => res.json())
+      .then(products => {
+        dispatch(fetchProductsSuccess(products));
+        return products;
+      })
+      .catch(error => dispatch(fetchProductsFailure(error)));
+  };
+}
+
 // Handle HTTP errors since fetch won't.
 function handleErrors(response) {
   if (!response.ok) {

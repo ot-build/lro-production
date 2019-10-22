@@ -3,7 +3,6 @@ import posed from 'react-pose';
 import Link from "next/link";
 import styled from "styled-components"
 
-
 const Navbar = posed.nav({
   open: {
     delayChildren: 1000,
@@ -20,7 +19,10 @@ class Navigation extends Component {
   constructor(props) {
     super(props);
     this.state = {
+      openDropdown: "",
     };
+    this.openSelectedDropdown = this.openSelectedDropdown.bind(this);
+    this.closeSelectedDropdown = this.closeSelectedDropdown.bind(this);
   }
 
   componentDidMount() {
@@ -29,6 +31,15 @@ class Navigation extends Component {
 
   animate = () => this.setState({ isOpen: !this.state.isOpen });
 
+  closeSelectedDropdown() {
+    this.setState({ openDropdown: "" });
+  }
+
+  openSelectedDropdown(e) {
+    e.preventDefault();
+    const openDropdown = e.target.id;
+    this.setState({ openDropdown });
+  }
 
   render() {
     const { isOpen } = this.state;
@@ -41,7 +52,16 @@ class Navigation extends Component {
               <Link prefetch href="/marques"><OneLinkA>Marques</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <Link prefetch href="/lunettes"><OneLinkA>Lunettes</OneLinkA></Link>
+              <div className="one-dropdown-link">
+                <Link href="/lunettes"><OneLinkA id="openLunettes" onMouseEnter={this.openSelectedDropdown} className="one-link" >Lunettes</OneLinkA></Link>
+                <div id="openLunettes" className={this.state.openDropdown === "openLunettes" ? "active-dropdown-link-container" : "dropdown-link-container"} onMouseLeave={this.closeSelectedDropdown} >
+                  <div className="triangle" ></div>
+                  <Link prefetch href="/lunettes-genre?type=Femme"><OneLinkA>Femmes</OneLinkA></Link>
+                  <Link prefetch href="/lunettes-genre?type=Homme"><OneLinkA>Hommes</OneLinkA></Link>
+                  <Link prefetch href="/lunettes-genre?type=Enfant"><OneLinkA>Enfants</OneLinkA></Link>
+                  <Link prefetch href="/lunettes-outlet"><OneLinkA style={{ color: "#f6443d" }}>Ventes Privées ( jusqu'à -60% ) </OneLinkA></Link>
+                </div>
+              </div>
             </OneLink>
             <OneLink>
               <Link prefetch href="/verres"><OneLinkA>Verres</OneLinkA></Link>
@@ -57,7 +77,7 @@ class Navigation extends Component {
             </a>
           </Link>
 
-          <HalfNav>
+          <HalfNavRight>
             <OneLink>
               <Link prefetch href="/equipe"><OneLinkA>L'équipe</OneLinkA></Link>
             </OneLink>
@@ -71,15 +91,99 @@ class Navigation extends Component {
               <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <a href="#" class="snipcart-checkout"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
+              <div class="snipcart-summary summary-container">
+                <a href="#" class="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
+                <span class="snipcart-total-items total-items"></span>
+              </div>
+
             </OneLink>
-          </HalfNav>
+          </HalfNavRight>
         </MyNav>
+
+        <style jsx global>
+          {`
+
+            .summary-container{
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            .total-items{
+              margin-left: -30%;
+              font-family: Averta;
+              font-size: 17px;
+              font-weight: 600;
+              font-stretch: normal;
+              font-style: normal;
+              line-height: normal;
+              letter-spacing: normal;
+              color: var(--mango);
+            }
+
+          /* -----------------Dropdown Navbar-------------------------- */
+
+          .active-dropdown-link-container {
+              position: absolute;
+              width: 250px;
+              top: 35px;
+              left: -108px;
+              padding: 19%;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              background-color: #f2f2ed;
+              z-index: 2;
+          }
+
+          .active-dropdown-link-container a{
+            margin: 5%;
+          }
+          
+          .triangle {
+              position: absolute;
+              top: -15px;
+              width: 0;
+              height: 0;
+              border-left: 15px solid transparent;
+              border-right: 15px solid transparent;
+              border-bottom: 15px solid #f2f2ed;
+          }
+          
+          .dropdown-link-container {
+              display: none;
+          }
+          
+          .one-dropdown-link {
+              cursor: pointer;
+              position: relative;
+              text-align: center;
+              text-decoration: none;
+              // font-family: 'Brandon-Grotesque';
+              font-size: 17px;
+              font-weight: normal;
+              font-style: normal;
+              font-stretch: normal;
+              line-height: normal;
+              letter-spacing: normal;
+              text-align: center;
+              color: rgba(36, 41, 48, 0.6);
+          }
+
+          .one-dropdown-link a{
+            text-decoration: none;
+          }
+
+          
+          .active-dropdown-link-container .one-link {
+              margin: 5%;
+          }
+
+          `}
+        </style>
       </React.Fragment>
     );
   }
 }
-
 
 export default Navigation;
 
@@ -96,13 +200,12 @@ const MyNav = styled(Navbar)`
     display: none;
   }
 `
-
 const OneLink = styled(Item)`
 cursor: pointer;
 list-style-type: none;
 opacity: 0;
+position: relative;
 `
-
 const OneLinkA = styled.a`
   display: block;
   white-space: nowrap;
@@ -121,5 +224,12 @@ const HalfNav = styled.div`
 width: 33%;
 display: flex;
 justify-content: space-between;
+align-items: center;
+`
 
+const HalfNavRight = styled.div`
+width: 35%;
+display: flex;
+justify-content: space-between;
+align-items: center;
 `

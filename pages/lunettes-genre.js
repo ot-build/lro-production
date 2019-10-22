@@ -352,7 +352,6 @@ class PageLunettes extends React.Component {
 
         const { MetaTitle, MetaDescription, SocialCardData } = this.props;
 
-        console.log("this.state.products", this.state.products)
         const { Section1Data } = this.props;
 
         const { Optique, Solaire } = this.props;
@@ -387,7 +386,7 @@ class PageLunettes extends React.Component {
                         </div>
 
                     </Link>
-                    <div
+                    {/* <div
                         className="snipcart-add-item product__button snip-prod"
                         data-item-id={oneProduct._id}
                         data-item-name={oneProduct.Reference}
@@ -396,7 +395,7 @@ class PageLunettes extends React.Component {
                         data-item-image={oneProduct.Photo[0].url}
                     >
                         <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
-                    </div>
+                    </div> */}
                 </li>
             )
 

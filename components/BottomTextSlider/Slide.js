@@ -21,7 +21,7 @@ class ImageSlide extends Component {
     return (
       <React.Fragment>
         <div className="bottom-text-slide">
-          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt={this.props.content.image_alt} />
           <SlidePositionContainer>
             <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
             <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
@@ -35,10 +35,8 @@ class ImageSlide extends Component {
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>
-            {this.props.content.button ?
-              <Link href={this.props.content.button_href}><a style={{ marginTop: "30px" }} className="btn">{this.props.content.button}</a></Link>
-              :
-              ""}
+            {this.props.content.button &&
+              <Link href={this.props.content.button_href}><a style={{ marginTop: "30px" }} className="btn">{this.props.content.button}</a></Link>}
             <DecorationImage src="/static/images/HomePage/Section3/Homepage_section3_img_sectiondecoration.png" />
           </SlideOverlay>
         </div>

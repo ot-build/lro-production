@@ -2,13 +2,8 @@ require('intersection-observer');
 import Prismic from 'prismic-javascript';
 
 import Lottie from 'lottie-react-web'
-// import data from '/static/LRO_preloaderV2.json'
 import data from '/static/lottie-transform.json'
-// import mobileData from '/static/LRO_Preloader_mobile.json'
 
-// import data from '/static/LRO_preloader_converted.json'
-
-// import data from '/static/Preloader_3sec.json'
 
 import Layout from "Components/Layout"
 import HeroSection from "Components/HomePage/Sections/HeroSection"
