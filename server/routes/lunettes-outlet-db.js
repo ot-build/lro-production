@@ -36,10 +36,10 @@ base('Page montures Outlet').select({
         const NumeroMarque = record.get('Numéro marque');
 
 
-        MonturesOutlet.create({ PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
-          .then(console.log("created element in the database")
-          )
-          .catch(err => next(err));
+        // MonturesOutlet.create({ PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
+        //   .then(console.log("created element in the database")
+        //   )
+        //   .catch(err => next(err));
 
     });
 

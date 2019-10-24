@@ -13,7 +13,7 @@ class ImageDots extends Component {
   render() {
     return (
 
-      <div className="lunettes-dots-container">
+      <div style={{ opacity: this.props.shineYou ? "1" : "0" }} className="lunettes-dots-container">
         <TextNextDot onClick={this.props.goToNext}>
           <img src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="left arrow" />
         </TextNextDot>

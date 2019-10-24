@@ -2,7 +2,8 @@ require('intersection-observer');
 import Prismic from 'prismic-javascript';
 
 import Lottie from 'lottie-react-web'
-import data from '/static/lottie-transform.json'
+import data from '/static/Preloader/LRO-preloader-desktop.json'
+import dataMobile from '/static/Preloader/LRO-preloader-mobile.json'
 
 
 import Layout from "Components/Layout"
@@ -111,7 +112,7 @@ class Index extends React.Component {
                     transition: "all ease 1s",
                 }}>
                     <Lottie isPaused={this.state.animationPause} options={{
-                        animationData: data,
+                        animationData: this.state.displayMobile ? dataMobile : data,
                         loop: false,
                         autoplay: false,
                     }}
@@ -146,7 +147,7 @@ class Index extends React.Component {
                     {displayMobile ?
                         <div style={{ display: "none" }} ></div>
                         :
-                        <Section6 />
+                        <Section6 data={Section6Data} />
                     }
                     <Section7 data={Section7Data} />
                 </Layout>

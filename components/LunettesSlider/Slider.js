@@ -57,26 +57,22 @@ export default class Slider extends Component {
   componentDidMount() {
     window.addEventListener("resize", this.resize.bind(this));
     this.resize();
-    // const content = this.props.data.items.map(el => {
-    //   return (
-    //     {
-    //       image: el.item_image.url,
-    //       title: el.item_title[0].text,
-    //       description: el.item_description[0].text,
-    //       button: el.item_button ? el.item_button[0].text : '',
-    //       button_href: el.item_button_href ? el.item_button_href[0].text : ''
-    //     }
-    //   )
-    // })
     const content = [
       {
-        image: '/static/images/HomePage/Section6/Homepage_section6_img_5erwan1.png',
-        marque: 'Mykita'
+        prenom: this.props.data.item_title,
+        image: this.props.data.item_image.url,
+        marque: this.props.data.item_title_hover1
       },
       {
-        image: '/static/images/HomePage/Section6/Homepage_section6_img_5erwan2.png',
-        marque: 'Théo'
+        prenom: this.props.data.item_title,
+        image: this.props.data.item_image_hover1.url,
+        marque: this.props.data.item_title_hover2
       },
+      {
+        prenom: this.props.data.item_title,
+        image: this.props.data.item_image_hover2.url,
+        marque: this.props.data.item_title_hover3
+      }
     ]
     this.setState({ content });
   }
@@ -96,12 +92,14 @@ export default class Slider extends Component {
                 displayMobile={this.state.displayMobile}
                 currentIndex={this.state.currentIndex}
                 isOpen={this.state.isOpen}
+                shineYou={this.props.shineYou}
               />
             ))
           }
         </TextSliderWrapper>
         <div className="text-dots-container" >
-          <Dots goToNext={this.goToNext}
+          <Dots shineYou={this.props.shineYou}
+            goToNext={this.goToNext}
             goToPrevious={this.goToPrevious} />
         </div>
         <style>

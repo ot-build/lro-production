@@ -24,10 +24,10 @@ class ImageSlide extends Component {
       <React.Fragment>
         <div className="lunettes-slide">
           <SlideTitle>
-            <Title >Erwan avec ses</Title>
-            <Paragraph>{this.props.content.marque}</Paragraph>
+            <Title style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.prenom[0].text}</Title>
+            <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
-          <img style={{ display: 'block', width: '100%' }} src={this.props.content.image} alt="slide" />
+          <img style={{ display: 'block', width: '101%' }} src={this.props.content.image} alt="slide" />
         </div>
       </React.Fragment>
     )
@@ -41,6 +41,7 @@ flex-direction: column;
 justify-content: space-evenly;
 align-items: center;
 background-color: transparent;
+white-space: pre-line;
 `
 
 const Title = styled.h2`
