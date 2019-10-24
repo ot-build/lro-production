@@ -91,8 +91,8 @@ class Navigation extends Component {
               <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <a href="#" class="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
               <div class="snipcart-summary summary-container">
+                <a href="#" class="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
                 <span class="snipcart-total-items total-items"></span>
               </div>
 
@@ -102,7 +102,6 @@ class Navigation extends Component {
 
         <style jsx global>
           {`
-
             .summary-container{
               display: flex;
               align-items: center;
