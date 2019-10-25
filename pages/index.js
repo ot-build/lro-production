@@ -18,6 +18,7 @@ import Section7 from "Components/HomePage/Sections/Section7"
 
 import MobileSection1 from "Components/HomePage/Mobile/Section1"
 import MobileSection4 from "Components/HomePage/Mobile/Section4"
+import MobileSection6 from "Components/HomePage/Mobile/Section6"
 
 import { connect } from "react-redux";
 import { homeAnimationCount } from "~/store/actions/homeanimation";
@@ -38,8 +39,12 @@ class Index extends React.Component {
         };
     }
 
-    componentDidMount() {
+    componentWillMount() {
         this.setState({ goAnime: true })
+
+    }
+
+    componentDidMount() {
         setTimeout(() => {
             this.setState({ AnimationDone: true }, () => {
                 this.props.dispatch(homeAnimationCount(1))
@@ -102,7 +107,8 @@ class Index extends React.Component {
                 <div ref={this.homeRef} style={{
                     width: "100vw",
                     height: this.state.AnimationDone ? "0" : count === 0 ? "100vh" : "0",
-                    backgroundImage: `url('/static/images/Beige_background-min.png')`,
+                    // backgroundImage: `url('/static/images/Beige_background-min.png')`,
+                    backgroundColor: "#f2f2ed",
                     position: "fixed",
                     top: "0",
                     zIndex: this.state.goAnime ? "9999" : "-1",
@@ -145,7 +151,7 @@ class Index extends React.Component {
                     <Section5 data={Section5Data} />
 
                     {displayMobile ?
-                        <div style={{ display: "none" }} ></div>
+                        <MobileSection6 data={Section6Data} />
                         :
                         <Section6 data={Section6Data} />
                     }

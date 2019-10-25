@@ -18,7 +18,7 @@ class ImageSlide extends Component {
 
 
   render() {
-    const { isOpen } = this.props;
+    const { displayMobile } = this.props;
 
     return (
       <React.Fragment>
@@ -27,7 +27,9 @@ class ImageSlide extends Component {
             <Title style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.prenom[0].text}</Title>
             <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
-          <img style={{ display: 'block', width: '101%' }} src={this.props.content.image} alt="slide" />
+          <div >
+            <img style={{ display: 'block', width: displayMobile ? "300px" : '100%', height: "auto" }} src={this.props.content.image} alt="slide" />
+          </div>
         </div>
       </React.Fragment>
     )
@@ -47,14 +49,14 @@ white-space: pre-line;
 const Title = styled.h2`
 margin: 0;
 font-family: GTSectraDisplayTrial-Super;
-font-size: 31px;
-font-weight: normal;
-font-style: normal;
+font-size: 20px;
+font-weight: bold;
 font-stretch: normal;
-line-height: 1.33;
-letter-spacing: normal;
+font-style: normal;
+line-height: normal;
+letter-spacing: 6.3px;
 text-align: center;
-color: var(--mango);
+color: var(--dark-blue-grey);
 `
 
 const Paragraph = styled(Item)`
@@ -62,11 +64,12 @@ width: 50%;
 font-family: Averta;
 font-size: 17px;
 font-weight: normal;
-font-style: normal;
 font-stretch: normal;
-line-height: 1.29;
+font-style: normal;
+line-height: 1;
 letter-spacing: normal;
+color: var(--dark-blue-grey);
 text-align: center;
-color: var(--dark-grey);
 white-space: pre-wrap;
+/* margin-bottom: 0%; */
 `

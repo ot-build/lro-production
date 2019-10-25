@@ -59,7 +59,7 @@ class Navigation extends Component {
                   <Link prefetch href="/lunettes-genre?type=Femme"><OneLinkA>Femmes</OneLinkA></Link>
                   <Link prefetch href="/lunettes-genre?type=Homme"><OneLinkA>Hommes</OneLinkA></Link>
                   <Link prefetch href="/lunettes-genre?type=Enfant"><OneLinkA>Enfants</OneLinkA></Link>
-                  <Link prefetch href="/lunettes-outlet"><OneLinkA style={{ color: "#f6443d" }}>Ventes Privées ( jusqu'à -60% ) </OneLinkA></Link>
+                  <Link prefetch href="/lunettes-outlet"><OneLinkA style={{ color: "#f6443d" }}>Ventes Privées</OneLinkA></Link>
                 </div>
               </div>
             </OneLink>

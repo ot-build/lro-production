@@ -127,6 +127,8 @@ const TextSlider = styled.div`
   white-space: nowrap;
   display: flex;
   flex-direction: column;
+overflow: hidden;
+
 `
 const TextSliderWrapper = styled.div`
   position: relative;

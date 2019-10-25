@@ -10,7 +10,7 @@ const UnderlinedBlocText = (props) => {
                 <Subtitle align={props.align} >{props.subtitle}</Subtitle>
                 <Title align={props.align} >{props.title}</Title>
                 <Paragraph align={props.align} >{props.paragraph}</Paragraph>
-                <LinkButton>
+                <LinkButton style={{ display: props.button ? "block" : "none" }}>
                     <Link href={props.href}><a className="btn">{props.button}</a></Link>
                 </LinkButton>
             </Wrapper>

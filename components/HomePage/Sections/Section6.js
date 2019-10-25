@@ -41,7 +41,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou2: false })}
-                            style={{ marginLeft: "-5%", zIndex: this.state.shineYou2 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou2 ? "2" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
@@ -53,7 +53,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou3: false })}
-                            style={{ marginLeft: "-5%", zIndex: this.state.shineYou3 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou3 ? "2" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
@@ -65,7 +65,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou4: false })}
-                            style={{ marginLeft: "-5%", zIndex: this.state.shineYou4 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou4 ? "2" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
@@ -77,7 +77,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou5: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou5: false })}
-                            style={{ marginLeft: "-5%", zIndex: this.state.shineYou5 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou5 ? "2" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou5: true })}
@@ -89,7 +89,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou6: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou6: false })}
-                            style={{ marginLeft: "-5%", zIndex: this.state.shineYou6 ? "2" : "1", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou6 ? "2" : "1", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou6: true })}
@@ -102,7 +102,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou7: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou7: false })}
-                            style={{ marginLeft: this.state.shineYou7 ? "-10%" : "-5%", zIndex: this.state.shineYou7 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-2.5%" : "-5%", zIndex: this.state.shineYou7 ? "0" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou7: true })}
@@ -191,7 +191,7 @@ position: relative;
 `
 
 const AnimationSliderContainer = styled.div`
-width: calc(100vw / 5.2);
+width: calc(100vw / 5);
 overflow: hidden;
 opacity: ${props => props.shineAll || props.shineYou ? 1 : 0.3};
 transition: all ease 0.5s;

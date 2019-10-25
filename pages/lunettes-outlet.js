@@ -358,7 +358,7 @@ class PageLunettes extends React.Component {
         const productList = products.map((oneProduct) => {
             return (
                 <li ref={this.setRef} id={oneProduct._id}>
-                    <Link prefetch href={`/lunettes-details-outlet?product_id=${oneProduct._id}`} key={oneProduct._id} >
+                    <Link prefetch href={`/lunettes-outlet-details?product_id=${oneProduct._id}`} key={oneProduct._id} >
                         <div className="product-list-item product-list-item-outlet"
                             id={oneProduct._id}
                         >
@@ -385,7 +385,7 @@ class PageLunettes extends React.Component {
                         data-item-id={oneProduct._id}
                         data-item-name={oneProduct.Reference}
                         data-item-price="2"
-                        data-item-url={`/lunettes-genre?type=${this.props.type}`}
+                        data-item-url={`/lunettes-outlet`}
                         data-item-image={oneProduct.Photo[0].url}
 
                     >
@@ -1026,7 +1026,7 @@ class PageLunettes extends React.Component {
                                 opacity: 0;
                                 cursor: pointer;
                                 transition: transform 0.5s ease;
-                                width: 50%;
+                                width: 30%;
                             }
                             
                             .product-list-item h2 {
