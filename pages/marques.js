@@ -108,9 +108,9 @@ class Marques extends Component {
 
         const MobileAllMarquesArray = AllMarques.map(oneMarque => {
             return (
-                <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
+                // <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
                     <MobileMarquesImage src={oneMarque.ImageMarqueThumbnailMobile[0].url} alt="slide" />
-                </Link>
+                // </Link>
             )
         })
 

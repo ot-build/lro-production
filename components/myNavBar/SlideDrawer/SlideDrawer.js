@@ -2,34 +2,79 @@ import React from 'react';
 
 import Link from "next/link"
 
-// 
 
-const SlideDrawer = props => {
-  let drawerClasses = 'side-drawer';
-  if (props.show) {
-    drawerClasses = 'side-drawer open';
+class SlideDrawer extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      openDropdown: "",
+    }
+    // this.openSelectedDropdown = this.openSelectedDropdown.bind(this);
+    // this.closeSelectedDropdown = this.closeSelectedDropdown.bind(this);
+    this.toggleDropdown = this.toggleDropdown.bind(this);
   }
-  return (
-    <nav className={drawerClasses}>
-      <img onClick={props.click} src="static/images/close.svg" alt="close logo" />
-      <img className="sidedrawer-tache-background" src="/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png" alt="tache background" />
-      <ul>
-        <div style={{ height: "90px", width: "100%", backgroundColor: 'white', marginBottom: "10%" }}>
-          <Link prefetch href="/" >
-            <img style={{ position: 'absolute', left: '20px', top: '20px', width: "70px" }} onClick={props.click} src="/static/images/Navbar_icon_logo.svg" alt="close logo" />
-          </Link>
-        </div>
-        <li> <Link prefetch href="/marques"><a onClick={props.click}>Marques</a></Link></li>
-        <li> <Link prefetch href="/lunettes"><a onClick={props.click} >Lunettes</a></Link></li>
-        <li> <Link prefetch href="/verres"><a onClick={props.click} >Verres</a></Link> </li>
-        <li> <Link prefetch href="/maison"><a onClick={props.click} >La maison</a></Link></li>
-        <li> <Link prefetch href="/equipe"><a onClick={props.click} >L'équipe</a></Link></li>
-        <li> <Link prefetch href="/services"><a onClick={props.click} >Services</a></Link> </li>
-        <li> <Link prefetch href="/blog"><a onClick={props.click} >Blog</a></Link></li>
-        <li> <Link prefetch href="/contact"><a onClick={props.click} >Contact</a></Link></li>
-      </ul >
-      <style global jsx>
-        {`
+
+  toggleDropdown(e) {
+    e.preventDefault();
+    const openDropdown = e.target.id;
+    console.log("opendropdown:", e.target)
+    if (this.state.openDropdown !== openDropdown) {
+      this.setState({ openDropdown });
+    }
+    else {
+      this.setState({ openDropdown: "" });
+
+    }
+  }
+
+  render() {
+
+    let drawerClasses = 'side-drawer';
+    if (this.props.show) {
+      drawerClasses = 'side-drawer open';
+    }
+    return (
+      <nav className={drawerClasses}>
+        <img onClick={this.props.click} src="static/images/close.svg" alt="close logo" />
+        <img className="sidedrawer-tache-background" src="/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png" alt="tache background" />
+        <ul>
+          <div style={{ height: "90px", width: "100%", backgroundColor: 'white', marginBottom: "10%" }}>
+            <Link prefetch href="/" >
+              <img style={{ position: 'absolute', left: '20px', top: '20px', width: "70px" }} onClick={this.props.click} src="/static/images/Navbar_icon_logo.svg" alt="close logo" />
+            </Link>
+          </div>
+          <li> <Link prefetch href="/marques"><a onClick={this.props.click}>Marques</a></Link></li>
+
+          <li id="openLunettes" className="principal-link" onClick={this.toggleDropdown} >Lunettes</li>
+          <div className={this.state.openDropdown === "openLunettes" ? "mobile-active-dropdown-link-container" : "mobile-dropdown-link-container"}>
+            <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Femme"}`}>Femme</a></Link></li>
+            <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Homme"}`}>Homme</a></Link></li>
+            <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Enfant"}`}>Enfant</a></Link></li>
+            <li><Link><a style={{ color: 'var(--pastel-red)' }} className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li>
+          </div>
+
+
+          <li> <Link prefetch href="/verres"><a onClick={this.props.click} >Verres</a></Link> </li>
+          <li> <Link prefetch href="/maison"><a onClick={this.props.click} >La maison</a></Link></li>
+          <li> <Link prefetch href="/equipe"><a onClick={this.props.click} >L'équipe</a></Link></li>
+          <li> <Link prefetch href="/services"><a onClick={this.props.click} >Services</a></Link> </li>
+          <li> <Link prefetch href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
+          <li> <Link prefetch href="/contact"><a onClick={this.props.click} >Contact</a></Link></li>
+        </ul >
+        <style global jsx>
+          {`
+
+          .mobile-active-dropdown-link-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .mobile-dropdown-link-container {
+            display: none;
+          }
+
+// -----------------------------
          .side-drawer {
           height: 100%;
           background: #f2f2ed;
@@ -69,7 +114,7 @@ const SlideDrawer = props => {
           list-style-type: none;
         }
         
-        .side-drawer ul a, .side-drawer.open ul a {
+        .side-drawer ul a, .side-drawer.open ul a, .principal-link {
           text-decoration: none;
           text-align: center;
           font-size: 25px;
@@ -81,6 +126,21 @@ const SlideDrawer = props => {
           text-align: center;
           color: var(--dark-blue-grey);
         }
+
+        .side-drawer ul .secondary-link, .side-drawer.open ul .secondary-link {
+          text-decoration: none;
+          text-align: center;
+          font-size: 17px;
+          font-weight: 900;
+          font-style: normal;
+          font-stretch: normal;
+          line-height: 2.2;
+          letter-spacing: normal;
+          text-align: center;
+          color: var(--dark-blue-grey);
+        }
+
+        
                                               
         .side-drawer.open ul .last-one:hover {
           color: white;
@@ -94,9 +154,11 @@ const SlideDrawer = props => {
           width: 148px;
         }                                     
          `}
-      </style>
-    </nav>
-  );
-};
+        </style>
+      </nav>
+    );
+  }
+}
+;
 
 export default SlideDrawer;

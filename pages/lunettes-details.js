@@ -112,12 +112,20 @@ class LunetteDetails extends React.Component {
                                 <Link prefetch href={`/lunettes-details?product_id=${this.state.nextId}`}>
                                     <img style={{ display: this.state.nextId ? "block" : 'none' }} className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
                                 </Link>
+                                <p className="couleurs-dispo">Couleurs disponibles en magasin :</p>
+                                <div className="lunettes-outlet-details-couleur-container">
+                                    {data.Couleur.map(oneColor => {
+                                        return (
+                                            <img style={{ margin: "0 2%" }} src={`/static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
+                                        )
+                                    })}
+                                </div>
 
                             </div>
 
 
                             <div className="table-container" >
-                                
+
                                 <table>
                                     <tbody>
                                         <tr>
@@ -173,7 +181,27 @@ class LunetteDetails extends React.Component {
                         {
                             `
                            
+                            .couleurs-dispo{
+                                position: absolute;
+                                bottom: 7%;
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 3.03;
+                                letter-spacing: normal;
+                                color: #141414;
+                            }
 
+                            .lunettes-outlet-details-couleur-container{
+                                position: absolute;
+                                bottom: 5%;
+                                // margin-bottom: 20%;
+                                width: 40%;
+                                display: flex;
+                                justify-content: center;
+                            }
                                 /* ----------------------------Lunettes Details page ---------------------------- */
 
                             .lunettes-detail-wrapper {
@@ -210,11 +238,13 @@ class LunetteDetails extends React.Component {
 
 
                             .lunettes-img-container {
-                            width: 100vw;
+                            width: 90vw;
                             position: relative;
                             display: flex;
                             justify-content: space-evenly;
                             align-items: center;
+                            padding-bottom: 10%;
+                            background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png')
                             }
                     
 
@@ -332,10 +362,13 @@ class LunetteDetails extends React.Component {
                                 .lunettes-detail-wrapper {
                                 width: 90vw;
                                 margin-top: 50px;
-                                }
+                                }                      
 
-                                .lunettes-img-container  {                                 
+                                .lunettes-img-container  {  
+                                    margin-top: 5%; 
+                                    width: 100vw;                              
                                     display: flex;
+                                    padding-bottom: 25%;
                                     flex-direction: column-reverse;
                                     }
 
@@ -378,7 +411,7 @@ class LunetteDetails extends React.Component {
 
                                 .lunettes-details-previous-product, .lunettes-details-next-product{
                                     position: absolute;
-                                    top: 40%;
+                                    top: 35%;
                                     cursor: pointer;
                                 }
                                 .lunettes-details-previous-product{

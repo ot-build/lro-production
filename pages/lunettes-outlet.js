@@ -110,7 +110,6 @@ class PageLunettes extends React.Component {
     }
 
     componentDidMount() {
-        console.log("initial:", this.props.initialProducts)
         this.props.dispatch(fetchProductsOutlet("outlet"))
             .then(() => {
                 this.handleFliter()
@@ -144,12 +143,13 @@ class PageLunettes extends React.Component {
         }
     }
 
-    // resetItems() {
-    //     this.props.dispatch(fetchProducts("outlet"))
-    //         .then(() => {
-    //             this.handleFliter()
-    //         })
-    // }
+    resetItems() {
+        window.scrollTo(0, 0);
+        this.props.dispatch(fetchProductsOutlet("outlet"))
+            .then(() => {
+                this.handleFliter()
+            })
+    }
 
     filterClass(isChecked) {
         if (isChecked) {
@@ -369,7 +369,8 @@ class PageLunettes extends React.Component {
                                 <img src="" alt={oneProduct.Reference} />
                             }
 
-                            <p>Couleurs disponibles en magasin :</p>
+                            <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
+                            <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
                             <div className="couleur-container">
                                 {oneProduct.Couleur.map(oneColor => {
                                     return (
@@ -622,15 +623,15 @@ class PageLunettes extends React.Component {
             { name: Jaune, label: "Jaune", shownlabel: "Jaune" },
             { name: Noir, label: "Noir", shownlabel: "Noir" },
             { name: Orange, label: "Orange", shownlabel: "Orange" },
-            { name: Argentee, label: "Argentee", shownlabel: "Argentée" },
-            { name: EcailleFoncee, label: "EcailleFoncee", shownlabel: "Ecaille foncée" },
-            { name: Creme, label: "Creme", shownlabel: "Creme" },
+            { name: Argentee, label: "Argentée", shownlabel: "Argentée" },
+            { name: EcailleFoncee, label: "Ecaille foncée", shownlabel: "Ecaille foncée" },
+            { name: Creme, label: "Crème", shownlabel: "Crème" },
             { name: Transparent, label: "Transparent", shownlabel: "Transparent" },
             { name: Marron, label: "Marron", shownlabel: "Marron" },
             { name: Rose, label: "Rose", shownlabel: "Rose" },
             { name: Rouge, label: "Rouge", shownlabel: "Rouge" },
-            { name: Doree, label: "Doree", shownlabel: "Doree" },
-            { name: EcailleClaire, label: "EcailleClaire", shownlabel: "Ecaille claire" },
+            { name: Doree, label: "Dorée", shownlabel: "Dorée" },
+            { name: EcailleClaire, label: "Ecaille claire", shownlabel: "Ecaille claire" },
         ];
 
         const ColorsItems = Colors.map((oneItem) => {
@@ -968,6 +969,35 @@ class PageLunettes extends React.Component {
                             /* ------------------------------------------------ */
                             /* ---------------Products------------------------- */
                             
+                            .couleur-tag{
+                                font-size: 17px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 1.06;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
+                            }
+
+                            .price-tag{
+                              width: 100%;
+                              font-family: Averta;
+                              font-size: 20px;
+                              font-weight: normal;
+                              font-stretch: normal;
+                              font-style: normal;
+                              line-height: 0.9;
+                              letter-spacing: normal;
+                              color: var(--dark-grey);
+                              margin-bottom: 0%;
+                            }
+
+                            .previous-price-tag{
+                            margin-left: 2%;
+                              color: var(--pastel-red);
+                              text-decoration: line-through;
+                            }
+
                             .product-list {
                               width: 80vw;
                               margin: 5% 10vw;
@@ -1000,10 +1030,10 @@ class PageLunettes extends React.Component {
                             }
 
                             .product-list-item .couleur-container{
-                                margin-bottom: 20%;
+                                margin-bottom: 17%;
                                 width: 80%;
                                 display: flex;
-                                justify-content: space-evenly;
+                                justify-content: center;
                                 opacity: 0;
                             }
                             .product-list li:hover .couleur-container{
@@ -1011,8 +1041,9 @@ class PageLunettes extends React.Component {
                             }
 
                             .product-list-item .couleur-container img{
-                                width: 30px;
-                                height: 30px;
+                                width: 20px;
+                                height: 20px;
+                                margin: 0 2%;
                               transform: scale(1);
                             }
 

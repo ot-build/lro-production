@@ -112,7 +112,7 @@ class LunetteDetails extends React.Component {
                                 <Link prefetch href={`/lunettes-outlet-details?product_id=${this.state.nextId}`}>
                                     <img style={{ display: this.state.nextId ? "block" : 'none' }} className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
                                 </Link>
-
+                                <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
                                 <p className="couleurs-dispo">Couleurs disponibles en magasin :</p>
                                 <div className="lunettes-outlet-details-couleur-container">
                                     {data.Couleur.map(oneColor => {
@@ -190,9 +190,31 @@ class LunetteDetails extends React.Component {
                     <style jsx>
                         {
                             `
+                            .previous-price-tag{                                
+                                margin-left: 2%;
+                                  color: var(--pastel-red);
+                                  text-decoration: line-through;
+                                }
+
+                            .price-tag{
+                                position: absolute;
+                                bottom: 16%;
+                                width: 100%;
+                                font-family: Averta;
+                                font-size: 20px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 0.9;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
+                                margin-bottom: 0%;
+                                text-align: center;
+                              }
+
                             .couleurs-dispo{
                                 position: absolute;
-                                bottom: 12%;
+                                bottom: 7%;
                                 font-family: Averta;
                                 font-size: 15px;
                                 font-weight: normal;
@@ -205,7 +227,7 @@ class LunetteDetails extends React.Component {
 
                             .lunettes-outlet-details-couleur-container{
                                 position: absolute;
-                                bottom: 10%;
+                                bottom: 5%;
                                 // margin-bottom: 20%;
                                 width: 40%;
                                 display: flex;
@@ -368,13 +390,20 @@ class LunetteDetails extends React.Component {
 
 
                             @media (max-width: 768px){
+
+                                .price-tag{
+                                    bottom: 19%;
+                                }
                                 
                                 .lunettes-detail-wrapper {
                                 width: 90vw;
                                 margin-top: 50px;
                                 }
 
-                                .lunettes-img-container  {                                 
+                                .lunettes-img-container  {  
+                                    margin-top: 10%; 
+                                    width: 100vw;
+                                    padding-bottom: 30%;                              
                                     display: flex;
                                     flex-direction: column-reverse;
                                     }
@@ -418,7 +447,7 @@ class LunetteDetails extends React.Component {
 
                                 .lunettes-details-previous-product, .lunettes-details-next-product{
                                     position: absolute;
-                                    top: 40%;
+                                    top: 35%;
                                     cursor: pointer;
                                 }
                                 .lunettes-details-previous-product{
