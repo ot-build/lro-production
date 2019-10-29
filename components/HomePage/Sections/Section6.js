@@ -46,7 +46,7 @@ class Section6 extends Component {
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou2} >
-                                <AnimationSlider shineYou={this.state.shineYou2} data={data.items[1]} />
+                                <AnimationSlider shineYou={this.state.shineYou2} data={data.items[4]} />
                             </AnimationSliderContainer>
                         </ImageContainer>
 
@@ -65,7 +65,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou4: false })}
-                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou4 ? "2" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-7.3%" : "-5%", zIndex: this.state.shineYou4 ? "2" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
@@ -82,19 +82,19 @@ class Section6 extends Component {
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou5: true })}
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou5} >
-                                <AnimationSlider shineYou={this.state.shineYou5} data={data.items[4]} />
+                                <AnimationSlider shineYou={this.state.shineYou5} data={data.items[5]} />
                             </AnimationSliderContainer>
                         </ImageContainer>
 
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou6: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou6: false })}
-                            style={{ marginLeft: this.state.shineYou7 ? "-6.3%" : "-5%", zIndex: this.state.shineYou6 ? "2" : "1", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.8%" : "-5%", zIndex: this.state.shineYou6 ? "2" : "1", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou6: true })}
                                 shineAll={this.state.shineAll} shineYou={this.state.shineYou6} >
-                                <AnimationSlider shineYou={this.state.shineYou6} data={data.items[5]} />
+                                <AnimationSlider shineYou={this.state.shineYou6} data={data.items[1]} />
                             </AnimationSliderContainer>
                         </ImageContainer>
 
@@ -102,7 +102,7 @@ class Section6 extends Component {
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou7: true })}
                             onMouseLeave={() => this.setState({ shineAll: true, shineYou7: false })}
-                            style={{ marginLeft: this.state.shineYou7 ? "-2.5%" : "-5%", zIndex: this.state.shineYou7 ? "0" : "0", transition: "0.5s ease all" }}
+                            style={{ marginLeft: this.state.shineYou7 ? "-0.6%" : "-5%", zIndex: this.state.shineYou7 ? "0" : "0", transition: "0.5s ease all" }}
                         >
                             <AnimationSliderContainer
                                 onMouseEnter={() => this.setState({ shineAll: false, shineYou7: true })}
@@ -123,11 +123,12 @@ export default Section6;
 
 const Section = styled.div`
 width: 100vw;
-height: 700px;
+height: 900px;
 background-color: #f2f2ed;
 position: relative;
 overflow: visible;
-@media (max-width: 768px){
+@media (max-width: 1440px){
+height: 700px;
 }
 `
 const Wrapper = styled.div`
@@ -193,7 +194,7 @@ position: relative;
 const AnimationSliderContainer = styled.div`
 width: calc(100vw / 5);
 overflow: hidden;
-opacity: ${props => props.shineAll || props.shineYou ? 1 : 0.3};
+opacity: ${props => props.shineAll || props.shineYou ? 1 : 0.7};
 transition: all ease 0.5s;
 `
 

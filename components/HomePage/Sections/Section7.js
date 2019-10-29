@@ -126,13 +126,16 @@ position: relative;
 const ImageAsset = styled.img``
 
 const BlurredDiv = styled.div`
-margin-top: -2%;
+margin-top: -1%;
 margin-left: -2%;
 z-index: 11;
 height: 50px;
 width: 100vw;
 background-color: var(--dark-blue-grey);
 filter: blur(10px) brightness(95%);
+@media (max-width: 1440px){
+margin-top: -2%;
+}
 `
 
 const MapImage = styled.img`
