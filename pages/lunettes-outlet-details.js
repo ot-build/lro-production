@@ -124,7 +124,7 @@ class LunetteDetails extends React.Component {
 
                             </div>
 
-                            <div
+                            <div style={{ marginTop: "2%" }}
                                 className="snipcart-add-item product__button snip-prod btn"
                                 data-item-id={data._id}
                                 data-item-name={data.Reference}
@@ -134,7 +134,7 @@ class LunetteDetails extends React.Component {
                                 Ajouter au panier
                             </div>
 
-                            <div className="table-container" >
+                            <div className="table-container" style={{ marginTop: "2%" }} >
 
                                 <table>
                                     <tbody>

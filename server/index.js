@@ -1,6 +1,9 @@
 require('intersection-observer');
 require('dotenv').config();
 
+var compression = require('compression')
+
+
 const cors = require("cors");
 const express = require('express')
 const next = require('next')
@@ -16,6 +19,9 @@ const handle = nextApp.getRequestHandler() //part of next config
 nextApp.prepare().then(() => {
     // express code here
     const app = express()
+
+    app.use(compression());
+
     app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: true }));
 

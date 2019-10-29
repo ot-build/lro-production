@@ -387,7 +387,7 @@ class PageLunettes extends React.Component {
                     <Link prefetch href={`/lunettes-outlet-details?product_id=${oneProduct._id}`}
                         key={oneProduct._id}
                     // as={`/lunettes-details/${oneProduct._id}`}
-                    ><a style={{textDecoration: "none"}}>
+                    ><a style={{ textDecoration: "none" }}>
                             <div className="product-list-item" >
                                 <h2>{oneProduct.Reference}</h2>
                                 <h3>{oneProduct.Marque}</h3>
