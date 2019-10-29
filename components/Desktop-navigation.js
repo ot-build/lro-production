@@ -77,8 +77,8 @@ class Navigation extends Component {
             </a>
           </Link>
 
-          <HalfNavRight>
-            <OneLink>
+          <HalfNavRight >
+            <OneLink >
               <Link prefetch href="/equipe"><OneLinkA>L'équipe</OneLinkA></Link>
             </OneLink>
             <OneLink>
@@ -91,11 +91,7 @@ class Navigation extends Component {
               <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <div class="snipcart-summary summary-container">
-                <a href="#" class="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
-                <span class="snipcart-total-items total-items"></span>
-              </div>
-
+              <Link><OneLinkA style={{ opacity: "0" }}>Contact</OneLinkA></Link>
             </OneLink>
           </HalfNavRight>
         </MyNav>
@@ -187,48 +183,48 @@ class Navigation extends Component {
 export default Navigation;
 
 const MyNav = styled(Navbar)`
-  width: 90%;
-  padding: 0 5%;
-  height: 174px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: all 0.7s;
-  background-color: white;
+      width: 90%;
+      padding: 0 5%;
+      height: 174px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.7s;
+      background-color: white;
   @media (max-width: 768px){
-    display: none;
-  }
-`
+          display: none;
+      }
+    `
 const OneLink = styled(Item)`
-cursor: pointer;
-list-style-type: none;
-opacity: 0;
-position: relative;
-`
+    cursor: pointer;
+    list-style-type: none;
+    opacity: 0;
+    position: relative;
+    `
 const OneLinkA = styled.a`
-  display: block;
-  white-space: nowrap;
-  text-decoration: none;
-  font-family: Averta;
-  font-size: 17px;
-  font-weight: normal;
-  font-style: normal;
-  font-stretch: normal;
-  line-height: normal;
-  letter-spacing: normal;
-  text-align: center;
-  color: var(--dark-grey);
-`
+      display: block;
+      white-space: nowrap;
+      text-decoration: none;
+      font-family: Averta;
+      font-size: 17px;
+      font-weight: normal;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: center;
+      color: var(--dark-grey);
+    `
 const HalfNav = styled.div`
-width: 33%;
-display: flex;
-justify-content: space-between;
-align-items: center;
-`
+    width: 33%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    `
 
 const HalfNavRight = styled.div`
-width: 35%;
-display: flex;
-justify-content: space-between;
-align-items: center;
+    width: 35%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 `
