@@ -111,7 +111,7 @@ class Index extends React.Component {
                     backgroundColor: "#f2f2ed",
                     position: "fixed",
                     top: "0",
-                    zIndex: this.state.goAnime ? "9999" : "-1",
+                    zIndex: this.state.goAnime ? "9999" : "0",
                     display: "flex",
                     justifyContent: "center",
                     alignItems: "center",

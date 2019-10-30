@@ -129,7 +129,7 @@ class LunetteDetails extends React.Component {
                                 data-item-id={data._id}
                                 data-item-name={data.Reference}
                                 data-item-price="2"
-                                data-item-url={`/lunettes-outlet`}
+                                data-item-url={`/lunettes-outlet-details`}
                                 data-item-image={data.Photo[0].url}>
                                 Ajouter au panier
                             </div>

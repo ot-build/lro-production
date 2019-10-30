@@ -813,7 +813,7 @@ class PageLunettes extends React.Component {
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
                         <div className="mobile-filter">
-                            <h4 onClick={this.openMobileFilter}  >filtrer les produits</h4>
+                            <h4 onClick={this.openMobileFilter}  >Filtrer les produits</h4>
 
                             <div className="mobile-filter-sidedrawer" style={{ display: `${this.state.mobileFilterOpen ? 'block' : 'none'}` }} >
                                 <div className="mobile-filter-container">

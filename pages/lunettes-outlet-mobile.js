@@ -366,19 +366,7 @@ class PageLunettes extends React.Component {
 
         const { Xsmall, Small, Medium, Large } = this.props;
 
-
-        const { error, loading } = this.props;
         const { products } = this.state;
-
-
-
-        // if (error) {
-        //     return <div>Error! {error.message}</div>;
-        // }
-
-        // if (loading) {
-        //     return <div>Loading...</div>;
-        // }
 
 
         const productList = products.map((oneProduct, index) => {
@@ -828,7 +816,7 @@ class PageLunettes extends React.Component {
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
                         <div className="mobile-filter">
-                            <h4 onClick={this.openMobileFilter}  >filtrer les produits</h4>
+                            <h4 onClick={this.openMobileFilter}  >Filtrer les produits</h4>
 
                             <div className="mobile-filter-sidedrawer" style={{ display: `${this.state.mobileFilterOpen ? 'block' : 'none'}` }} >
                                 <div className="mobile-filter-container">
@@ -1000,7 +988,7 @@ class PageLunettes extends React.Component {
 
 
                             .mobile-lunettes-outlet-couleur-container{
-                               margin-bottom: 10%;
+                            //    margin-bottom: 10%;
                                text-align: center
 
                             }
@@ -1053,12 +1041,15 @@ class PageLunettes extends React.Component {
                             text-align: center;
                             color: var(--pastel-red);
                             position: relative;
+                            margin-bottom: -14%;
                           }
                                                     
                           .product-list-item img {
                             width: 375px;
                             height: 262px;
                               transform: scale(1.2);
+                            margin-bottom: -12%;
+
                           }
 
                           .no-result {

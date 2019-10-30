@@ -183,7 +183,7 @@ class LunetteDetails extends React.Component {
                            
                             .couleurs-dispo{
                                 position: absolute;
-                                bottom: 7%;
+                                bottom: 10%;
                                 font-family: Averta;
                                 font-size: 15px;
                                 font-weight: normal;
@@ -196,7 +196,7 @@ class LunetteDetails extends React.Component {
 
                             .lunettes-outlet-details-couleur-container{
                                 position: absolute;
-                                bottom: 5%;
+                                bottom: 8%;
                                 // margin-bottom: 20%;
                                 width: 40%;
                                 display: flex;
@@ -229,22 +229,14 @@ class LunetteDetails extends React.Component {
                             margin: 5%;
                             }
 
-                            /* .lunettes-detail-wrapper img {
-                            width: 80%;
-                            margin: 1% 10%;
-                            height: 300px;
-                            } */
-
-
-
                             .lunettes-img-container {
+                            background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png');
                             width: 90vw;
                             position: relative;
                             display: flex;
                             justify-content: space-evenly;
                             align-items: center;
-                            padding-bottom: 10%;
-                            background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png')
+                            padding-bottom: 5%;
                             }
                     
 

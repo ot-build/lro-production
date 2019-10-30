@@ -209,3 +209,8 @@ p {
     }
 }
 
+@media (max-width: 768px) {
+    .summary-container {
+        z-index: 10000;
+    }
+}
