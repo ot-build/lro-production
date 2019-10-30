@@ -50,7 +50,7 @@ class SlideDrawer extends React.Component {
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Femme"}`}>Femme</a></Link></li>
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Homme"}`}>Homme</a></Link></li>
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Enfant"}`}>Enfant</a></Link></li>
-            <li><Link><a style={{ color: 'var(--pastel-red)' }} className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li>
+            <li><Link><a className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li>
           </div>
 
 
