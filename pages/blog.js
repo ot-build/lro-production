@@ -5,13 +5,15 @@ import { RichText } from 'prismic-reactjs';
 import Prismic from 'prismic-javascript';
 import Layout from "Components/Layout"
 import ImageBlocText from "Components/BlogImageBlocText"
+import BlocText from "Components/TitleTextButton"
+
+import Section3 from "Components/BlogTextSlider/Slider"
 
 class PrismicBlog extends Component {
     constructor(props) {
         super(props);
         this.state = {
             displayMobile: false,
-
             specialitesPageData: [],
             sliderData: [],
             section1Data: [],
@@ -52,6 +54,7 @@ class PrismicBlog extends Component {
         const LayoutImage = await response2.results[0].data.layout_image && response2.results[0].data.layout_image;
         const LayoutTitle = await response2.results[0].data.layout_title && response2.results[0].data.layout_title[0].text;
         const LayoutSubtitle = await response2.results[0].data.layout_subtitle && response2.results[0].data.layout_subtitle[0].text;
+        const Section2Data = await response2.results[0].data.body && response2.results[0].data.body[0]
 
         const MetaTitle = await response2.results[0].data.title && response2.results[0].data.title[0].text;
         const MetaDescription = await response2.results[0].data.meta_description && response2.results[0].data.meta_description[0].text;
@@ -67,6 +70,7 @@ class PrismicBlog extends Component {
             MetaTitle,
             MetaDescription,
             SocialCardData,
+            Section2Data,
 
             doc
         }
@@ -74,7 +78,7 @@ class PrismicBlog extends Component {
 
 
     render() {
-        const { doc } = this.props;
+        const { doc, Section2Data } = this.props;
         const { TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData } = this.props;
         var articleList;
         if (doc[0]) {
@@ -115,6 +119,15 @@ class PrismicBlog extends Component {
                             <Section1>
                                 {articleList}
                             </Section1>
+                            <Section2>
+                                <BlocText title={Section2Data.primary.section2_title[0].text}
+                                    paragraph={Section2Data.primary.section2_description[0].text}
+                                    align="center"
+                                />
+                            </Section2>
+
+                            <Section3 data={Section2Data} />
+
                         </PageWrapper>
                     </PageContainer>
 
@@ -133,7 +146,7 @@ width: 100vw;
 `
 const PageWrapper = styled.div`
 width: 100%;
-margin: 5% 0;
+margin: 5% 0 0 0;
 display: flex;
 flex-direction: column;
 justify-content: center;
@@ -145,6 +158,18 @@ align-items: center;
 
 const Section1 = styled.div`
 width: 80%;
+@media (max-width: 768px){
+    width: 100%;
+}
+`
+
+const Section2 = styled.section`
+width: 50%;
+padding: 0 25%;
+display: flex;
+justify-content: center;
+align-items: center;
+background-color: #f2f2ed;
 @media (max-width: 768px){
     width: 100%;
 }

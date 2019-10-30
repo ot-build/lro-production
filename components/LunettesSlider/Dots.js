@@ -31,14 +31,14 @@ const TextDotsContainer = styled.div`
 `
 const TextNextDot = styled.div`
   position: absolute;
-  bottom: 50%;
+  top: 15%;
   right: 4.5%;
   cursor: pointer;
   stroke: black;
 `
 const TextPreviousDot = styled.div`
   position: absolute;
-  bottom: 50%;
+  top: 15%;
   left: 4.5%;
   stroke: red;
   cursor: pointer;
