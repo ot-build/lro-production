@@ -214,3 +214,39 @@ p {
         z-index: 10000;
     }
 }
+
+.snip-layout .snip-header__title {
+    font-family: Averta-Bold;
+    color: var(--mango);
+}
+
+.snip-layout .snip-header, .snip-layout .snip-footer {
+    background: var(--dark-blue-grey);
+}
+
+.snip-layout .snip-btn {
+    border: 2px solid var(--dark-blue-grey);
+    border-radius: 15px;
+    background: transparent;
+    transition: all 0.5s ease;
+    color: var(--dark-grey);
+}
+
+.snip-layout .snip-btn:hover {
+    color: white;
+    background: var(--dark-blue-grey);
+}
+
+.snip-layout .snip-table td, .snip-layout .snip-table th, .snip-layout .snip-table tr {
+    font-family: Averta-Bold;
+    color: var(--dark-grey);
+}
+
+.snip-layout .snip-product__description, .snip-layout .snip-product__name {
+    color: var(--dark-blue-grey);
+}
+
+.snip-layout .snip-step__label {
+    font-family: Averta-Bold;
+    color: var(--dark-grey);
+}
