@@ -208,13 +208,13 @@ class LunetteDetails extends React.Component {
                                 line-height: 0.9;
                                 letter-spacing: normal;
                                 color: var(--dark-grey);
-                                margin-bottom: 0%;
+                                margin-bottom: 1%;
                                 text-align: center;
                               }
 
                             .couleurs-dispo{
                                 position: absolute;
-                                bottom: 7%;
+                                bottom: 9%;
                                 font-family: Averta;
                                 font-size: 15px;
                                 font-weight: normal;
@@ -227,7 +227,7 @@ class LunetteDetails extends React.Component {
 
                             .lunettes-outlet-details-couleur-container{
                                 position: absolute;
-                                bottom: 5%;
+                                bottom: 7%;
                                 // margin-bottom: 20%;
                                 width: 40%;
                                 display: flex;
@@ -275,7 +275,7 @@ class LunetteDetails extends React.Component {
                             display: flex;
                             justify-content: space-evenly;
                             align-items: center;
-                            padding-bottom: 10%;
+                            padding-bottom: 7%;
                             background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png')
                             }
                     

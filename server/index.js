@@ -2,8 +2,6 @@ require('intersection-observer');
 require('dotenv').config();
 
 var compression = require('compression')
-
-
 const cors = require("cors");
 const express = require('express')
 const next = require('next')
@@ -15,6 +13,15 @@ const mongoose = require('mongoose')
 const nextApp = next({ dev })
 
 const handle = nextApp.getRequestHandler() //part of next config
+
+const sitemap = require('nextjs-sitemap-generator');
+
+sitemap({
+    baseUrl: 'https://la-rochelle-optique-production.herokuapp.com',
+    ignoredPaths: ['admin'],
+    pagesDirectory: "/home/zamama/code/projects/NEXT/la-rochelle-optique/pages",
+    targetDirectory: 'static/'
+});
 
 nextApp.prepare().then(() => {
     // express code here
@@ -48,7 +55,13 @@ nextApp.prepare().then(() => {
     app.use('/api', require('./routes/verres-db'));
     app.use('/api', require('./routes/marques-db'));
     app.use('/api', require('./routes/lunettes-outlet-db'));
+    app.use('/api', require('./routes/sitemap'));
 
+    app.use(express.static('static'));
+
+    app.get('/sitemap.xml', function (req, res) {
+        res.sendFile('sitemap.xml');
+    });
 
     app.get('/marques-details/:product_id', (req, res) => {
         return nextApp.render(req, res, '/marques-details', { product_id: req.params.product_id })

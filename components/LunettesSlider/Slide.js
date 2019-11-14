@@ -27,7 +27,7 @@ class ImageSlide extends Component {
             <Title style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.prenom[0].text}</Title>
             <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
-          <div >
+          <div>
             <img style={{ display: 'block', width: displayMobile ? "300px" : '100%', height: "auto" }} src={this.props.content.image} alt="slide" />
           </div>
         </div>

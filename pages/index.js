@@ -5,7 +5,6 @@ import Lottie from 'lottie-react-web'
 import data from '/static/Preloader/LRO-preloader-desktop.json'
 import dataMobile from '/static/Preloader/LRO-preloader-mobile.json'
 
-
 import Layout from "Components/Layout"
 import HeroSection from "Components/HomePage/Sections/HeroSection"
 import Section2 from "Components/HomePage/Sections/Section2"
@@ -14,7 +13,6 @@ import Section4 from "Components/HomePage/Sections/Section4"
 import Section5 from "Components/TextSlider/Slider"
 import Section6 from "Components/HomePage/Sections/Section6"
 import Section7 from "Components/HomePage/Sections/Section7"
-
 
 import MobileSection1 from "Components/HomePage/Mobile/Section1"
 import MobileSection4 from "Components/HomePage/Mobile/Section4"
@@ -41,7 +39,6 @@ class Index extends React.Component {
 
     componentWillMount() {
         this.setState({ goAnime: true })
-
     }
 
     componentDidMount() {
@@ -145,8 +142,6 @@ class Index extends React.Component {
                         :
                         <Section4 Section4Data={Section4Data} />
                     }
-
-
 
                     <Section5 data={Section5Data} />
 

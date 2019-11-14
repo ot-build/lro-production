@@ -30,6 +30,7 @@ export default class Slider extends Component {
   }
 
   goToNext = () => {
+    console.log("document.querySelector('.lunettes-slide').clientWidth :", document.querySelector('.lunettes-slide').clientWidth)
     if (this.state.currentIndex === this.state.content.length - 1) {
       return this.setState({
         currentIndex: 0,
@@ -54,7 +55,7 @@ export default class Slider extends Component {
 
 
 
-  componentDidMount() {
+  componentDidMount() {    
     window.addEventListener("resize", this.resize.bind(this));
     this.resize();
     const content = [
@@ -109,8 +110,7 @@ export default class Slider extends Component {
               position: relative;
               display: inline-block;
               width: 100%;
-              position: relative;
-              // margin-bottom: -5px;
+              // position: relative;
             }                                                                                                                                                                                      
           `
           }

@@ -22,16 +22,6 @@ class ImageSlide extends Component {
       <React.Fragment>
         <div className="bottom-text-slide">
           <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt={this.props.content.image_alt} />
-          <SlidePositionContainer>
-            <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToTwo} color={this.props.currentIndex == 2 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToThree} color={this.props.currentIndex == 3 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToFour} color={this.props.currentIndex == 4 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToFive} color={this.props.currentIndex == 5 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToSix} color={this.props.currentIndex == 6 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToSeven} color={this.props.currentIndex == 7 ? 'white' : 'grey'} ></Position>
-          </SlidePositionContainer>
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>
@@ -102,30 +92,6 @@ white-space: pre-wrap;
   width: 90%;
   margin: 5%;
   padding: 0;
-}
-`
-const SlidePositionContainer = styled.div`
-position: absolute;
-bottom: 25%;
-width: 60%;
-margin-left: auto;
-margin-right: auto;
-left: 0;
-right: 0;
-display: flex;
-justify-content: space-evenly;
-@media (max-width: 768px){
-width: 80%;
-bottom: 50%;
-}
-`
-const Position = styled.div`
-width: 90px;
-height: 2px;
-background-color: ${props => props.color};
-cursor: pointer;
-@media (max-width: 768px){
-  width: 45px;  
 }
 `
 const DecorationImage = styled.img`

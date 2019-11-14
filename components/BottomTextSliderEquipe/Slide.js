@@ -24,14 +24,6 @@ class ImageSlide extends Component {
       <React.Fragment>
         <div className="bottom-text-slide">
           <img style={{ display: 'block', width: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
-          <SlidePositionContainer>
-            <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToTwo} color={this.props.currentIndex == 2 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToThree} color={this.props.currentIndex == 3 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToFour} color={this.props.currentIndex == 4 ? 'white' : 'grey'} ></Position>
-            <Position onClick={this.props.goToFive} color={this.props.currentIndex == 5 ? 'white' : 'grey'} ></Position>
-          </SlidePositionContainer>
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>
@@ -93,22 +85,4 @@ white-space: pre-wrap;
 }
 `
 
-const SlidePositionContainer = styled.div`
-position: absolute;
-bottom: 25%;
-width: 50%;
-margin-left: auto;
-margin-right: auto;
-left: 0;
-right: 0;
-display: flex;
-justify-content: space-evenly;
-`
-
-const Position = styled.div`
-width: 90px;
-height: 4px;
-background-color: ${props => props.color};
-cursor: pointer;
-`
 

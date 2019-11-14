@@ -17,19 +17,14 @@ class ImageSlide extends Component {
     this.setState({ displayMobile: window.innerWidth <= 760 });
   }
   render() {
+    
     return (
       <React.Fragment>
         <div className="text-slide">
           <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
-            <Paragraph>{this.props.content.description}</Paragraph>
-            <SlidePositionContainer>
-              <Position onClick={this.props.goToZero} color={this.props.currentIndex == 0 ? 'white' : 'grey'} ></Position>
-              <Position onClick={this.props.goToOne} color={this.props.currentIndex == 1 ? 'white' : 'grey'} ></Position>
-              <Position onClick={this.props.goToTwo} color={this.props.currentIndex == 2 ? 'white' : 'grey'} ></Position>
-              <Position onClick={this.props.goToThree} color={this.props.currentIndex == 3 ? 'white' : 'grey'} ></Position>
-            </SlidePositionContainer>
+            <Paragraph>{this.props.content.description}</Paragraph>            
           </SlideOverlay>
         </div>
       </React.Fragment>
@@ -69,26 +64,5 @@ color: #ffffff;
 white-space: pre-wrap;
 @media (max-width: 768px){
   width: 80%;
-}
-`
-const SlidePositionContainer = styled.div`
-position: absolute;
-bottom: 15%;
-width: 30%;
-display: flex;
-justify-content: space-evenly;
-@media (max-width: 768px){
-  width: 100%;
-bottom: 10%;
-
-}
-`
-const Position = styled.div`
-width: 90px;
-height: 2px;
-background-color: ${props => props.color};
-cursor: pointer;
-@media (max-width: 768px){
-  width: 70px;
 }
 `

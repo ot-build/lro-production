@@ -11,7 +11,6 @@ import { trackPageView } from 'Components/_Abstract/helpers';
 import { withRouter } from 'next/router'
 
 import initStore from '../utils/store'
-// import Router from 'next/router';
 
 import { ThemeProvider } from 'styled-components';
 

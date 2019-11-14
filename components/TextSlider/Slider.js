@@ -16,31 +16,6 @@ export default class Slider extends Component {
     }
   }
 
-  goToZero = () => {
-    this.setState({
-      currentIndex: 0,
-      translateValue: 0
-    })
-  }
-  goToOne = () => {
-    this.setState({
-      currentIndex: 1,
-      translateValue: -this.slideWidth()
-    })
-  }
-  goToTwo = () => {
-    this.setState({
-      currentIndex: 2,
-      translateValue: -2 * this.slideWidth()
-    })
-  }
-  goToThree = () => {
-    this.setState({
-      currentIndex: 3,
-      translateValue: -3 * this.slideWidth()
-    })
-  }
-
   goToPrevious = () => {
     if (this.state.currentIndex === 0)
       return;
@@ -108,17 +83,16 @@ export default class Slider extends Component {
               this.state.content.map((oneContent, i) => (
                 <Slide key={i} content={oneContent}
                   displayMobile={this.state.displayMobile}
-                  currentIndex={this.state.currentIndex}
-                  goToOne={this.goToOne}
-                  goToTwo={this.goToTwo}
-                  goToThree={this.goToThree}
-                  goToZero={this.goToZero} />
+                />
               ))
             }
           </TextSliderWrapper>
           <div className="text-dots-container" >
             <Dots goToNext={this.goToNext}
-              goToPrevious={this.goToPrevious} />
+              goToPrevious={this.goToPrevious}
+              currentIndex={this.state.currentIndex}
+              elements={this.state.content}
+              length={this.state.content.length} />
           </div>
           <style>
             {

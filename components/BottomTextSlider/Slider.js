@@ -16,56 +16,7 @@ export default class Slider extends Component {
     }
   }
 
-  goToZero = () => {
-    this.setState({
-      currentIndex: 0,
-      translateValue: 0
-    })
-  }
-  goToOne = () => {
-    this.setState({
-      currentIndex: 1,
-      translateValue: -this.slideWidth()
-    })
-  }
-  goToTwo = () => {
-    this.setState({
-      currentIndex: 2,
-      translateValue: -2 * this.slideWidth()
-    })
-  }
-  goToThree = () => {
-    this.setState({
-      currentIndex: 3,
-      translateValue: -3 * this.slideWidth()
-    })
-  }
 
-  goToFour = () => {
-    this.setState({
-      currentIndex: 4,
-      translateValue: -4 * this.slideWidth()
-    })
-  }
-
-  goToFive = () => {
-    this.setState({
-      currentIndex: 5,
-      translateValue: -5 * this.slideWidth()
-    })
-  }
-  goToSix = () => {
-    this.setState({
-      currentIndex: 6,
-      translateValue: -6 * this.slideWidth()
-    })
-  }
-  goToSeven = () => {
-    this.setState({
-      currentIndex: 7,
-      translateValue: -7 * this.slideWidth()
-    })
-  }
 
   goToPrevious = () => {
     if (this.state.currentIndex === 0)
@@ -136,22 +87,17 @@ export default class Slider extends Component {
             this.state.content.map((oneContent, i) => (
               <Slide key={i} content={oneContent}
                 displayMobile={this.state.displayMobile}
-                currentIndex={this.state.currentIndex}
-                goToZero={this.goToZero}
-                goToOne={this.goToOne}
-                goToTwo={this.goToTwo}
-                goToThree={this.goToThree}
-                goToFour={this.goToFour}
-                goToFive={this.goToFive}
-                goToSix={this.goToSix}
-                goToSeven={this.goToSeven}
+
               />
             ))
           }
         </TextSliderWrapper>
         <div className="text-dots-container" >
           <Dots goToNext={this.goToNext}
-            goToPrevious={this.goToPrevious} />
+            goToPrevious={this.goToPrevious}
+            currentIndex={this.state.currentIndex}
+            elements={this.state.content}
+            length={this.state.content.length} />
         </div>
         <style>
           {

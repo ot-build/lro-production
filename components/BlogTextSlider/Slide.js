@@ -17,9 +17,7 @@ class ImageSlide extends Component {
     this.setState({ displayMobile: window.innerWidth <= 760 });
   }
   render() {
-    const Positions = this.props.elements.map((el, index) => {
-      return <Position length={this.props.length} color={this.props.currentIndex == index ? 'white' : 'grey'} />
-    })
+   
     return (
       <React.Fragment>
         <div className="text-slide">
@@ -28,9 +26,7 @@ class ImageSlide extends Component {
             <Title>{this.props.content.title}</Title>
             <Paragraph>{this.props.content.description}</Paragraph>
             <Alink target="_blank" className="btn" href={this.props.content.href}>{this.props.content.button}</Alink>
-            <SlidePositionContainer>
-              {Positions}
-            </SlidePositionContainer>
+
           </SlideOverlay>
         </div>
       </React.Fragment>
@@ -70,27 +66,6 @@ color: #ffffff;
 white-space: pre-wrap;
 @media (max-width: 768px){
   width: 80%;
-}
-`
-const SlidePositionContainer = styled.div`
-position: absolute;
-bottom: 15%;
-width: 30%;
-display: flex;
-justify-content: space-evenly;
-@media (max-width: 768px){
-  width: 100%;
-bottom: 10%;
-
-}
-`
-const Position = styled.div`
-width: ${props => `calc(100% / (${props.length} + 1))`} ;
-height: 2px;
-margin: 0 2%;
-background-color: ${ props => props.color};
-@media(max-width: 768px) {
-  /* width: ${props => `calc(100% / (${props.length} + 1))`} ; */
 }
 `
 

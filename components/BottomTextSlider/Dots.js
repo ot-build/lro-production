@@ -11,8 +11,10 @@ class ImageDots extends Component {
   }
 
   render() {
+    const Positions = this.props.elements.map((el, index) => {
+      return <Position length={this.props.length} color={this.props.currentIndex == index ? 'white' : 'grey'} />
+    })
     return (
-
       <div className="bottom-text-dots-container">
         <TextNextDot onClick={this.props.goToNext}>
           <img src="/static/images/HomePage/Section5/icon_white_rightarrow.svg" alt="right arrow" />
@@ -20,6 +22,9 @@ class ImageDots extends Component {
         <TextPreviousDot onClick={this.props.goToPrevious}>
           <img src="/static/images/HomePage/Section5/icon_white_leftarrow.svg" alt="left arrow" />
         </TextPreviousDot>
+        <SlidePositionContainer>
+          {Positions}
+        </SlidePositionContainer>
       </div>
     );
   }
@@ -49,3 +54,27 @@ const TextPreviousDot = styled.div`
   bottom: 70%;
 }
   `
+
+const SlidePositionContainer = styled.div`
+position: absolute;
+bottom: 25%;
+width: 60%;
+margin-left: auto;
+margin-right: auto;
+left: 0;
+right: 0;
+display: flex;
+justify-content: space-evenly;
+@media (max-width: 768px){
+width: 80%;
+bottom: 50%;
+}
+`
+const Position = styled.div`
+width: ${props => `calc(100% / (${props.length} + 1))`} ;
+height: 2px;
+background-color: ${props => props.color};
+@media (max-width: 768px){
+  width: 45px;  
+}
+`
