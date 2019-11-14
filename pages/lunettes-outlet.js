@@ -358,39 +358,39 @@ class PageLunettes extends React.Component {
         const productList = products.map((oneProduct) => {
             return (
                 <li ref={this.setRef} id={oneProduct._id}>
-                    <Link prefetch href={`/lunettes-outlet-details?product_id=${oneProduct._id}`} key={oneProduct._id} >
-                        <div className="product-list-item product-list-item-outlet"
-                            id={oneProduct._id}
-                        >
+                    <div className="product-list-item product-list-item-outlet"
+                        id={oneProduct._id}
+                    >
+                        <Link prefetch href={`/lunettes-outlet-details?product_id=${oneProduct._id}`} key={oneProduct._id} >
                             <div className="product-list-item-image">
                                 <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Photo.Reference} />
                             </div>
+                        </Link>
 
-                            <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
-                            <div className="couleur-container">
-                                {oneProduct.Couleur.map(oneColor => {
-                                    return (
-                                        <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
-                                    )
-                                })}
-                            </div>
+                        <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
+                        <div className="couleur-container">
+                            {oneProduct.Couleur.map(oneColor => {
+                                return (
+                                    <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
+                                )
+                            })}
+                        </div>
 
-                            <div
-                                className="snipcart-add-item product__button snip-prod btn"
-                                data-item-id={oneProduct._id}
-                                data-item-name={oneProduct.Reference}
-                                data-item-price="2"
-                                data-item-url={`/lunettes-outlet`}
-                                data-item-image={oneProduct.Photo[0].url}
+                        <div
+                            className="snipcart-add-item product__button snip-prod btn"
+                            data-item-id={oneProduct._id}
+                            data-item-name={oneProduct.Reference}
+                            data-item-price="2"
+                            data-item-url={`/lunettes-outlet`}
+                            data-item-image={oneProduct.Photo[0].url}
 
-                            >
-                                Ajouter au panier
+                        >
+                            Ajouter au panier
                     </div>
 
 
-                        </div>
+                    </div>
 
-                    </Link>
 
                 </li>
             )
@@ -1020,7 +1020,6 @@ class PageLunettes extends React.Component {
                               justify-content: center;
                               align-items: center;
                               border: 2px solid transparent;
-                              cursor: pointer;
                               position: relative;
                             }
 
@@ -1031,17 +1030,23 @@ class PageLunettes extends React.Component {
                                 position: relative;
                                 height: 230px;
                                 background-color: #f2f2ed;
-                                border: 2px solid transparent;
+                                border: 3px solid transparent;
+                              cursor: pointer;
                             }
 
                             .product-list-item-image:hover {
-                                border: 2px solid #143931;
+                                border: 3px solid #143931;
                             }
 
                             .product-list-item-image img{
                                 position: absolute;
-                                top: -25%;  
+                                top: -50%;  
                                 width: 100%;                              
+                            }
+                            @media (max-width: 1440px){
+                                .product-list-item-image img{
+                                    top: -25%;  
+                                }
                             }
 
                             .product-list-item .couleur-container{

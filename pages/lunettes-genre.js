@@ -1016,16 +1016,14 @@ class PageLunettes extends React.Component {
 
                             .product-list-item-image img{
                                 position: absolute;
-                                top: -25%;  
+                                top: -50%;  
                                 width: 100%;                              
                             }
-
-                            // .product-list-item img {
-                            //     width: 615px;
-                            //     height: 430px;
-                            //   }
-                                
-
+                            @media (max-width: 1440px){
+                                .product-list-item-image img{
+                                    top: -25%;  
+                                }
+                            }
 
                             .product-list-item .couleur-container{
                                 width: 80%;
