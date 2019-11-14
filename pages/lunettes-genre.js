@@ -370,12 +370,13 @@ class PageLunettes extends React.Component {
                         <div className="product-list-item"
                             id={oneProduct._id}
                         >
-                            {oneProduct.Photo ?
-                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.Reference} /> :
-                                <img src="" alt={oneProduct.Reference} />
-                            }
-                            <h2>{oneProduct.Reference}</h2>
-                            <h3>{oneProduct.Marque}</h3>
+                            <div className="product-list-item-image">
+                                <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Photo.Reference} />
+                            </div>
+
+                            {/* <h2>{oneProduct.Reference}</h2>
+                            <h3>{oneProduct.Marque}</h3> */}
+                            <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
                             <div className="couleur-container">
                                 {oneProduct.Couleur.map(oneColor => {
                                     return (
@@ -984,39 +985,76 @@ class PageLunettes extends React.Component {
                             }
                             
                             .product-list li{
-                            width: 40%;
+                            width: 45%;
                             position: relative;
                             }
                             
                             .product-list-item {
                               box-sizing: border-box;
-                              padding: 5%;
+                              margin-bottom: 15%;
                               display: flex;
                               flex-direction: column;
-                              justify-content: center;
+                            //   justify-content: center;
                               align-items: center;
                               border: 2px solid transparent;
                               cursor: pointer;
                               position: relative;
                             }
 
+                            .product-list-item-image {
+                                width: 100%;
+                                position: relative;
+                                height: 230px;
+                                background-color: #f2f2ed;
+                                border: 2px solid transparent;
+
+                            }
+
+                            .product-list-item-image:hover {
+                                border: 2px solid #143931;
+                            }
+
+                            .product-list-item-image img{
+                                position: absolute;
+                                top: -25%;  
+                                width: 100%;                              
+                            }
+
+                            // .product-list-item img {
+                            //     width: 615px;
+                            //     height: 430px;
+                            //   }
+                                
+
+
                             .product-list-item .couleur-container{
                                 width: 80%;
                                 display: flex;
-                                justify-content: space-evenly;
-                                opacity: 0;
-                            }
-                            .product-list li:hover .couleur-container{
-                                opacity: 1;
+                                justify-content: center;
                             }
 
+                            .couleur-tag{
+                                font-size: 17px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 1.06;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);                                
+                            }
+
+                            // .product-list li:hover .couleur-container{
+                            //     opacity: 1;
+                            // }
+
                             .product-list-item .couleur-container img{
-                                width: 30px;
-                                height: 30px;
+                                width: 18px;
+                                height: 18px;
+                                margin: 0 12.5px;
                             }
 
                             .product-list li .snip-prod{
-                                opacity: 0;
+                                // opacity: 0;
                                 position: absolute;
                                 top: 10px;
                                 right: 10px;
@@ -1054,11 +1092,7 @@ class PageLunettes extends React.Component {
                                 position: relative;
                               }
                                                                                    
-                            .product-list-item img {
-                              width: 615px;
-                              height: 430px;
-                            }
-                                                        
+                                                      
                             
                             .product-list li:hover h2, .product-list li:hover h3 {
                               opacity: 1;
@@ -1072,9 +1106,9 @@ class PageLunettes extends React.Component {
                                 transform: scale(1.2);
                             }
 
-                            .product-list li:hover .product-list-item {
-                                background-color: #f2f2ed;
-                            }
+                            // .product-list li:hover .product-list-item {
+                            //     background-color: #f2f2ed;
+                            // }
                                                        
                             .no-result {
                               margin: 100px 0;

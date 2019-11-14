@@ -200,6 +200,7 @@ const OneLink = styled(Item)`
     list-style-type: none;
     opacity: 0;
     position: relative;
+    
     `
 const OneLinkA = styled.a`
       display: block;
@@ -214,6 +215,9 @@ const OneLinkA = styled.a`
       letter-spacing: normal;
       text-align: center;
       color: var(--dark-grey);
+      :hover {
+      color: #feb523;
+    }
     `
 const HalfNav = styled.div`
     width: 33%;

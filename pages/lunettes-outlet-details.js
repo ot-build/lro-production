@@ -106,12 +106,6 @@ class LunetteDetails extends React.Component {
                                     <h4>{data.Marque}</h4>
                                     <h1>{data.Reference}</h1>
                                 </div>
-                                <Link prefetch href={`/lunettes-outlet-details?product_id=${this.state.previousId}`}>
-                                    <img style={{ display: this.state.previousId ? "block" : 'none' }} className="lunettes-details-previous-product" src="/static/images/PageEquipe/icon_green_leftarrow.svg" alt="arrow previous product" />
-                                </Link>
-                                <Link prefetch href={`/lunettes-outlet-details?product_id=${this.state.nextId}`}>
-                                    <img style={{ display: this.state.nextId ? "block" : 'none' }} className="lunettes-details-next-product" src="/static/images/PageEquipe/icon_green_rightarrow.svg" alt="arrow next product" />
-                                </Link>
                                 <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
                                 <p className="couleurs-dispo">Couleurs disponibles en magasin :</p>
                                 <div className="lunettes-outlet-details-couleur-container">
@@ -124,7 +118,7 @@ class LunetteDetails extends React.Component {
 
                             </div>
 
-                            <div style={{ marginTop: "2%" }}
+                            <div style={{ marginTop: "2%", cursor: "pointer" }}
                                 className="snipcart-add-item product__button snip-prod btn"
                                 data-item-id={data._id}
                                 data-item-name={data.Reference}
@@ -181,7 +175,45 @@ class LunetteDetails extends React.Component {
 
 
                             </div>
+                            <div className="navigate-products">
+                                <div className="navigate-left"
+                                    style={{ display: this.state.previousId ? "block" : 'none' }}>
+                                    <img
+                                        style={{ display: this.state.previousId ? "block" : 'none', width: "400px" }}
+                                        className="lunettes-details-previous-product"
+                                        src={this.state.previousImg}
+                                        alt="arrow previous product" />
+                                    <div className="navigate-text" >
+                                        <Link prefetch href={`/lunettes-outlet-details?product_id=${this.state.previousId}`}>
 
+                                            <img
+                                                style={{ marginRight: "10px", cursor: "pointer" }}
+                                                className="lunettes-details-next-arrow"
+                                                src="/static/images/PageEquipe/icon_green_leftarrow.svg"
+                                                alt="arrow next product" />
+                                        </Link>
+                                        <p>Monture précedente</p>
+                                    </div>
+                                </div>
+                                <div className="navigate-right"
+                                    style={{ display: this.state.nextId ? "block" : 'none' }}>
+                                    <img
+                                        style={{ display: this.state.nextId ? "block" : 'none', width: "400px" }}
+                                        className="lunettes-details-next-product"
+                                        src={this.state.nextImg}
+                                        alt="arrow next product" />
+                                    <div className="navigate-text" >
+                                        <p>Monture suivante</p>
+                                        <Link prefetch href={`/lunettes-outlet-details?product_id=${this.state.nextId}`}>
+                                            <img
+                                                style={{ marginLeft: "10px", cursor: "pointer" }}
+                                                className="lunettes-details-next-arrow"
+                                                src="/static/images/PageEquipe/icon_green_rightarrow.svg"
+                                                alt="arrow next product" />
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
 
                         </div>
 
@@ -190,6 +222,41 @@ class LunetteDetails extends React.Component {
                     <style jsx>
                         {
                             `
+                            .navigate-products{
+                                position: relative;
+                                width: 80%;
+                                display: flex;
+                                justify-content: center;
+                                margin-bottom: 100px;
+                            }
+                            
+                            .lunettes-details-next-product, .lunettes-details-previous-product{
+                                background-color: #f2f2ed;
+                            }
+
+                           
+                            .navigate-text{
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                margin-top: -50px;
+                            }
+
+                            .navigate-left, .navigate-right {
+                                margin: 0 30px;
+                            }
+
+                            .navigate-text p{
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: normal;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
+                                margin: 0 10px;
+                            }
                             .previous-price-tag{                                
                                 margin-left: 2%;
                                   color: var(--pastel-red);
@@ -285,17 +352,7 @@ class LunetteDetails extends React.Component {
                                 margin: 0 5%;  
                             }
                             
-                            .lunettes-details-previous-product, .lunettes-details-next-product{
-                                position: absolute;
-                                top: 50%;
-                                cursor: pointer;
-                            }
-                            .lunettes-details-previous-product{
-                                left: 10%;
-                            }
-                            .lunettes-details-next-product{
-                                right: 10%;
-                            }
+
 
                             .lunettes-title-container {
                             position: absolute;

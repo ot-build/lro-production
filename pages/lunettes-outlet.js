@@ -362,15 +362,11 @@ class PageLunettes extends React.Component {
                         <div className="product-list-item product-list-item-outlet"
                             id={oneProduct._id}
                         >
-                            <h2>{oneProduct.Reference}</h2>
-                            <h3>{oneProduct.Marque}</h3>
-                            {oneProduct.Photo ?
-                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.Reference} /> :
-                                <img src="" alt={oneProduct.Reference} />
-                            }
+                            <div className="product-list-item-image">
+                                <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Photo.Reference} />
+                            </div>
 
                             <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
-                            <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
                             <div className="couleur-container">
                                 {oneProduct.Couleur.map(oneColor => {
                                     return (
@@ -378,20 +374,24 @@ class PageLunettes extends React.Component {
                                     )
                                 })}
                             </div>
+
+                            <div
+                                className="snipcart-add-item product__button snip-prod btn"
+                                data-item-id={oneProduct._id}
+                                data-item-name={oneProduct.Reference}
+                                data-item-price="2"
+                                data-item-url={`/lunettes-outlet`}
+                                data-item-image={oneProduct.Photo[0].url}
+
+                            >
+                                Ajouter au panier
+                    </div>
+
+
                         </div>
 
                     </Link>
-                    <div
-                        className="snipcart-add-item product__button snip-prod btn"
-                        data-item-id={oneProduct._id}
-                        data-item-name={oneProduct.Reference}
-                        data-item-price="2"
-                        data-item-url={`/lunettes-outlet`}
-                        data-item-image={oneProduct.Photo[0].url}
 
-                    >
-                        Ajouter au panier
-                    </div>
                 </li>
             )
 
@@ -1009,13 +1009,12 @@ class PageLunettes extends React.Component {
                             }
                             
                             .product-list li{
-                            width: 50%;
+                            width: 45%;
                             position: relative;
                             }
                             
                             .product-list-item {
-                            //   box-sizing: border-box;
-                              padding: 5%%;
+                              margin-bottom: 15%;
                               display: flex;
                               flex-direction: column;
                               justify-content: center;
@@ -1025,20 +1024,33 @@ class PageLunettes extends React.Component {
                               position: relative;
                             }
 
-                            .product-list-item-outlet{
-                                // padding: 10%;
+
+
+                            .product-list-item-image {
+                                width: 100%;
+                                position: relative;
+                                height: 230px;
+                                background-color: #f2f2ed;
+                                border: 2px solid transparent;
+                            }
+
+                            .product-list-item-image:hover {
+                                border: 2px solid #143931;
+                            }
+
+                            .product-list-item-image img{
+                                position: absolute;
+                                top: -25%;  
+                                width: 100%;                              
                             }
 
                             .product-list-item .couleur-container{
-                                margin-bottom: 17%;
+                                margin: 20px 0;
                                 width: 80%;
                                 display: flex;
                                 justify-content: center;
-                                opacity: 0;
                             }
-                            .product-list li:hover .couleur-container{
-                                opacity: 1;
-                            }
+
 
                             .product-list-item .couleur-container img{
                                 width: 20px;
@@ -1048,73 +1060,20 @@ class PageLunettes extends React.Component {
                             }
 
                             .product-list li .snip-prod{
-                                position: absolute;
-                                bottom: 20px;
                                 margin-left: auto;
                                 margin-right: auto;
                                 left: 0;
                                 right: 0;
-                                opacity: 0;
                                 cursor: pointer;
                                 transition: transform 0.5s ease;
                                 width: 30%;
                             }
                             
-                            .product-list-item h2 {
-                              font-family: Averta;
-                              font-size: 20px;
-                              font-weight: normal;
-                              font-style: normal;
-                              font-stretch: normal;
-                              line-height: 2;
-                              letter-spacing: normal;
-                              text-align: center;
-                              color: var(--dark-grey);
-                              opacity: 0;
-                              position: relative;
-                            }
-                            .product-list-item h3 {
-                                margin-top: 0%;
-                                margin-bottom: 10%;
-                                font-family: GTSectraDisplayTrial;
-                                font-size: 20px;
-                                font-weight: bold;
-                                font-style: normal;
-                                font-stretch: normal;
-                                line-height: normal;
-                                letter-spacing: 6.3px;
-                                text-align: center;
-                                color: var(--pastel-red);
-                                text-transform: uppercase;
-                                opacity: 0;
-                                position: relative;
-                              }
-
                               .product-list-item p {                             
                                   text-align: center;
                                   color: var(--dark-grey);
-                                  opacity: 0;
-                                }
+                                }                                                                                                                                                                                                                  
                                                                                    
-                            .product-list-item img {
-                              width: 406px;
-                              height: 283px;
-                              transform: scale(1.5);
-                            }
-                                                        
-                            
-                            .product-list li:hover h2, .product-list li:hover h3, .product-list li:hover p{
-                              opacity: 1;
-                            }                                                         
-
-                            .product-list li:hover .snip-prod{
-                                opacity: 1;
-                            }
-                            
-                            .product-list li:hover .product-list-item {
-                                background-color: #f2f2ed;
-                            }
-                                                       
                             .no-result {
                               margin: 100px 0;
                               display: flex;
