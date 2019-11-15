@@ -59,6 +59,8 @@ nextApp.prepare().then(() => {
 
     app.use(express.static('static'));
 
+
+    
     app.get('/sitemap.xml', function (req, res) {
         res.sendFile('sitemap.xml');
     });
