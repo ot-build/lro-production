@@ -1014,39 +1014,43 @@ class PageLunettes extends React.Component {
 
                             .product-list-item-image img{
                                 width: 100%;     
-                                margin-top: -10%;
+                                margin-top: -7%;
 
                             }
+
+                            .ref-marque{
+                                margin-top: -15%;
+                                font-family: Averta;
+                                font-size: 18px;
+                                font-weight: bold;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 2.5;
+                                letter-spacing: normal;
+                                color: #000000;
+                                
+                           }
                             
                             .product-list-item .couleur-container{
                                 width: 80%;
                                 display: flex;
                                 justify-content: center;
-                                margin-bottom: 10%;
+                                margin: 20px 0;
                             }
 
                             .couleur-tag{
-                            margin-top: -3%;
+                                margin-top: -3%;
                                 font-size: 17px;
                                 font-weight: normal;
                                 font-stretch: normal;
                                 font-style: normal;
                                 line-height: 1.06;
                                 letter-spacing: normal;
-                                color: var(--dark-grey);                                
+                                color: var(--dark-grey);
+                              margin-bottom: 0%;
                             }
 
-                           .ref-marque{
-                            margin-top: -20%;
-                            font-family: Averta;
-                            font-size: 18px;
-                            font-weight: bold;
-                            font-stretch: normal;
-                            font-style: normal;
-                            line-height: 2.5;
-                            letter-spacing: normal;
-                            color: #000000;
-                           }
+                           
 
                             .product-list-item .couleur-container img{
                                 width: 18px;

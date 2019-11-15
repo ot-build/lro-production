@@ -170,7 +170,7 @@ class LunetteDetails extends React.Component {
                                 <div className="navigate-left"
                                     style={{ display: this.state.previousId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.previousId ? "block" : 'none', width: "400px" }}
+                                        style={{ display: this.state.previousId ? "block" : 'none', width: "200px" }}
                                         className="lunettes-details-previous-product"
                                         src={this.state.previousImg}
                                         alt="arrow previous product" />
@@ -178,7 +178,7 @@ class LunetteDetails extends React.Component {
                                         <Link prefetch href={`/lunettes-details?product_id=${this.state.previousId}`}>
 
                                             <img
-                                                style={{ marginRight: "10px", cursor: "pointer" }}
+                                                style={{ marginRight: "5px", cursor: "pointer" }}
                                                 className="lunettes-details-next-arrow"
                                                 src="/static/images/PageEquipe/icon_green_leftarrow.svg"
                                                 alt="arrow next product" />
@@ -189,15 +189,15 @@ class LunetteDetails extends React.Component {
                                 <div className="navigate-right"
                                     style={{ display: this.state.nextId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.nextId ? "block" : 'none', width: "400px" }}
+                                        style={{ display: this.state.nextId ? "block" : 'none', width: "200px" }}
                                         className="lunettes-details-next-product"
                                         src={this.state.nextImg}
                                         alt="arrow next product" />
-                                    <div className="navigate-text" >
+                                    <div className="navigate-text navigate-text-right" >
                                         <p>Monture suivante</p>
                                         <Link prefetch href={`/lunettes-details?product_id=${this.state.nextId}`}>
                                             <img
-                                                style={{ marginLeft: "10px", cursor: "pointer" }}
+                                                style={{ marginLeft: "5px", cursor: "pointer" }}
                                                 className="lunettes-details-next-arrow"
                                                 src="/static/images/PageEquipe/icon_green_rightarrow.svg"
                                                 alt="arrow next product" />
@@ -228,18 +228,20 @@ class LunetteDetails extends React.Component {
                                 background-color: #f2f2ed;
                             }
 
-                           
-                            .navigate-text{
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                margin-top: -50px;
-                            }
-
                             .navigate-left, .navigate-right {
                                 margin: 0 30px;
                             }
 
+                            .navigate-text{
+                                display: flex;
+                                align-items: center;
+                                margin-top: 15px;
+                            }
+
+                            .navigate-text-right{
+                                justify-content: flex-end;
+                            }
+                            
                             .navigate-text p{
                                 font-family: Averta;
                                 font-size: 15px;
