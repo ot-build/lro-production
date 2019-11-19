@@ -341,13 +341,8 @@ class PageLunettes extends React.Component {
 
     }
 
-
-
-
     // ------------------------------------------
     //---------------------------------------------
-
-
 
     render() {
 
@@ -367,36 +362,25 @@ class PageLunettes extends React.Component {
         const { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
 
         const { Xsmall, Small, Medium, Large } = this.props;
-
-
         const { error, loading } = this.props;
         const { products } = this.state;
-
-
-
-        // if (error) {
-        //     return <div>Error! {error.message}</div>;
-        // }
-
-        // if (loading) {
-        //     return <div>Loading...</div>;
-        // }
-
 
         const productList = products.map((oneProduct) => {
             return (
                 <Link prefetch href={`/lunettes-details?product_id=${oneProduct._id}`}
-                    key={oneProduct._id}
-                // as={`/lunettes-details/${oneProduct._id}`}
-                >
+                    key={oneProduct._id} >
                     <li ref={this.setRef} id={oneProduct._id} >
                         <div className="product-list-item" >
-                            {oneProduct.Photo ?
-                                <img src={oneProduct.Photo[0].url} alt={oneProduct.Photo.id} /> :
-                                <img src="" alt={oneProduct.Reference} />
-                            }
-                            <h2>{oneProduct.Reference}</h2>
-                            <h3>{oneProduct.Marque}</h3>
+                            <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Photo.id} />
+                            <h3>{oneProduct.Reference} {oneProduct.Marque}</h3>
+                            <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
+                            <div className="couleur-container">
+                                {oneProduct.Couleur.map(oneColor => {
+                                    return (
+                                        <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
+                                    )
+                                })}
+                            </div>
                         </div>
                     </li>
                 </Link>
@@ -789,7 +773,7 @@ class PageLunettes extends React.Component {
 
         return (
             <React.Fragment>
-                 <Layout
+                <Layout
                     bannerSub={this.props.type === "Homme" ? Section1Data[0].banner_subtitle[0].text : this.props.type === "Femme" ? Section1Data[1].banner_subtitle[0].text : Section1Data[2].banner_subtitle[0].text}
                     bannerTitle={this.props.type === "Homme" ? Section1Data[0].banner_title[0].text : this.props.type === "Femme" ? Section1Data[1].banner_title[0].text : Section1Data[2].banner_title[0].text}
                     bannerImage={this.props.type === "Homme" ? Section1Data[0].layout_banner : this.props.type === "Femme" ? Section1Data[1].layout_banner : Section1Data[2].layout_banner}
@@ -978,24 +962,19 @@ class PageLunettes extends React.Component {
                             padding: 0;
                             list-style-type: none;
                           }
-                                                    
-                          .product-list-item h2 {
-                            margin-top: -15%;
-                            // margin-bottom: 10%;
-                            font-family: Averta;
-                            font-size: 17px;
-                            font-weight: normal;
-                            font-style: normal;
-                            font-stretch: normal;
-                            line-height: 1.43;
-                            letter-spacing: normal;
-                            text-align: center;
-                            color: var(--dark-grey);
-                            position: relative;
+
+                          .product-list-item {
+                            margin-bottom: 20%;
                           }
 
+                          .product-list-item img {
+                            width: 90%;
+                            background-color: #f2f2ed;
+                            margin-left: 5%;
+                          }                                                    
+
                           .product-list-item h3 {
-                            font-family: GTSectraDisplayTrial;
+                            font-family: Averta;
                             font-size: 15px;
                             font-weight: bold;
                             font-style: normal;
@@ -1003,16 +982,42 @@ class PageLunettes extends React.Component {
                             line-height: normal;
                             letter-spacing: 4.73px;
                             text-align: center;
-                            color: var(--pastel-red);
                             position: relative;
-                          }
-                                                    
-                          .product-list-item img {
-                            width: 375px;
-                            height: 262px;
-                              transform: scale(1.2);
+                            color: #000000;
                           }
 
+                          .product-list-item .couleur-container{
+                            width: 80%;
+                            display: flex;
+                            justify-content: center;
+                            margin: 20px 0;
+                            margin-left: 10%;
+                        }
+
+                        .couleur-tag{
+                            font-size: 17px;
+                            font-weight: normal;
+                            font-stretch: normal;
+                            font-style: normal;
+                            line-height: 1.06;
+                            letter-spacing: normal;
+                            color: var(--dark-grey);
+                            margin-left: 10%;
+                            width: 80%;
+                            text-align: center;
+                        }
+
+                       
+
+                        .product-list-item .couleur-container img{
+                            width: 18px;
+                            height: 18px;
+                            margin: 0 12.5px;
+                            background-color: transparent;
+                        }
+                           
+                                                    
+                       
                           .no-result {
                             margin: 100px 0;
                             display: flex;

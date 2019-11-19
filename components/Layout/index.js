@@ -441,4 +441,7 @@ left: 20px;
 
 const LinkContainer = styled.div`
 margin-left: 20%;
+@media (max-width: 768px){
+  margin-left: -5%;
+}
 `

@@ -66,7 +66,7 @@ export default class MyDocument extends Document {
 
         </Head>
         <body>
-          <div className="snipcart-summary summary-container" style={{ position: "absolute", top: "70px", right: "70px", zIndex: "2" }}>
+          <div className="snipcart-summary summary-container">
             <a href="#" className="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
             <span className="snipcart-total-items total-items"></span>
           </div>

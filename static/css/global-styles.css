@@ -250,3 +250,20 @@ p {
     font-family: Averta-Bold;
     color: var(--dark-grey);
 }
+
+.summary-container {
+    position: absolute;
+    top: 70px;
+    right: 70px;
+    z-index: 9999;
+}
+
+@media (max-width: 769px){
+    .summary-container {
+        position: fixed;
+        top: 25px;
+        right: 45px;
+        margin-right: 5px;
+        z-index: 1001;
+    } 
+}

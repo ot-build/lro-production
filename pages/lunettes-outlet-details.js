@@ -107,7 +107,7 @@ class LunetteDetails extends React.Component {
                                     <h1>{data.Reference}</h1>
                                 </div>
                                 <p className="price-tag" >150€ <span className="previous-price-tag"> 250€ </span> </p>
-                                <p className="couleurs-dispo">Couleurs disponibles en magasin :</p>
+                                {/* <p className="couleurs-dispo">Couleurs disponibles en magasin :</p> */}
                                 <div className="lunettes-outlet-details-couleur-container">
                                     {data.Couleur.map(oneColor => {
                                         return (
@@ -118,7 +118,7 @@ class LunetteDetails extends React.Component {
 
                             </div>
 
-                            <div style={{ marginTop: "2%", cursor: "pointer" }}
+                            <div
                                 className="snipcart-add-item product__button snip-prod btn"
                                 data-item-id={data._id}
                                 data-item-name={data.Reference}
@@ -167,19 +167,12 @@ class LunetteDetails extends React.Component {
                                 </table>
 
                             </div>
-                            <div className="product-link-container" >
-                                {/* {data.NumeroMarque ?
-                                        <Link className="btn" to={`/marques/${data.NumeroMarque}`} >EN SAVOIR PLUS SUR LA MARQUE <div className="btn-hover-animation" ></div> </Link>
-                                        : <div></div>} */}
-                                {/* <Link className="btn" to={{ pathname: this.state.mobileLinks ? mobilegenderLink : genderLink, state: { productArray: this.state.marqueArray, gender: this.props.location.state ? this.props.location.state.gender : defaultGenderLink, id: this.props.match.params.productId } }}  >montures de cette marque<div className="btn-hover-animation" ></div> </Link> */}
 
-
-                            </div>
                             <div className="navigate-products">
                                 <div className="navigate-left"
                                     style={{ display: this.state.previousId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.previousId ? "block" : 'none', width: "200px" }}
+                                        style={{ display: this.state.previousId ? "block" : 'none' }}
                                         className="lunettes-details-previous-product"
                                         src={this.state.previousImg}
                                         alt="arrow previous product" />
@@ -198,7 +191,7 @@ class LunetteDetails extends React.Component {
                                 <div className="navigate-right"
                                     style={{ display: this.state.nextId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.nextId ? "block" : 'none', width: "200px" }}
+                                        style={{ display: this.state.nextId ? "block" : 'none' }}
                                         className="lunettes-details-next-product"
                                         src={this.state.nextImg}
                                         alt="arrow next product" />
@@ -221,92 +214,13 @@ class LunetteDetails extends React.Component {
 
                     <style jsx>
                         {
-                            `
-                            .navigate-products{
-                                position: relative;
-                                width: 80%;
-                                display: flex;
-                                justify-content: center;
-                                margin-bottom: 100px;
+                            `                                                    
+                            /* ----------------------------Lunettes Details page ---------------------------- */
+
+                            .snip-prod{
+                                margin-top: 2%;
+                                cursor: pointer;
                             }
-                            
-                            .lunettes-details-next-product, .lunettes-details-previous-product{
-                                background-color: #f2f2ed;
-                            }
-
-                            .navigate-left, .navigate-right {
-                                margin: 0 30px;
-                            }
-
-
-                            .navigate-text{
-                                display: flex;
-                                align-items: center;
-                                margin-top: 15px;
-                            }
-
-                            .navigate-text-right{
-                                justify-content: flex-end;
-                            }
-
-                            
-
-                            .navigate-text p{
-                                font-family: Averta;
-                                font-size: 15px;
-                                font-weight: normal;
-                                font-stretch: normal;
-                                font-style: normal;
-                                line-height: normal;
-                                letter-spacing: normal;
-                                color: var(--dark-grey);
-                                margin: 0 10px;
-                            }
-                            .previous-price-tag{                                
-                                margin-left: 2%;
-                                  color: var(--pastel-red);
-                                  text-decoration: line-through;
-                                }
-
-                            .price-tag{
-                                position: absolute;
-                                bottom: 16%;
-                                width: 100%;
-                                font-family: Averta;
-                                font-size: 20px;
-                                font-weight: normal;
-                                font-stretch: normal;
-                                font-style: normal;
-                                line-height: 0.9;
-                                letter-spacing: normal;
-                                color: var(--dark-grey);
-                                margin-bottom: 1%;
-                                text-align: center;
-                              }
-
-                            .couleurs-dispo{
-                                position: absolute;
-                                bottom: 9%;
-                                font-family: Averta;
-                                font-size: 15px;
-                                font-weight: normal;
-                                font-stretch: normal;
-                                font-style: normal;
-                                line-height: 3.03;
-                                letter-spacing: normal;
-                                color: #141414;
-                            }
-
-                            .lunettes-outlet-details-couleur-container{
-                                position: absolute;
-                                bottom: 7%;
-                                // margin-bottom: 20%;
-                                width: 40%;
-                                display: flex;
-                                justify-content: center;
-                            }
-
-                                /* ----------------------------Lunettes Details page ---------------------------- */
 
                             .lunettes-detail-wrapper {
                             display: flex;
@@ -358,7 +272,6 @@ class LunetteDetails extends React.Component {
                             }
                             
 
-
                             .lunettes-title-container {
                             position: absolute;
                             top: 0;
@@ -393,6 +306,95 @@ class LunetteDetails extends React.Component {
                                 text-align: center;
                                 color: var(--pastel-red);
                             }
+                            .price-tag{
+                                position: absolute;
+                                bottom: 16%;
+                                width: 100%;
+                                font-family: Averta;
+                                font-size: 20px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 0.9;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
+                                margin-bottom: 1%;
+                                text-align: center;
+                              }
+
+                              .previous-price-tag{                                
+                                margin-left: 2%;
+                                  color: var(--pastel-red);
+                                  text-decoration: line-through;
+                                }
+
+                            .couleurs-dispo{
+                                position: absolute;
+                                bottom: 9%;
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 3.03;
+                                letter-spacing: normal;
+                                color: #141414;
+                            }
+
+                            .lunettes-outlet-details-couleur-container{
+                                position: absolute;
+                                bottom: 7%;
+                                width: 40%;
+                                display: flex;
+                                justify-content: center;
+                            }
+
+
+                            /* ----------------------------Lunettes Details -  Bottom next and previous products  ---------------------------- */
+
+                            .navigate-products{
+                                position: relative;
+                                width: 80%;
+                                display: flex;
+                                justify-content: center;
+                                margin-bottom: 50px;
+                                margin-top: 50px;
+                            }
+                            
+                            .lunettes-details-next-product,
+                            .lunettes-details-previous-product{
+                                background-color: #f2f2ed;
+                                width: 200px;
+                            }
+
+                            .navigate-left, .navigate-right {
+                                margin: 0 30px;
+                            }
+
+                            .navigate-text{
+                                display: flex;
+                                align-items: center;
+                                margin-top: 15px;
+                            }
+
+                            .navigate-text-right{
+                                justify-content: flex-end;
+                            }
+                            
+                            .navigate-text p{
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: normal;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
+                                margin: 0 10px;
+                            }
+                            
+                            /* ----------------------------Lunettes Details -  Table  ---------------------------- */
+
 
                             .table-container {
                             /* width: 100vw; */
@@ -435,31 +437,18 @@ class LunetteDetails extends React.Component {
 
                             }
 
-                            .product-link-container {
-                            display: flex;
-                            width: 80vw;
-                            margin-bottom: 5%;
-                            justify-content: center;
-                            }
-
-                            .product-link-container a {
-                            margin: 3%;
-                            }
-
                             // --------------------------Mobile----------------------------
+                            // ------------------------------------------------------------
+                            // ------------------------------------------------------------
                             // ------------------------------------------------------------
                             // ------------------------------------------------------------
 
 
                             @media (max-width: 768px){
-
-                                .price-tag{
-                                    bottom: 19%;
-                                }
-                                
+                                                                
                                 .lunettes-detail-wrapper {
-                                width: 90vw;
-                                margin-top: 50px;
+                                    width: 90vw;
+                                    margin-top: 50px;
                                 }
 
                                 .lunettes-img-container  {  
@@ -468,66 +457,96 @@ class LunetteDetails extends React.Component {
                                     padding-bottom: 30%;                              
                                     display: flex;
                                     flex-direction: column-reverse;
-                                    }
-
-                                .lunettes-title-container {                                 
-                                    position: relative;
-                                    }
+                                    background-image: none;
+                                }
+                                
 
                                 .lunettes-img-container .central-img {                                 
-                                width: auto;
-                                height: 177px;
-                                margin: 0 1%;
+                                    width: 90vw;
+                                    margin: -2% 1%;
+                                    margin-bottom: 6%;
                                 }
 
 
                                 .lunettes-img-container .side-img {                                 
-                                height: auto;
-                                width: 15%;
+                                    height: auto;
+                                    width: 15%;
                                 }
 
                                 .lunettes-title-container {
-                                width: 80vw;
-                                justify-content: center;
-                                flex-wrap: wrap-reverse;
-                                margin: 10%;
+                                    position: relative;
+                                    width: 80vw;
+                                    justify-content: center;
+                                    flex-wrap: wrap-reverse;
+                                    margin: 10%;
+                                    margin-bottom: 0;
                                 }
 
                                 .lunettes-title-container img{                                
-                                margin: 0 5%;
+                                    margin: 0 5%;
                                 }
 
 
                                 .lunettes-title-container h1{
-                                font-size: 45px;
-                                width: 100%;
+                                    font-size: 45px;
+                                    width: 100%;
                                 }
 
                                 .lunettes-title-container  h4{
                                     font-size: 15px;
                                 }
+                                
+                                .price-tag{
+                                    bottom: 19%;
+                                }
 
-                                .lunettes-details-previous-product, .lunettes-details-next-product{
-                                    position: absolute;
-                                    top: 35%;
+                                .navigate-products {
+                                    margin-top: 10px;
+                                }
+
+                                .lunettes-details-previous-product,
+                                .lunettes-details-next-product {
+                                    width: 160px;
+                                }
+
+                                .navigate-left, .navigate-right {
+                                    margin: 0 10px;
+                                }
+
+                                .navigate-text-right p{
+                                   text-align: right;
+                                   margin-right: 15px;
+                                }
+
+    
+                                .lunettes-outlet-details-couleur-container{
+                                    bottom: 12%;                         
+                                }
+
+                                .snip-prod{
+                                    margin-top: -10%;
+                                    margin-bottom: 15%;
                                     cursor: pointer;
                                 }
-                                .lunettes-details-previous-product{
-                                    left: 35%;
-                                }
-                                .lunettes-details-next-product{
-                                    right: 35%;
-                                }
+
+                                .lunettes-detail-wrapper .btn {
+                                    margin-top: -10%;
+                                    }
+
+                            /* ----------------------------Lunettes Details -  Table  ---------------------------- */
+                                
 
                                 .table-container {
                                     margin: 10% 0;
                                     width: 100%;
-                                flex-direction: column;
+                                    flex-direction: column;
                                 }
 
                                 .table-container table{
                                     width: 100%;
                                 }
+                               
+
                             }
 
                            

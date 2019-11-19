@@ -83,7 +83,7 @@ class SlideDrawer extends React.Component {
           right: 0;
           width: 100vw;
           height: 100vh;
-          z-index: 998;
+          z-index: 1003;
           transform: translateX(100%);
           transition: all 1s ease;
         }

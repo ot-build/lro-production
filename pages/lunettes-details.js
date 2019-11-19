@@ -4,13 +4,11 @@ import { withRouter } from 'next/router'
 import Layout from "Components/Layout"
 import { connect } from "react-redux";
 
-
 function mapStateToProps(state) {
     return {
         filteredProductArray: state.products.filteredProductArray,
     }
 };
-
 
 class LunetteDetails extends React.Component {
     constructor(props) {
@@ -25,7 +23,6 @@ class LunetteDetails extends React.Component {
             displayMobile: false,
         };
         this.defineId = this.defineId.bind(this);
-
     }
 
     static async getInitialProps({ query }) {
@@ -36,8 +33,6 @@ class LunetteDetails extends React.Component {
             data, id
         }
     }
-
-
 
     componentWillReceiveProps(nextProps) {
         const { filteredProductArray, id } = nextProps;
@@ -94,10 +89,7 @@ class LunetteDetails extends React.Component {
         return (
             <React.Fragment>
                 <Layout home title="Regards Croisés"
-                    description="Site web moderne d'un opticien d'excellence"
-                >
-
-
+                    description="Site web moderne d'un opticien d'excellence">
                     <section className="product-details">
                         <div className="lunettes-detail-wrapper" >
                             <div className="lunettes-img-container" >
@@ -114,12 +106,8 @@ class LunetteDetails extends React.Component {
                                         )
                                     })}
                                 </div>
-
                             </div>
-
-
                             <div className="table-container" >
-
                                 <table>
                                     <tbody>
                                         <tr>
@@ -137,7 +125,6 @@ class LunetteDetails extends React.Component {
 
                                     </tbody>
                                 </table>
-
                                 <table>
                                     <tbody>
                                         <tr>
@@ -152,25 +139,15 @@ class LunetteDetails extends React.Component {
                                             <td> Matériau </td>
                                             <td className="td-object" >{data.Materiau[0]}  {data.Materiau[1] ? `- ${data.Materiau[1]}` : ""}  {data.Materiau[2] ? `- ${data.Materiau[2]}` : ""}  {data.Materiau[3] ? `- ${data.Materiau[3]}` : ""} </td>
                                         </tr>
-
                                     </tbody>
                                 </table>
-
-                            </div>
-                            <div className="product-link-container" >
-                                {/* {data.NumeroMarque ?
-                                        <Link className="btn" to={`/marques/${data.NumeroMarque}`} >EN SAVOIR PLUS SUR LA MARQUE <div className="btn-hover-animation" ></div> </Link>
-                                        : <div></div>} */}
-                                {/* <Link className="btn" to={{ pathname: this.state.mobileLinks ? mobilegenderLink : genderLink, state: { productArray: this.state.marqueArray, gender: this.props.location.state ? this.props.location.state.gender : defaultGenderLink, id: this.props.match.params.productId } }}  >montures de cette marque<div className="btn-hover-animation" ></div> </Link> */}
-
-
                             </div>
 
                             <div className="navigate-products">
                                 <div className="navigate-left"
                                     style={{ display: this.state.previousId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.previousId ? "block" : 'none', width: "200px" }}
+                                        style={{ display: this.state.previousId ? "block" : 'none' }}
                                         className="lunettes-details-previous-product"
                                         src={this.state.previousImg}
                                         alt="arrow previous product" />
@@ -189,7 +166,7 @@ class LunetteDetails extends React.Component {
                                 <div className="navigate-right"
                                     style={{ display: this.state.nextId ? "block" : 'none' }}>
                                     <img
-                                        style={{ display: this.state.nextId ? "block" : 'none', width: "200px" }}
+                                        style={{ display: this.state.nextId ? "block" : 'none' }}
                                         className="lunettes-details-next-product"
                                         src={this.state.nextImg}
                                         alt="arrow next product" />
@@ -205,27 +182,125 @@ class LunetteDetails extends React.Component {
                                     </div>
                                 </div>
                             </div>
-
-
-
                         </div>
-
                     </section>
 
                     <style jsx>
                         {
-                            `
+                            `                        
+                            /* ----------------------------Lunettes Details page ---------------------------- */
 
+                            .lunettes-detail-wrapper {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                width: 100vw;
+                                margin: auto;
+                            }
+
+                            .lunettes-detail-wrapper .btn {
+                                margin-top: 5%;
+                            }
+
+                            .lunettes-detail-wrapper h4 {
+                                font-family: 'Crimson Text' serif;
+                                font-size: 47px;
+                                font-weight: normal;
+                                font-style: normal;
+                                font-stretch: normal;
+                                line-height: 1.32;
+                                letter-spacing: normal;
+                                text-align: center;
+                                color: #000000;
+                                margin: 5%;
+                            }
+
+                            .lunettes-img-container {
+                                background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png');
+                                width: 90vw;
+                                position: relative;
+                                display: flex;
+                                justify-content: space-evenly;
+                                align-items: center;
+                                padding-bottom: 5%;
+                            }
+                    
+                            .lunettes-img-container .central-img {                                 
+                                width: 90%;
+                                margin: 0 5%;  
+                            }
+                            
+                            .lunettes-title-container {
+                                position: absolute;
+                                top: 0;
+                                width: 60vw;
+                                display: flex;
+                                flex-direction: column;
+                                justify-content: center;
+                                align-items: center;
+                            }
+
+                            .lunettes-title-container h1{
+                                margin-top: 0;
+                                font-size: 66px;
+                                font-weight: 900;
+                                font-style: normal;
+                                font-stretch: normal;
+                                line-height: 1.03;
+                                letter-spacing: normal;
+                                text-align: center;
+                                color: var(--dark-blue-grey);
+                           }
+
+                            .lunettes-title-container h4{
+                                text-transform: uppercase;
+                                font-family: GTSectraDisplayTrial;
+                                font-size: 20px;
+                                font-weight: bold;
+                                font-style: normal;
+                                font-stretch: normal;
+                                line-height: normal;
+                                letter-spacing: 6.3px;
+                                text-align: center;
+                                color: var(--pastel-red);
+                            }
+
+                            .couleurs-dispo{
+                                position: absolute;
+                                bottom: 10%;
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-stretch: normal;
+                                font-style: normal;
+                                line-height: 3.03;
+                                letter-spacing: normal;
+                                color: #141414;
+                            }
+
+                            .lunettes-outlet-details-couleur-container{
+                                position: absolute;
+                                bottom: 8%;
+                                width: 40%;
+                                display: flex;
+                                justify-content: center;
+                            }
+
+                            /* ----------------------------Lunettes Details -  Bottom next and previous products  ---------------------------- */
+                            
                             .navigate-products{
                                 position: relative;
                                 width: 80%;
                                 display: flex;
                                 justify-content: center;
-                                margin-bottom: 100px;
+                                margin-bottom: 50px;
+                                margin-top: 50px;
                             }
                             
-                            .lunettes-details-next-product, .lunettes-details-previous-product{
+                            .lunettes-details-next-product,
+                            .lunettes-details-previous-product{
                                 background-color: #f2f2ed;
+                                width: 200px;
                             }
 
                             .navigate-left, .navigate-right {
@@ -254,168 +329,66 @@ class LunetteDetails extends React.Component {
                                 margin: 0 10px;
                             }
 
-                            .couleurs-dispo{
-                                position: absolute;
-                                bottom: 10%;
-                                font-family: Averta;
-                                font-size: 15px;
-                                font-weight: normal;
-                                font-stretch: normal;
-                                font-style: normal;
-                                line-height: 3.03;
-                                letter-spacing: normal;
-                                color: #141414;
-                            }
-
-                            .lunettes-outlet-details-couleur-container{
-                                position: absolute;
-                                bottom: 8%;
-                                // margin-bottom: 20%;
-                                width: 40%;
-                                display: flex;
-                                justify-content: center;
-                            }
-                                /* ----------------------------Lunettes Details page ---------------------------- */
-
-                            .lunettes-detail-wrapper {
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-                            width: 100vw;
-                            margin: auto;
-                            }
-
-                            .lunettes-detail-wrapper .btn {
-                            margin-top: 5%;
-                            }
-
-                            .lunettes-detail-wrapper h4 {
-                            font-family: 'Crimson Text' serif;
-                            font-size: 47px;
-                            font-weight: normal;
-                            font-style: normal;
-                            font-stretch: normal;
-                            line-height: 1.32;
-                            letter-spacing: normal;
-                            text-align: center;
-                            color: #000000;
-                            margin: 5%;
-                            }
-
-                            .lunettes-img-container {
-                            background-image: url('/static/images/HomePage/Section1/Homepage_herosection_img_backgroundcolor.png');
-                            width: 90vw;
-                            position: relative;
-                            display: flex;
-                            justify-content: space-evenly;
-                            align-items: center;
-                            padding-bottom: 5%;
-                            }
-                    
-
-                            .lunettes-img-container .central-img {                                 
-                                width: 90%;
-                                margin: 0 5%;  
-                            }
-                            
-
-                            .lunettes-title-container {
-                            position: absolute;
-                            top: 0;
-                            width: 60vw;
-                            display: flex;
-                            flex-direction: column;
-                            justify-content: center;
-                            align-items: center;
-                            }
-
-                            .lunettes-title-container h1{
-                                margin-top: 0;
-                                font-size: 66px;
-                                font-weight: 900;
-                                font-style: normal;
-                                font-stretch: normal;
-                                line-height: 1.03;
-                                letter-spacing: normal;
-                                text-align: center;
-                                color: var(--dark-blue-grey);
-
-                           }
-                            .lunettes-title-container h4{
-                                text-transform: uppercase;
-                                font-family: GTSectraDisplayTrial;
-                                font-size: 20px;
-                                font-weight: bold;
-                                font-style: normal;
-                                font-stretch: normal;
-                                line-height: normal;
-                                letter-spacing: 6.3px;
-                                text-align: center;
-                                color: var(--pastel-red);
-                            }
+                            /* ----------------------------Lunettes Details - Table  ---------------------------- */
 
                             .table-container {
-                            /* width: 100vw; */
-                            display: flex;
-                            justify-content: center;
-                            margin-top: 5%;
+                                display: flex;
+                                justify-content: center;
+                                margin-top: 5%;
                             }
 
                             .table-container table {
-                            width: 45vw;
-                            border-collapse: collapse;
-                            margin: 0;
+                                width: 45vw;
+                                border-collapse: collapse;
+                                margin: 0;
                             }
 
                             .table-container tr {
-                            border-bottom: 1px solid var(--mango);
+                                border-bottom: 1px solid var(--mango);
                             }
 
                             .table-container td {
-                            width: 25%;
-                            font-size: 18px;
-                            font-weight: 500;
-                            font-style: normal;
-                            font-stretch: normal;
-                            line-height: 2.5;
-                            letter-spacing: normal;
-                            color: #000000;                            
+                                width: 25%;
+                                font-size: 18px;
+                                font-weight: 500;
+                                font-style: normal;
+                                font-stretch: normal;
+                                line-height: 2.5;
+                                letter-spacing: normal;
+                                color: #000000;                            
                             }
 
                             .table-container .td-object {
-                            width: 60%;
-                            font-family: Averta;
-                            font-size: 15px;
-                            font-weight: normal;
-                            font-style: normal;
-                            font-stretch: normal;
-                            line-height: 3;
-                            letter-spacing: normal;
-                            color: var(--dark-grey);
-
+                                width: 60%;
+                                font-family: Averta;
+                                font-size: 15px;
+                                font-weight: normal;
+                                font-style: normal;
+                                font-stretch: normal;
+                                line-height: 3;
+                                letter-spacing: normal;
+                                color: var(--dark-grey);
                             }
 
                             .product-link-container {
-                            display: flex;
-                            width: 80vw;
-                            margin-bottom: 5%;
-                            justify-content: center;
+                                display: flex;
+                                width: 80vw;
+                                margin-bottom: 5%;
+                                justify-content: center;
                             }
 
                             .product-link-container a {
-                            margin: 3%;
+                                margin: 3%;
                             }
 
                             // --------------------------Mobile----------------------------
                             // ------------------------------------------------------------
                             // ------------------------------------------------------------
 
-
-                            @media (max-width: 768px){
-                                
+                            @media (max-width: 768px){                                
                                 .lunettes-detail-wrapper {
-                                width: 90vw;
-                                margin-top: 50px;
+                                    width: 90vw;
+                                    margin-top: 50px;
                                 }                      
 
                                 .lunettes-img-container  {  
@@ -424,68 +397,72 @@ class LunetteDetails extends React.Component {
                                     display: flex;
                                     padding-bottom: 25%;
                                     flex-direction: column-reverse;
-                                    }
+                                    background-image: none;
+                                }
 
                                 .lunettes-title-container {                                 
                                     position: relative;
-                                    }
-
-                                .lunettes-img-container .central-img {                                 
-                                width: auto;
-                                height: 177px;
-                                margin: 0 1%;
                                 }
 
+                                .lunettes-img-container .central-img {                                 
+                                    width: 90vw;
+                                    margin: 7% 1%;
+                                    margin-bottom: 9%;
+                                }
 
                                 .lunettes-img-container .side-img {                                 
-                                height: auto;
-                                width: 15%;
+                                    height: auto;
+                                    width: 15%;
                                 }
 
                                 .lunettes-title-container {
-                                width: 80vw;
-                                justify-content: center;
-                                flex-wrap: wrap-reverse;
-                                margin: 10%;
+                                    width: 80vw;
+                                    justify-content: center;
+                                    flex-wrap: wrap-reverse;
+                                    margin: 10%;
+                                    margin-bottom: -10%;
                                 }
 
                                 .lunettes-title-container img{                                
-                                margin: 0 5%;
+                                    margin: 0 5%;
                                 }
 
-
                                 .lunettes-title-container h1{
-                                font-size: 45px;
-                                width: 100%;
+                                    font-size: 45px;
+                                    width: 100%;
                                 }
 
                                 .lunettes-title-container  h4{
                                     font-size: 15px;
                                 }
 
-                                .lunettes-details-previous-product, .lunettes-details-next-product{
-                                    position: absolute;
-                                    top: 35%;
-                                    cursor: pointer;
+                                .lunettes-details-previous-product,
+                                .lunettes-details-next-product {
+                                    width: 160px;
                                 }
-                                .lunettes-details-previous-product{
-                                    left: 35%;
+
+                                .navigate-left, .navigate-right {
+                                    margin: 0 10px;
                                 }
-                                .lunettes-details-next-product{
-                                    right: 35%;
+
+                                .navigate-text-right p{
+                                   text-align: right;
+                                   margin-right: 15px;
                                 }
+                                                                
+
+                                /* ----------------------------Lunettes Details - Table  ---------------------------- */
 
                                 .table-container {
                                     margin: 10% 0;
                                     width: 100%;
-                                flex-direction: column;
+                                    flex-direction: column;
                                 }
 
-                                .table-container table{
+                                .table-container table {
                                     width: 100%;
                                 }
                             }
-
                         `
                         }
                     </style>
@@ -496,7 +473,5 @@ class LunetteDetails extends React.Component {
 
     }
 }
-
-
 
 export default connect(mapStateToProps)(withRouter(LunetteDetails));

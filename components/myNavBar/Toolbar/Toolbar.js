@@ -22,5 +22,6 @@ top: 30px;
 right: 20px;
 @media (max-width: 1158px) {
 display: flex;
+right: 15px;
 }
 `

@@ -990,7 +990,7 @@ class PageLunettes extends React.Component {
                             }
                             
                             .product-list-item {
-                                background-color: #f2f2ed;
+                            background-color: #f2f2ed;
                               box-sizing: border-box;
                               margin-bottom: 15%;
                               display: flex;
