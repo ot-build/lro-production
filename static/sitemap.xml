@@ -2,110 +2,70 @@
 <urlset xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/blog-details</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/blog</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/contact</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/equipe</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/index</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-genre-mobile</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-genre</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-outlet-details</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-outlet-mobile</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-outlet</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/maison</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/marques-details</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/marques</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/services</loc>
-        <lastmod>2019-11-18</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
     <url>
         <loc>https://la-rochelle-optique-production.herokuapp.com/verres</loc>
-        <lastmod>2019-11-18</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4d8</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4d9</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4da</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4db</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4dc</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4dd</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4de</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4df</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4e0</loc>
-        <lastmod>2019-11-04</lastmod>
-    </url>
-    <url>
-        <loc>https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=5d5667a55891876cf23eb4e1</loc>
-        <lastmod>2019-11-04</lastmod>
+        <lastmod>2019-12-09</lastmod>
     </url>
 </urlset>

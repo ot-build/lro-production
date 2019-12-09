@@ -60,7 +60,7 @@ nextApp.prepare().then(() => {
     app.use(express.static('static'));
 
 
-    
+
     app.get('/sitemap.xml', function (req, res) {
         res.sendFile('sitemap.xml');
     });
@@ -86,7 +86,7 @@ nextApp.prepare().then(() => {
     })
 
     app.get('/lunettes-genre/:type', (req, res) => {
-        return nextApp.render(req, res, '/lunettes-genre-mobile', { type: req.params.type })
+        return nextApp.render(req, res, '/lunettes-genre', { type: req.params.type })
     })
 
     app.get('*', (req, res) => {

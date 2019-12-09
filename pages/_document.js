@@ -31,16 +31,16 @@ export default class MyDocument extends Document {
       sheet.seal()
     }
   }
-  setGoogleTags() {
-    return {
-      __html: `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-146911573-1');
-      `
-    };
-  }
+  // setGoogleTags() {
+  //   return {
+  //     __html: `
+  //       window.dataLayer = window.dataLayer || [];
+  //       function gtag(){dataLayer.push(arguments);}
+  //       gtag('js', new Date());
+  //       gtag('config', 'UA-146911573-1');
+  //     `
+  //   };
+  // }
   render() {
     return (
       <html lang="fr">

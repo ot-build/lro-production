@@ -9,7 +9,8 @@ import styled from "styled-components"
 import GoogleTagManager from 'Components/_Abstract/TagManager'
 import ScrollLocator from 'Components/_Abstract/TagManager-ScrollLocator'
 
-
+import Router from 'next/router';
+import { trackPageView } from 'Components/_Abstract/helpers';
 // 
 // GTM-ND5LH2S
 
@@ -38,6 +39,9 @@ class Layout extends Component {
     if (this.layoutRef.current.clientWidth <= 768) {
       this.setState({ displayMobile: true })
     }
+    Router.onRouteChangeStart = url => {
+      trackPageView(url);
+    };
   }
 
   render() {
@@ -61,7 +65,7 @@ class Layout extends Component {
           <meta property="og:description" content={ogDescription} />
           <meta property="og:image" content={ogImage && ogImage.url} />
           <meta property="og:image:alt" content={ogImage && ogImage.alt} />
-          <meta property="og:url" content={ogUrl} />          
+          <meta property="og:url" content={ogUrl} />
         </Head>
 
 

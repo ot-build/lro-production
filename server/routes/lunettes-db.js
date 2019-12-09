@@ -14,7 +14,7 @@ var base = Airtable.base('appzRiVjWIYGdc2bz');
 
 base('Page montures Détail').select({
   // Selecting the first 3 records in Grid view:
-  maxRecords: 28,
+  maxRecords: 300,
   view: "Grid view"
 }).eachPage(function page(records, fetchNextPage) {
   // This function (`page`) will get called for each page of records.

@@ -371,7 +371,7 @@ class PageLunettes extends React.Component {
                             id={oneProduct._id}
                         >
                             <div className="product-list-item-image">
-                                <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Photo.Reference} />
+                                <img src={oneProduct.Photo ? oneProduct.Photo[0].url : ""} alt={oneProduct.Reference} />
                             </div>
 
                             <p className="ref-marque">{oneProduct.Reference} {oneProduct.Marque} </p>
@@ -999,6 +999,7 @@ class PageLunettes extends React.Component {
                               border: 2px solid transparent;
                               cursor: pointer;
                               position: relative;
+                              overflow: hidden;
                             }
 
                             .product-list-item-image {
@@ -1028,7 +1029,7 @@ class PageLunettes extends React.Component {
                                 line-height: 2.5;
                                 letter-spacing: normal;
                                 color: #000000;
-                                
+                                z-index: 1;
                            }
                             
                             .product-list-item .couleur-container{
@@ -1048,6 +1049,7 @@ class PageLunettes extends React.Component {
                                 letter-spacing: normal;
                                 color: var(--dark-grey);
                               margin-bottom: 0%;
+                              z-index: 1;
                             }
 
                            
@@ -1056,6 +1058,8 @@ class PageLunettes extends React.Component {
                                 width: 18px;
                                 height: 18px;
                                 margin: 0 12.5px;
+                              z-index: 1;
+
                             }
                                                     
                                                        

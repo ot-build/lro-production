@@ -222,12 +222,12 @@ class LunetteDetails extends React.Component {
                                 display: flex;
                                 justify-content: space-evenly;
                                 align-items: center;
-                                padding-bottom: 5%;
+                                padding-bottom: 10%;
                             }
                     
                             .lunettes-img-container .central-img {                                 
                                 width: 90%;
-                                margin: 0 5%;  
+                                margin: 2% 5% 0;  
                             }
                             
                             .lunettes-title-container {

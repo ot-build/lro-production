@@ -6,7 +6,7 @@ import App, { Container } from 'next/app'
 import withRedux from 'next-redux-wrapper'
 
 import Router from 'next/router';
-import { trackPageView } from 'Components/_Abstract/helpers';
+// import { trackPageView } from 'Components/_Abstract/helpers';
 
 import { withRouter } from 'next/router'
 
@@ -37,11 +37,7 @@ export default withRedux(initStore, {
 				}
 			}
 		}
-		componentDidMount() {
-			Router.onRouteChangeComplete = url => {
-				trackPageView(url);
-			};
-		}
+
 
 		render() {
 			const { Component, pageProps, store, router } = this.props
