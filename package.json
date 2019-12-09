@@ -27,6 +27,7 @@
     "express": "^4.16.3",
     "express-session": "^1.15.6",
     "fs": "0.0.1-security",
+    "heroku-ssl-redirect": "0.0.4",
     "intersection-observer": "^0.7.0",
     "isomorphic-fetch": "^2.2.1",
     "isomorphic-unfetch": "^3.0.0",

@@ -16,6 +16,8 @@ const handle = nextApp.getRequestHandler() //part of next config
 
 const sitemap = require('nextjs-sitemap-generator');
 
+var sslRedirect = require('heroku-ssl-redirect');
+
 sitemap({
     baseUrl: 'https://la-rochelle-optique-production.herokuapp.com',
     ignoredPaths: ['admin'],
@@ -28,6 +30,8 @@ nextApp.prepare().then(() => {
     const app = express()
 
     app.use(compression());
+
+    app.use(sslRedirect());
 
     app.use(bodyParser.json());
     app.use(bodyParser.urlencoded({ extended: true }));
