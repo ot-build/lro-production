@@ -88,7 +88,7 @@ class LunetteDetails extends React.Component {
         const { data } = this.props;
         return (
             <React.Fragment>
-                <Layout home title="Regards Croisés"
+                <Layout home title="La Rochelle Optique"
                     description="Site web moderne d'un opticien d'excellence">
                     <section className="product-details">
                         <div className="lunettes-detail-wrapper" >

@@ -73,7 +73,7 @@ class Navigation extends Component {
 
           <Link prefetch href="/" >
             <a className="logo-home" >
-              <img src="/static/images/Navbar_icon_logo.svg" alt="Regards Croisés" />
+              <img src="/static/images/Navbar_icon_logo.svg" alt="La Rochelle Optique logo" />
             </a>
           </Link>
 
