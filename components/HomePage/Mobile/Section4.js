@@ -74,22 +74,26 @@ color: var(--dark-grey);
 const CadreSlider = styled.section`
 @media (max-width: 768px){
     margin-top: 10%;
-    width: 95%;
-    padding-left: 5%;
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
     white-space: nowrap;
-    margin-left: 0%;
     justify-content: flex-start;
     padding-bottom: 10%;
 }
     ::-webkit-scrollbar{
         width: 3px;
-        height: 3px;
+        height: 2px;
       }
     ::-webkit-scrollbar-thumb {
         background: var(--dark-blue-grey);;
+    }
+    ::-webkit-scrollbar-track-piece {
+        background: rgba(20, 57, 49, 0.3);
+        border-radius: 10px;
     }
 `
 

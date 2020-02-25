@@ -258,12 +258,12 @@ p {
     z-index: 9999;
 }
 
-@media (max-width: 769px){
+@media (max-width: 769px) {
     .summary-container {
-        position: fixed;
+        display: none;
         top: 25px;
         right: 45px;
         margin-right: 5px;
         z-index: 1001;
-    } 
+    }
 }

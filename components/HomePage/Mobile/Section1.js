@@ -110,7 +110,7 @@ class HeroSection extends Component {
 
         const MarquesList = HeroSectionData.items.map(el => {
             return (
-                <MarquesImage src={el.product_image.url} alt={el.product_image.alt} />
+                <MarquesImage src={el.mobile_product_image.url} alt={el.mobile_product_image.alt} />
             )
         })
 
@@ -126,8 +126,8 @@ class HeroSection extends Component {
                             </LinkContainer>
                         </TitleContainer>
                         {/* <Plx className='MyAwesomeParallax' parallaxData={parallaxData}> */}
-                            <ImageMonture src={HeroSectionData.primary.central_parallax_image.url}
-                                alt={HeroSectionData.primary.central_parallax_image.alt} />
+                        <ImageMonture src={HeroSectionData.primary.central_parallax_image.url}
+                            alt={HeroSectionData.primary.central_parallax_image.alt} />
                         {/* </Plx> */}
                         <Plx className='Lefttree' parallaxData={parallaxLeftTree}>
                             <LeftTree src='/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png'
@@ -256,22 +256,28 @@ const MarquesSlider = styled.section`
 @media (max-width: 768px){
     margin-top: 10%;
     width: 95%;
-    padding-left: 5%;
+    /* padding-left: 5%; */
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
     white-space: nowrap;
-    margin-left: 0%;
+    margin-left: 5%;
+    margin-right: 5%;
     justify-content: flex-start;
     padding-bottom: 10%;
 }
     ::-webkit-scrollbar{
         width: 3px;
-        height: 3px;
+        height: 2px;
       }
     ::-webkit-scrollbar-thumb {
         background: var(--dark-blue-grey);
     }
+    ::-webkit-scrollbar-track-piece {
+        background: rgba(20, 57, 49, 0.3);
+        border-radius: 10px;
+    }
+    
 `
 
 const MarquesImage = styled.img`

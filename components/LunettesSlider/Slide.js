@@ -28,7 +28,7 @@ class ImageSlide extends Component {
             <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
           <div>
-            <img style={{ display: 'block', width: displayMobile ? "300px" : '100%', height: "auto" }} src={this.props.content.image} alt="slide" />
+            <img style={{ display: 'block', width: displayMobile ? "300px" : '100%', height: "auto", margin: 'auto' }} src={this.props.content.image} alt="slide" />
           </div>
         </div>
       </React.Fragment>
@@ -44,6 +44,10 @@ justify-content: space-evenly;
 align-items: center;
 background-color: transparent;
 white-space: pre-line;
+@media (max-width: 760px){
+justify-content: center;
+align-items: center;
+}
 `
 
 const Title = styled.h2`
@@ -55,6 +59,7 @@ font-stretch: normal;
 font-style: normal;
 line-height: normal;
 letter-spacing: 6.3px;
+margin-right: -6.3px;
 text-align: center;
 color: var(--dark-blue-grey);
 `
@@ -71,5 +76,4 @@ letter-spacing: normal;
 color: var(--dark-blue-grey);
 text-align: center;
 white-space: pre-wrap;
-/* margin-bottom: 0%; */
 `

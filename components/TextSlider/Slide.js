@@ -58,13 +58,12 @@ white-space: pre-wrap;
 width: 80%;
 }
 `
-
 const Paragraph = styled.p`
 width: 40%;
 text-align: center;
 color: #ffffff;
 white-space: pre-wrap;
 @media (max-width: 768px){
-  width: 80%;
+  width: 90%;
 }
 `

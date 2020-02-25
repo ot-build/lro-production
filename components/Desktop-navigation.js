@@ -173,6 +173,12 @@ class Navigation extends Component {
               margin: 5%;
           }
 
+          @media (max-width: 768px){
+            .summary-container{
+              display: none;
+            }
+          }
+
           `}
         </style>
       </React.Fragment>

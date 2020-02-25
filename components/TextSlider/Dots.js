@@ -68,7 +68,7 @@ width: 30%;
 display: flex;
 justify-content: space-evenly;
 @media (max-width: 768px){
-  width: 100%;
+width: 90%;
 bottom: 10%;
 
 }
@@ -78,6 +78,6 @@ width: ${props => `calc(100% / (${props.length} + 1))`} ;
 height: 2px;
 background-color: ${props => props.color};
 @media (max-width: 768px){
-  width: 70px;
+  width: ${props => `calc(100% / (${props.length} + 1))`} ;
 }
 `

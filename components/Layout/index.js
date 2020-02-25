@@ -50,7 +50,10 @@ class Layout extends Component {
     if (this.state.slideDrawerOpen) {
       backdrop = <Backdrop click={this.backdropClickHandler} />
     }
-    const { children, title, description, bannerImage, titleBorder, bannerImageLeft, bannerTitle, bannerSub, white, home, ogTitle, ogDescription, ogUrl, ogImage } = this.props;
+    const { children, title, description, bannerImage,
+      titleBorder, bannerImageLeft, bannerTitle,
+      bannerSub, white, home, ogTitle,
+      ogDescription, ogUrl, ogImage } = this.props;
     return (
       <React.Fragment>
 
@@ -446,6 +449,6 @@ left: 20px;
 const LinkContainer = styled.div`
 margin-left: 20%;
 @media (max-width: 768px){
-  margin-left: -5%;
+  margin-left: 6%;
 }
 `

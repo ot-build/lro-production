@@ -126,7 +126,8 @@ const CadreSlider = styled.section`
 
 
 const AnimationSliderContainer = styled.div`
-width: 100vw;
+width: 90vw;
+margin-left: 5vw;
 transition: all ease 0.5s;
 display: flex;
 overflow-x: scroll;
@@ -139,10 +140,14 @@ white-space: nowrap;
     ::-webkit-scrollbar-thumb {
         background: var(--dark-blue-grey);;
     }
+    ::-webkit-scrollbar-track-piece {
+        background: rgba(20, 57, 49, 0.3);
+        border-radius: 10px;
+    }
     padding-bottom: 10%;
 `
 const AnimationDivContainer = styled.div`
-width: 300px;
+width: 100%;
 /* height: 400px; */
 `
 

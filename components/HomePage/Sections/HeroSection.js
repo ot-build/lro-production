@@ -299,9 +299,11 @@ box-shadow: 0px 30px 100px -10px rgba(0, 0, 0, 0.4);
 
 const Marque = styled.img`
 display: block;
+width: 223px;
 `
 const MarqueHover = styled.img`
 display: block;
+width: 223px;
 position: absolute;
 top: 0;
 bottom: 0;
@@ -309,7 +311,7 @@ right: 0;
 left: 0;
 opacity: 0;
 z-index: 3;
-/* &:hover{
+&:hover{
     opacity: 1;
-} */
+}
 `
