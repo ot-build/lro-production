@@ -1,8 +1,6 @@
 import 'isomorphic-fetch'
 const cors = require("cors");
 
-
-
 export function fetchProducts(kind) {
   return dispatch => {
     dispatch(fetchProductsBegin());

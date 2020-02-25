@@ -55,11 +55,9 @@ class Index extends React.Component {
         this.resize();
     }
 
-
     resize() {
         this.setState({ displayMobile: window.innerWidth <= 760 });
     }
-
 
     static async getInitialProps({ req, res, query }) {
         const apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';

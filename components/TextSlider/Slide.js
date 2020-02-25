@@ -17,14 +17,14 @@ class ImageSlide extends Component {
     this.setState({ displayMobile: window.innerWidth <= 760 });
   }
   render() {
-    
+
     return (
       <React.Fragment>
         <div className="text-slide">
           <img style={{ display: 'block', width: '100%', height: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
           <SlideOverlay>
             <Title>{this.props.content.title}</Title>
-            <Paragraph>{this.props.content.description}</Paragraph>            
+            <Paragraph>{this.props.content.description}</Paragraph>
           </SlideOverlay>
         </div>
       </React.Fragment>
@@ -54,6 +54,8 @@ text-align: center;
 color: var(--mango);
 @media (max-width: 768px){
 margin-top: 10%;
+white-space: pre-wrap;
+width: 80%;
 }
 `
 
