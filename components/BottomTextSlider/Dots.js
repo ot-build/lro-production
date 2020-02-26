@@ -42,6 +42,7 @@ const TextNextDot = styled.div`
   stroke: black;
   @media (max-width: 768px){
   bottom: 70%;
+  right: 5%;
 }
 `
 const TextPreviousDot = styled.div`
@@ -52,22 +53,35 @@ const TextPreviousDot = styled.div`
   cursor: pointer;
   @media (max-width: 768px){
   bottom: 70%;
+  left: 5%;
 }
   `
 
 const SlidePositionContainer = styled.div`
 position: absolute;
 bottom: 25%;
-width: 60%;
+width: 70%;
 margin-left: auto;
 margin-right: auto;
 left: 0;
 right: 0;
 display: flex;
-justify-content: space-evenly;
+justify-content: space-between;
 @media (max-width: 768px){
-width: 80%;
-bottom: 50%;
+width: 90%;
+bottom: 60%;
+}
+@media (max-width: 414px){
+bottom: 52%;
+}
+@media (max-width: 375px){
+bottom: 53%;
+}
+@media (max-width: 360px){
+bottom: 54%;
+}
+@media (max-width: 325px){
+bottom: 58%;
 }
 `
 const Position = styled.div`
@@ -75,6 +89,6 @@ width: ${props => `calc(100% / (${props.length} + 1))`} ;
 height: 2px;
 background-color: ${props => props.color};
 @media (max-width: 768px){
-  width: 45px;  
+  width: ${props => `calc(90% / (${props.length} + 1))`} ;
 }
 `
