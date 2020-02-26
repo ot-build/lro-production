@@ -112,7 +112,7 @@ class Index extends React.Component {
                     alignItems: "center",
                     transition: "all ease 1s",
                 }}>
-                    <Lottie isPaused={this.state.animationPause} options={{
+                    <Lottie isPaused={this.state.animationPause} heigh='auto' options={{
                         animationData: this.state.displayMobile ? dataMobile : data,
                         loop: false,
                         autoplay: false,

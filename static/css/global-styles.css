@@ -209,11 +209,11 @@ p {
     }
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
     .summary-container {
         z-index: 10000;
     }
-}
+} */
 
 .snip-layout .snip-header__title {
     font-family: Averta-Bold;
@@ -255,15 +255,26 @@ p {
     position: absolute;
     top: 70px;
     right: 70px;
-    z-index: 9999;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.total-items {
+    margin-left: -30%;
+    font-family: Averta;
+    font-size: 17px;
+    font-weight: 600;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    color: var(--mango);
 }
 
 @media (max-width: 769px) {
     .summary-container {
-        display: none;
-        top: 25px;
-        right: 45px;
-        margin-right: 5px;
-        z-index: 1001;
+        bottom: 0;
     }
 }

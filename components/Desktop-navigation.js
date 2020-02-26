@@ -97,24 +97,7 @@ class Navigation extends Component {
         </MyNav>
 
         <style jsx global>
-          {`
-            .summary-container{
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            }
-            .total-items{
-              margin-left: -30%;
-              font-family: Averta;
-              font-size: 17px;
-              font-weight: 600;
-              font-stretch: normal;
-              font-style: normal;
-              line-height: normal;
-              letter-spacing: normal;
-              color: var(--mango);
-            }
-
+          {`            
           /* -----------------Dropdown Navbar-------------------------- */
 
           .active-dropdown-link-container {

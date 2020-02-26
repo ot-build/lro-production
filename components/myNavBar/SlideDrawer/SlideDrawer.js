@@ -44,7 +44,6 @@ class SlideDrawer extends React.Component {
             </Link>
           </div>
           <li> <Link prefetch href="/marques"><a onClick={this.props.click}>Marques</a></Link></li>
-
           <li id="openLunettes" className="principal-link" onClick={this.toggleDropdown} >Lunettes</li>
           <div className={this.state.openDropdown === "openLunettes" ? "mobile-active-dropdown-link-container" : "mobile-dropdown-link-container"}>
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Femme"}`}>Femme</a></Link></li>
@@ -52,14 +51,17 @@ class SlideDrawer extends React.Component {
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Enfant"}`}>Enfant</a></Link></li>
             <li><Link><a className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li>
           </div>
-
-
-          <li> <Link prefetch href="/verres"><a onClick={this.props.click} >Verres</a></Link> </li>
-          <li> <Link prefetch href="/maison"><a onClick={this.props.click} >La maison</a></Link></li>
-          <li> <Link prefetch href="/equipe"><a onClick={this.props.click} >L'équipe</a></Link></li>
-          <li> <Link prefetch href="/services"><a onClick={this.props.click} >Services</a></Link> </li>
-          <li> <Link prefetch href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
-          <li> <Link prefetch href="/contact"><a onClick={this.props.click} >Contact</a></Link></li>
+          <li> <Link href="/verres"><a onClick={this.props.click} >Verres</a></Link> </li>
+          <li> <Link href="/maison"><a onClick={this.props.click} >La maison</a></Link></li>
+          <li> <Link href="/equipe"><a onClick={this.props.click} >L'équipe</a></Link></li>
+          <li> <Link href="/services"><a onClick={this.props.click} >Services</a></Link> </li>
+          <li> <Link href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
+          <li> <Link href="/contact"><a onClick={this.props.click} >Contact</a></Link></li>
+          <li style={{ display: 'flex' }}>
+            <a onClick={this.props.click} href="#" className="snipcart-checkout cart-checkout-mobile">
+              <img className='cart-mobile' src="/static/images/cart-mobile.png" alt="cart mobile" />
+            </a>
+          </li>
         </ul >
         <style global jsx>
           {`
@@ -108,6 +110,18 @@ class SlideDrawer extends React.Component {
           position: absolute;
           top: 30px;
           right: 20px;
+        }
+
+        .side-drawer.open .cart-mobile {
+          display: block;
+          position: relative;
+          top: auto;
+          right: auto;
+        }
+
+        .cart-checkout-mobile{
+          display: flex;
+          align-items: center;
         }
         
         .side-drawer ul li {
