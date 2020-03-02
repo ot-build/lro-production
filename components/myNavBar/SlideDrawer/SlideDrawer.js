@@ -57,9 +57,10 @@ class SlideDrawer extends React.Component {
           <li> <Link href="/services"><a onClick={this.props.click} >Services</a></Link> </li>
           <li> <Link href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
           <li> <Link href="/contact"><a onClick={this.props.click} >Contact</a></Link></li>
-          <li style={{ display: 'flex' }}>
+          <li style={{ display: 'flex', alignItems: 'center' }}>
+            Panier
             <a onClick={this.props.click} href="#" className="snipcart-checkout cart-checkout-mobile">
-              <img className='cart-mobile' src="/static/images/cart-mobile.png" alt="cart mobile" />
+              <img className='cart-mobile' src="/static/images/cart_icon.svg" alt="cart mobile" style={{ marginLeft: '10px' }} />
             </a>
           </li>
         </ul >
@@ -139,6 +140,20 @@ class SlideDrawer extends React.Component {
           letter-spacing: normal;
           text-align: center;
           color: var(--dark-blue-grey);
+        }
+
+        .side-drawer ul li , .side-drawer.open ul li {
+          text-decoration: none;
+          text-align: center;
+          font-size: 25px;
+          font-weight: 900;
+          font-style: normal;
+          font-stretch: normal;
+          line-height: 2.2;
+          letter-spacing: normal;
+          text-align: center;
+          color: var(--dark-blue-grey);
+          margin-left: 10px;
         }
 
         .side-drawer ul .secondary-link, .side-drawer.open ul .secondary-link {
