@@ -109,6 +109,7 @@ position: relative;
 overflow: visible;
 @media (max-width: 768px){
 padding-bottom: 0;
+margin-top: 0;
 }
 `
 const Wrapper = styled.div`

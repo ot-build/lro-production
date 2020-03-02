@@ -55,7 +55,7 @@ export default class Slider extends Component {
 
 
 
-  componentDidMount() {    
+  componentDidMount() {
     window.addEventListener("resize", this.resize.bind(this));
     this.resize();
     const content = [
@@ -87,15 +87,14 @@ export default class Slider extends Component {
             transform: `translateX(${this.state.translateValue}px)`,
             transition: 'transform ease-out 0s'
           }}>
-          {
-            this.state.content.map((oneContent, i) => (
-              <Slide key={i} content={oneContent}
-                displayMobile={this.state.displayMobile}
-                currentIndex={this.state.currentIndex}
-                isOpen={this.state.isOpen}
-                shineYou={this.props.shineYou}
-              />
-            ))
+          {this.state.content.map((oneContent, i) => (
+            <Slide key={i} content={oneContent}
+              displayMobile={this.state.displayMobile}
+              currentIndex={this.state.currentIndex}
+              isOpen={this.state.isOpen}
+              shineYou={this.props.shineYou}
+            />
+          ))
           }
         </TextSliderWrapper>
         <div className="text-dots-container" >
@@ -110,7 +109,6 @@ export default class Slider extends Component {
               position: relative;
               display: inline-block;
               width: 100%;
-              // position: relative;
             }                                                                                                                                                                                      
           `
           }
@@ -127,8 +125,7 @@ const TextSlider = styled.div`
   white-space: nowrap;
   display: flex;
   flex-direction: column;
-overflow: hidden;
-
+  overflow: hidden;
 `
 const TextSliderWrapper = styled.div`
   position: relative;

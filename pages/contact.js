@@ -35,8 +35,6 @@ class Contact extends Component {
         return {
             Section1Data,
             Section2Data,
-
-
             TitleBorder,
             LayoutImageLeft,
             LayoutImage,
@@ -82,11 +80,8 @@ class Contact extends Component {
 
                             <GreenContactSection data={Section2Data} /> 
 
-                            
-
                         </PageWrapper>
                     </PageContainer>
-
                     
                 </Layout>
             </React.Fragment>
