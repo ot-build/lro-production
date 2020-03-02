@@ -27,7 +27,7 @@ class ImageSlide extends Component {
             <Paragraph>{this.props.content.description}</Paragraph>
             {this.props.content.button &&
               <Link href={this.props.content.button_href}><a style={{ marginTop: "30px" }} className="btn">{this.props.content.button}</a></Link>}
-            <DecorationImage src="/static/images/HomePage/Section3/Homepage_section3_img_sectiondecoration.png" />
+            {/* <DecorationImage src="/static/images/HomePage/Section3/Homepage_section3_img_sectiondecoration.png" /> */}
           </SlideOverlay>
         </div>
       </React.Fragment>

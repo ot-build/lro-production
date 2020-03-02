@@ -254,7 +254,7 @@ class Layout extends Component {
                   left: 0;
                   z-index: 1000;
                   display: flex;
-                  justify-content: center;
+                  justify-content: flex-end;
                   align-items: center;
                 }
 
@@ -449,6 +449,8 @@ left: 20px;
 const LinkContainer = styled.div`
 margin-left: 20%;
 @media (max-width: 768px){
-  margin-left: 6%;
+  margin-left: 0;
+  margin-right: 55px;
+  margin-top: -5px;
 }
 `

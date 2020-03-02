@@ -170,6 +170,9 @@ color: white;
 transition: all 0.5s ease;
 cursor: pointer;
 background-color: transparent;
+:focus {
+    outline: 0;
+}
 `
 
 const ButtonLeft = styled(GreenButton)``

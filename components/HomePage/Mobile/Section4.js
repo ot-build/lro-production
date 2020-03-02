@@ -1,19 +1,26 @@
 import React, { Component } from 'react';
 import styled from "styled-components"
-import Link from "next/link"
 
 class Section4 extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            currentIndex: 100,
         };
     }
 
     render() {
         const { Section4Data } = this.props;
-        const CadresList = Section4Data.items.map(el => {
+        const CadresList = Section4Data.items.map((el, index) => {
             return (
-                <CadreImage src={el.item_image.url} alt={el.item_image.alt} />
+                <CadreItem>
+                    <CadreImage src={el.item_image.url} alt={el.item_image.alt} />
+                    <CadreImageHover
+                        src={el.item_image_overlay.url}
+                        alt={el.item_image_overlay.alt}
+                        style={{ opacity: this.state.currentIndex == index ? '1' : '0' }} />
+                    <ItemButton onClick={() => this.setState({ currentIndex: index })} >Lire</ItemButton>
+                </CadreItem>
             )
         })
         return (
@@ -36,13 +43,11 @@ export default Section4;
 
 const Section = styled.div`
 width: 100vw;
-/* height: 1600px; */
 background-color: #f2f2ed;
 position: relative;
 overflow: visible;
 z-index: 0;
 @media (max-width: 768px){
-  /* height: 570px; */
   padding-bottom: 10%;
 
 }
@@ -73,6 +78,7 @@ color: var(--dark-grey);
 
 const CadreSlider = styled.section`
 @media (max-width: 768px){
+    display: flex;
     margin-top: 10%;
     width: 90%;
     margin-left: 5%;
@@ -97,9 +103,56 @@ const CadreSlider = styled.section`
     }
 `
 
+
+// ------------------------Cadre--------------------
+
+const CadreItem = styled.div`
+display: flex;
+position: relative;
+width: 100%;
+`
+
+const CadreImageHover = styled.img`
+width: 230px;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+opacity: 0;
+transition: all 0.5s ease;
+&:hover{
+    opacity: 1;
+}
+`
+const ItemButton = styled.button`
+position: absolute;
+bottom: 20px;
+right: 35px;
+text-decoration: none;
+padding: 15px 20px;
+font-size: 17px;
+font-weight: normal;
+font-stretch: normal;
+font-style: normal;
+line-height: 1.06;
+letter-spacing: normal;
+color: #ffffff;
+text-align: center;
+border: solid 2px white;
+border-radius: 15px;
+color: white;
+transition: all 0.5s ease;
+cursor: pointer;
+background-color: transparent;
+:focus {
+    outline: 0;
+}
+`
+
 const CadreImage = styled.img`
 @media (max-width: 768px){
-    width: 80%;
+    width: 230px;
     padding-right: 7%;
 }
 `
