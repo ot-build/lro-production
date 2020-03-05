@@ -60,10 +60,9 @@ nextApp.prepare().then(() => {
     app.use('/api', require('./routes/marques-db'));
     app.use('/api', require('./routes/lunettes-outlet-db'));
     app.use('/api', require('./routes/sitemap'));
+    app.use('/api', require('./routes/send-email'));
 
     app.use(express.static('static'));
-
-
 
     app.get('/sitemap.xml', function (req, res) {
         res.sendFile('sitemap.xml');

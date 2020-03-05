@@ -21,7 +21,7 @@ class Contact extends Component {
 
         const Section1Data = await response.results[0] && response.results[0].data.body[0];
         const Section2Data = await response.results[0] && response.results[0].data.body[1];
-        
+
         const TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
         const LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
         const LayoutImage = await response.results[0].data.layout_image && response.results[0].data.layout_image;
@@ -78,11 +78,11 @@ class Contact extends Component {
                                 />
                             </Section1>
 
-                            <GreenContactSection data={Section2Data} /> 
+                            <GreenContactSection data={Section2Data} />
 
                         </PageWrapper>
                     </PageContainer>
-                    
+
                 </Layout>
             </React.Fragment>
 
@@ -108,32 +108,9 @@ width: 50%;
 display: flex;
 justify-content: center;
 align-items: center;
+padding-bottom: 5%;
 @media (max-width: 768px){
     width: 100%;
 }
 `
-const Section2 = styled.section`
-position: relative;
-width: 100%;
-padding-top: 10%;
-display: flex;
-justify-content: space-around;
-align-items: center;
-flex-direction: column;
-background-color: #f2f2ed;
-@media (max-width: 768px){
-    width: 90%;
-    margin: 5% 10%;
-}
-`
-const ImageAsset = styled.img``
 
-
-const Section3 = styled.section`
-width: 100%;
-display: flex;
-@media (max-width: 768px){
-    flex-direction: column;
-    height: auto;
-}
-`

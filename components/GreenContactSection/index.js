@@ -101,7 +101,7 @@ class Section2 extends Component {
 export default Section2;
 
 const Section = styled.div`
-margin-top: 5%;
+/* margin-top: 5%; */
 padding-bottom: 10%;
 width: 100vw;
 background-color: var(--dark-blue-grey);

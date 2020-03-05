@@ -14,10 +14,10 @@ class Section4 extends Component {
         const CadresList = Section4Data.items.map((el, index) => {
             return (
                 <CadreItem>
-                    <CadreImage src={el.item_image.url} alt={el.item_image.alt} />
+                    <CadreImage src={el.item_image_mobile.url} alt={el.item_image_mobile.alt} />
                     <CadreImageHover
-                        src={el.item_image_overlay.url}
-                        alt={el.item_image_overlay.alt}
+                        src={el.item_image_overlay_mobile.url}
+                        alt={el.item_image_overlay_mobile.alt}
                         style={{ opacity: this.state.currentIndex == index ? '1' : '0' }} />
                     <ItemButton onClick={() => this.setState({ currentIndex: index })} >Lire</ItemButton>
                 </CadreItem>
@@ -139,9 +139,9 @@ line-height: 1.06;
 letter-spacing: normal;
 color: #ffffff;
 text-align: center;
-border: solid 2px white;
+border: solid 2px #143931;
 border-radius: 15px;
-color: white;
+color: #143931;
 transition: all 0.5s ease;
 cursor: pointer;
 background-color: transparent;

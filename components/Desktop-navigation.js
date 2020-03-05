@@ -88,7 +88,14 @@ class Navigation extends Component {
               <Link prefetch href="/blog"><OneLinkA>Blog</OneLinkA></Link>
             </OneLink>
             <OneLink>
-              <Link prefetch href="/contact"><OneLinkA>Contact</OneLinkA></Link>
+              <div className="one-dropdown-link">
+                <Link href="/nous-rejoindre"><OneLinkA id="openApropos" onMouseEnter={this.openSelectedDropdown} className="one-link" >À propos</OneLinkA></Link>
+                <div id="openApropos" className={this.state.openDropdown === "openApropos" ? "active-dropdown-link-container" : "dropdown-link-container"} onMouseLeave={this.closeSelectedDropdown} >
+                  <div className="triangle" ></div>
+                  <Link prefetch href="/nous-rejoindre"><OneLinkA>Recrutement</OneLinkA></Link>
+                  <Link prefetch href="/contact"><OneLinkA>Nous contacter</OneLinkA></Link>
+                </div>
+              </div>
             </OneLink>
             <OneLink>
               <Link><OneLinkA style={{ opacity: "0" }}>Contact</OneLinkA></Link>
