@@ -124,7 +124,11 @@ class Contact extends Component {
                             <OverlayPop onClick={() => this.setState({ Popup1: false })} ></OverlayPop>
                             <ClosePop
                                 src='/static/images/close-popup.svg'
-                                onClick={() => this.setState({ Popup1: false })}
+                                onClick={() => {
+                                    this.setState({ Popup1: false });
+                                    window.scrollTo(0, 0)
+                                }
+                                }
                             />
                             <PopupImage src="/static/images/popup-recrutement.svg" alt="recrutement popup" />
                         </Popup>
@@ -154,7 +158,10 @@ class Contact extends Component {
                                         <ItemBottom>
                                             <ButtonRead
                                                 className="btn btn-mail"
-                                                onClick={() => this.setState({ Popup1: true })}
+                                                onClick={() => {
+                                                    this.setState({ Popup1: true })
+                                                    window.scrollTo(0, 0)
+                                                }}
                                             >{Section1Data.items[0].item_button_lire[0].text}</ButtonRead>
                                             <ButtonDownload href="/static/images/popup-recrutement.svg" download className="btn btn-mail">{Section1Data.items[0].item_button_telecharger[0].text}</ButtonDownload>
                                         </ItemBottom>
@@ -169,7 +176,7 @@ class Contact extends Component {
                                         <ItemBottom>
                                             <ButtonRead
                                                 className="btn btn-mail"
-                                                onClick={() => this.setState({ Popup1: true })}
+                                                onClick={() => this.setState({ Popup2: true })}
                                             >{Section1Data.items[1].item_button_lire[0].text}</ButtonRead>
                                             <ButtonDownload href="/static/images/popup-recrutement.svg" download className="btn btn-mail">{Section1Data.items[1].item_button_telecharger[0].text}</ButtonDownload>
                                         </ItemBottom>
@@ -389,15 +396,17 @@ width: 100vw;
 `
 
 const Popup = styled.div`
-position: fixed;
+position: absolute;
 top: 0;
+/* bottom: 0; */
 width: 100vw;
-min-height: 100vh;
+min-height: 400vh;
 z-index: 2;
 display: flex;
 flex-direction: column;
-justify-content: center;
+/* justify-content: center; */
 align-items: center;
+overflow-y: scroll;
 `
 const OverlayPop = styled.div`
 position: absolute;
@@ -412,14 +421,15 @@ opacity: 0.5;
 const ClosePop = styled.img`
 position: absolute;
 top: 0;
-right: 420px;
+right: 17%;
 cursor: pointer;
 z-index: 4;
 `
 
 const PopupImage = styled.img`
 z-index: 4;
-width: 500px;
+width: 60%;
+/* height: 100vh; */
 `
 
 const PageWrapper = styled.div`
