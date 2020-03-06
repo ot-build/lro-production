@@ -124,19 +124,15 @@ class Contact extends Component {
                             <OverlayPop onClick={() => this.setState({ Popup1: false })} ></OverlayPop>
                             <ClosePop
                                 src='/static/images/close-popup.svg'
-                                onClick={() => {
-                                    this.setState({ Popup1: false });
-                                    window.scrollTo(0, 0)
-                                }
-                                }
+                                onClick={() => this.setState({ Popup1: false })}
                             />
                             <PopupImage src="/static/images/popup-recrutement.svg" alt="recrutement popup" />
                         </Popup>
                         <Popup style={{ display: this.state.Popup2 ? 'flex' : 'none' }}  >
-                            {/* <OverlayPop></OverlayPop> */}
+                            <OverlayPop onClick={() => this.setState({ Popup2: false })}></OverlayPop>
                             <ClosePop
                                 src='/static/images/close-popup.svg'
-                                onClick={() => this.setState({ Popup1: false })}
+                                onClick={() => this.setState({ Popup2: false })}
                             />
                             <PopupImage src="/static/images/popup-recrutement.svg" alt="recrutement popup" />
                         </Popup>
