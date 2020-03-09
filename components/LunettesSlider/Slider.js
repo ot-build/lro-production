@@ -62,16 +62,19 @@ export default class Slider extends Component {
       {
         prenom: this.props.data.item_title,
         image: this.props.data.item_image.url,
+        imageMobile: this.props.data.item_image_mobile.url,
         marque: this.props.data.item_title_hover1
       },
       {
         prenom: this.props.data.item_title,
         image: this.props.data.item_image_hover1.url,
+        imageMobile: this.props.data.item_image_hover1_mobile.url,
         marque: this.props.data.item_title_hover2
       },
       {
         prenom: this.props.data.item_title,
         image: this.props.data.item_image_hover2.url,
+        imageMobile: this.props.data.item_image_hover2_mobile.url,
         marque: this.props.data.item_title_hover3
       }
     ]

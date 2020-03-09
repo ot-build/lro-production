@@ -28,7 +28,16 @@ class ImageSlide extends Component {
             <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
           <div>
-            <img style={{ display: 'block', width: displayMobile ? "236px" : '100%', height: "auto", margin: 'auto' }} src={this.props.content.image} alt="slide" />
+            <img
+              style={{
+                display: 'block',
+                width: displayMobile ? "236px" : '100%',
+                height: "auto",
+                margin: 'auto'
+              }}
+              src={displayMobile ? this.props.content.imageMobile : this.props.content.image}
+              alt="slide"
+            />
           </div>
         </div>
       </React.Fragment>

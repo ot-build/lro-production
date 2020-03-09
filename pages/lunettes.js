@@ -4,7 +4,6 @@ import styled from "styled-components";
 import Link from "next/link";
 import Prismic from 'prismic-javascript';
 
-
 class LunettesPage extends Component {
     constructor(props) {
         super(props);
@@ -18,7 +17,6 @@ class LunettesPage extends Component {
             displayMobile: false
         };
         this.lunettesRef = React.createRef()
-
     }
 
     componentDidMount() {
@@ -73,12 +71,10 @@ class LunettesPage extends Component {
                     ogTitle={SocialCardData.og_title && SocialCardData.og_title[0].text}
                     ogDescription={SocialCardData.og_description && SocialCardData.og_description[0].text}
                     ogImage={SocialCardData.og_image}
-                    ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}
-                >
+                    ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}>
 
                     <PageContainer ref={this.lunettesRef} >
                         <PageWrapper>
-
                             <Section1>
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Homme"}` : `lunettes-genre?type=${"Homme"}`}>
                                     <ImageContainer
@@ -89,7 +85,6 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou1} >{Section1Data[0].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Femme"}` : `lunettes-genre?type=${"Femme"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou2: true })}
@@ -99,8 +94,8 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou2}  >{Section1Data[1].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-
                             </Section1>
+
                             <Section1>
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
                                     <ImageContainer
@@ -111,7 +106,6 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou3}>{Section1Data[2].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-outlet-mobile` : `lunettes-outlet`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
@@ -121,13 +115,10 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou4}>{Section1Data[3].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-
                             </Section1>
 
                         </PageWrapper>
                     </PageContainer>
-
-
                 </Layout>
             </React.Fragment >
 
@@ -161,11 +152,8 @@ justify-content: space-evenly;
 }
 `
 const ImageContainer = styled.div`
-/* width: 397px; */
-/* height: 591px; */
-width: 516.1px;
-height: 768.3px;
-/* width: 35%; */
+width: 554px;
+height: 411px;
 margin-bottom: 100px;
 display: flex;
 flex-direction: column;
@@ -177,11 +165,10 @@ position: relative;
     width: 335px;
     height: 275px;
     margin-bottom: 5%;
-
 }
 `
 const ImageTitle = styled.h3`
-margin-top: -300px;
+margin-top: -250px;
 text-align: center;
 font-family: Averta;
 font-size: 43px;
