@@ -411,7 +411,8 @@ width: 100%;
 height: 100%;
 z-index: 3;
 background-color: black;
-opacity: 0.5;
+opacity: 0.7;
+filter: blur(50px) ;
 `
 
 const ClosePop = styled.img`

@@ -100,6 +100,8 @@ class LunettesPage extends Component {
                                     </ImageContainer>
                                 </Link>
 
+                            </Section1>
+                            <Section1>
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
@@ -110,6 +112,16 @@ class LunettesPage extends Component {
                                     </ImageContainer>
                                 </Link>
 
+                                <Link prefetch href={this.state.displayMobile ? `lunettes-outlet-mobile` : `lunettes-outlet`}>
+                                    <ImageContainer
+                                        onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
+                                        onMouseLeave={() => this.setState({ shineAll: true, shineYou4: false })} >
+                                        <Image src={this.state.displayMobile ? Section1Data[3].image_mobile.url : Section1Data[3].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou4}
+                                        />
+                                        <ImageTitle shineText={this.state.shineYou4}>{Section1Data[3].title[0].text}</ImageTitle>
+                                    </ImageContainer>
+                                </Link>
+
                             </Section1>
 
                         </PageWrapper>
@@ -117,7 +129,7 @@ class LunettesPage extends Component {
 
 
                 </Layout>
-            </React.Fragment>
+            </React.Fragment >
 
         );
     }
@@ -140,6 +152,7 @@ const Section1 = styled.section`
 margin-top: 5%;
 width: 100%;
 display: flex;
+flex-wrap: wrap;
 justify-content: space-evenly;
 @media (max-width: 768px){
     flex-direction: column;
@@ -148,8 +161,11 @@ justify-content: space-evenly;
 }
 `
 const ImageContainer = styled.div`
-height: 591px;
-width: 397px;
+/* width: 397px; */
+/* height: 591px; */
+width: 516.1px;
+height: 768.3px;
+/* width: 35%; */
 margin-bottom: 100px;
 display: flex;
 flex-direction: column;

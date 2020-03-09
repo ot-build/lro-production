@@ -7,6 +7,8 @@ import Link from "next/link"
 import Layout from "Components/Layout"
 import Wall1 from "Components/MarquesWallRotated"
 import Wall2 from "Components/MarquesWall"
+import Wall3 from "Components/MarquesWallThree"
+
 import GreenBloc from "Components/GreenParagraphLunettes"
 
 
@@ -109,7 +111,7 @@ class Marques extends Component {
         const MobileAllMarquesArray = AllMarques.map(oneMarque => {
             return (
                 // <Link prefetch href={`marques-details?product_id=${oneMarque.Numero}`}>
-                    <MobileMarquesImage src={oneMarque.ImageMarqueThumbnailMobile[0].url} alt="slide" />
+                <MobileMarquesImage src={oneMarque.ImageMarqueThumbnailMobile[0].url} alt="slide" />
                 // </Link>
             )
         })
@@ -141,7 +143,6 @@ class Marques extends Component {
 
                             <Section1>
                                 <Section1Title>{Section1Data.primary.section1_title[0].text}</Section1Title>
-
                                 {this.state.displayMobile ?
                                     <MobileMarquesSlider>
                                         {MobileMarquesArray}
@@ -151,7 +152,6 @@ class Marques extends Component {
                                         {marqueArray}
                                     </Section1CadreContainer>
                                 }
-
                                 <Section1AllMArquesTitle onClick={() => { this.displayAll() }}>{Section1Data.primary.section1_button[0].text}</Section1AllMArquesTitle>
                             </Section1>
 
@@ -191,6 +191,25 @@ class Marques extends Component {
                                     />
                                 }
                             </Section3>
+
+                            <Section2 style={{ display: !this.state.displayAll ? "none" : "block" }}>
+                                {this.state.displayMobile ?
+                                    <MobileWrapper>
+                                        <MobileParagraph>
+                                            {Section2Data.primary.section2_description1[0].text}
+                                        </MobileParagraph>
+                                        <MobileMarquesSlider>
+                                            {MobileAllMarquesArray.slice(13)}
+                                        </MobileMarquesSlider>
+                                    </MobileWrapper>
+
+                                    :
+                                    <Wall3 rotate description={Section2Data.primary.section2_description1[0].text}
+                                        items={AllMarques}
+                                    />
+                                }
+                            </Section2>
+
 
                             <Section4 style={{ display: !this.state.displayAll ? "none" : "block" }} >
                                 <GreenBloc

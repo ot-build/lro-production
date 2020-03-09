@@ -207,10 +207,10 @@ p {
         letter-spacing: normal;
         color: var(--dark-grey);
     }
-    .btn {
-        padding: 10px 15px;
-        font-size: 13px;
-    }
+    /* .btn { */
+        /* padding: 10px 15px; */
+        /* font-size: 13px; */
+    /* } */
 }
 
 /* @media (max-width: 768px) {

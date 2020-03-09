@@ -77,7 +77,7 @@ class Layout extends Component {
           <div className="header-wrapper" >
             <Navigation />
             <LinkContainer>
-              <Link href="tel:0546415880"><a className="btn">05 46 41 58 80</a></Link>
+              <Link href="tel:0546415880"><a style={{ padding: "10px 15px", fontSize: "13px" }} className="btn">05 46 41 58 80</a></Link>
             </LinkContainer>
             <Link prefetch href="/">
               <ImageLogo src="/static/images/Navbar_icon_logo.svg" alt="menu-icon" />

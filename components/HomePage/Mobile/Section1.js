@@ -245,6 +245,7 @@ align-items: center;
 
 const MarquesTitle = styled.h3`
 margin-top: 15%;
+margin-bottom: 0;
 `
 
 const MarquesContainer = styled.div`

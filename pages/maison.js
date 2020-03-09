@@ -3,7 +3,9 @@ import Layout from "Components/Layout"
 import Prismic from 'prismic-javascript';
 import styled from "styled-components";
 import BlocText from "Components/TitleTextButton"
+
 import Slider from "Components/BottomTextSlider/Slider"
+
 import ImageBlocText from "Components/ImageBlocText55"
 import ImageBlocText1 from "Components/ImageBlocText"
 import GreenSection from "Components/HomePage/Sections/Section2"
@@ -135,7 +137,7 @@ class Maison extends Component {
                                 />
                             </Section6>
 
-                            <LargeImage src={this.state.displayMobile? Section6Data.primary.section6_image_mobile.url : Section6Data.primary.section6_image.url}
+                            <LargeImage src={this.state.displayMobile ? Section6Data.primary.section6_image_mobile.url : Section6Data.primary.section6_image.url}
                                 alt={Section5Data.primary.section5_image.alt} />
 
                             <Section7>

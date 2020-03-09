@@ -75,5 +75,5 @@ line-height: 1;
 letter-spacing: normal;
 color: var(--dark-blue-grey);
 text-align: center;
-white-space: pre-wrap;
+white-space: nowrap;
 `
