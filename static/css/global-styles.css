@@ -12,9 +12,17 @@
     font-s: normal;
 }
 
+/* 
 @font-face {
     font-family: GTSectraDisplayTrial-Super;
     src: url('/static/fonts/GT-Sectra-Display-Trial-Super.otf') format('otf'), url('/static/fonts/GT-Sectra-Display-Trial-Super.ttf') format('ttf'), url('/static/fonts/GT-Sectra-Display-Trial-Super.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+} */
+
+@font-face {
+    font-family: GTSectraDisplayTrial-Super;
+    src: url('/static/fonts/GT.TTF') format('ttf'), url('/static/fonts/GT.WOF') format('woff');
     font-weight: normal;
     font-style: normal;
 }
@@ -208,8 +216,8 @@ p {
         color: var(--dark-grey);
     }
     /* .btn { */
-        /* padding: 10px 15px; */
-        /* font-size: 13px; */
+    /* padding: 10px 15px; */
+    /* font-size: 13px; */
     /* } */
 }
 

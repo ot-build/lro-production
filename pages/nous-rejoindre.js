@@ -95,6 +95,14 @@ class Contact extends Component {
         const { checked, value } = event.target;
         this.setState({ [value]: checked });
     }
+    componentDidMount() {
+        window.addEventListener("resize", this.resize.bind(this));
+        this.resize();
+    }
+
+    resize() {
+        this.setState({ displayMobile: window.innerWidth <= 760 });
+    }
 
 
     render() {
@@ -172,7 +180,10 @@ class Contact extends Component {
                                         <ItemBottom>
                                             <ButtonRead
                                                 className="btn btn-mail"
-                                                onClick={() => this.setState({ Popup2: true })}
+                                                onClick={() => {
+                                                    this.setState({ Popup2: true })
+                                                    window.scrollTo(0, 0)
+                                                }}
                                             >{Section1Data.items[1].item_button_lire[0].text}</ButtonRead>
                                             <ButtonDownload href="/static/images/popup-recrutement.svg" download className="btn btn-mail">{Section1Data.items[1].item_button_telecharger[0].text}</ButtonDownload>
                                         </ItemBottom>
@@ -239,7 +250,7 @@ class Contact extends Component {
                                         />
                                     </FormRow>
                                     <div className="form-donnee-personnelle">
-                                        <label style={{ marginLeft: "5px" }} className="label-input-donneePersonnelle">
+                                        <label className="label-input-donneePersonnelle">
                                             <input
                                                 type="checkbox"
                                                 className="checkbox-form"
@@ -365,6 +376,7 @@ class Contact extends Component {
                         width: 100%;
                         margin-top: 30px;
                         margin-bottom: 20px;
+                        margin-left: 5px;
                       }
 
                       .btn-mail {
@@ -376,7 +388,18 @@ class Contact extends Component {
                         .btn-mail:hover {
                         color: white;
                         background-color: var(--dark-blue-grey);
-                        }                              
+                        } 
+                        
+                        @media (max-width: 768px){
+                            .form-donnee-personnelle {
+                                display: flex;
+                                justify-content: space-between;
+                                width: 90%;
+                                margin-top: 30px;
+                                margin-bottom: 20px;
+                                margin-left: 5px;
+                              }
+                        }
                         `}
                 </style>
             </React.Fragment>
@@ -426,8 +449,15 @@ z-index: 4;
 const PopupImage = styled.img`
 z-index: 4;
 width: 60%;
+@media (max-width: 768px){
+width: 90%;
+margin-top: 120px;
+}
 /* height: 100vh; */
 `
+// -----------------------------------------------------
+// -----------------------------------------------------
+// -----------------------------------------------------
 
 const PageWrapper = styled.div`
 width: 100%;
@@ -444,12 +474,21 @@ flex-direction: column;
 justify-content: center;
 align-items: center;
 @media (max-width: 768px){
-width: 100%;
+width: 90%;
 }
 `
 
+// --------------------------------------------------------
+// --------------------------------------------------------
+
+
 const OffresWrapper = styled.div`
 display: flex;
+@media (max-width: 768px){
+width: 100%;
+flex-direction: column;
+align-items: center;
+}
 `
 const Item = styled.div`
 display: flex;
@@ -457,6 +496,9 @@ flex-direction: column;
 width: 400px;
 height: 600px;
 margin: 10px;
+@media (max-width: 768px){
+width: 100%;
+}
 `
 
 const ItemTop = styled.div`
@@ -466,16 +508,6 @@ background-color: var(--dark-blue-grey);
 display: flex;
 flex-direction: column;
 `
-const ItemBottom = styled.div`
-width: 80%;
-padding: 10%;
-height: 150px;
-background-color: #f2f2ed;
-display: flex;
-justify-content: space-between;
-align-items: center;
-`
-
 const ItemTitle = styled.h3`
 width: 80%;
 margin-left: 10%;
@@ -516,14 +548,34 @@ line-height: 1.44;
 letter-spacing: normal;
 color: #ffffff;
 `
+const ItemBottom = styled.div`
+width: 80%;
+padding: 10%;
+height: 150px;
+background-color: #f2f2ed;
+display: flex;
+justify-content: space-between;
+align-items: center;
+`
+
 const ButtonRead = styled.a`
 cursor: pointer;
 width: 80px;
+@media (max-width: 768px){
+width: 50px;    
+}
 `
 const ButtonDownload = styled.a`
 cursor: pointer;
 width: 120px;
+@media (max-width: 768px){
+width: 100px;    
+}
 `
+// ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+
 
 const Section2 = styled.section`
 width: 50%;
@@ -555,10 +607,14 @@ width: 100%;
 display: flex;
 justify-content: center;
 align-items: center;
+@media (max-width: 768px){
+width: 100%;
+flex-direction: column;
+}
 `
 
 const ContactInput = styled.input`
-width: 340px;
+width: 50%;
 height: 50px;
 border-radius: 15px;
 border: solid 1px var(--dark-blue-grey);
@@ -575,10 +631,13 @@ letter-spacing: normal;
 color: var(--dark-blue-grey);
 opacity: 0.4;
 }
+@media (max-width: 768px){
+width: 85%;
+}
 `
 
 const ContactInputArea = styled.input`
-width: 705px;
+width: 100%;
 height: 180px;
 border-radius: 15px;
 border: solid 1px var(--dark-blue-grey);
@@ -595,6 +654,9 @@ letter-spacing: normal;
 color: var(--dark-blue-grey);
 opacity: 0.4;
 display: flex;
+}
+@media (max-width: 768px){
+width: 85%;
 }
 `
 

@@ -55,8 +55,16 @@ class SlideDrawer extends React.Component {
           <li> <Link href="/maison"><a onClick={this.props.click} >La maison</a></Link></li>
           <li> <Link href="/equipe"><a onClick={this.props.click} >L'équipe</a></Link></li>
           <li> <Link href="/services"><a onClick={this.props.click} >Services</a></Link> </li>
+
+          <li id="openContact" className="principal-link" onClick={this.toggleDropdown} >À propos</li>
+          <div className={this.state.openDropdown === "openContact" ? "mobile-active-dropdown-link-container" : "mobile-dropdown-link-container"}>
+            <li><Link><a className="secondary-link" href="/nous-rejoindre">Recrutement</a></Link></li>
+            <li><Link><a className="secondary-link" href="/contact">Contact</a></Link></li>
+          </div>
+
           <li> <Link href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
-          <li> <Link href="/contact"><a onClick={this.props.click} >Contact</a></Link></li>
+
+
           <li style={{ display: 'flex', alignItems: 'center' }}>
             Panier
             <a onClick={this.props.click} href="#" className="snipcart-checkout cart-checkout-mobile">
