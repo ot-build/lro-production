@@ -45,7 +45,7 @@ const parallaxData = [
                 property: 'scale',
             },
             {
-                startValue: 120,
+                startValue: 50,
                 endValue: 525,
                 property: 'translateY',
             },
@@ -263,7 +263,7 @@ opacity: 0;
 `
 
 const ImageMonture = styled(AnimatedMonture)`
-width: 817px;
+/* width: 817px; */
 height: 302px;
 `
 const LeftTree = styled.img`
