@@ -263,8 +263,8 @@ opacity: 0;
 `
 
 const ImageMonture = styled(AnimatedMonture)`
-width: 774px;
-height: 248px;
+width: 817px;
+height: 302px;
 `
 const LeftTree = styled.img`
 display: block;
