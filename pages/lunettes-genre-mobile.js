@@ -47,6 +47,12 @@ function mapStateToProps(state) {
         Rouge: state.products.Rouge,
         Doree: state.products.Doree,
         EcailleClaire: state.products.EcailleClaire,
+        Chrome: state.products.Chrome,
+        Cuivre: state.products.Cuivre,
+        Gun: state.products.Gun,
+        Mat: state.products.Mat,
+        Miel: state.products.Miel,
+        Nude: state.products.Nude,
 
         Pantos: state.products.Pantos,
         Rectangle: state.products.Rectangle,
@@ -182,6 +188,7 @@ class PageLunettes extends React.Component {
         let { Optique, Solaire } = this.props;
         let { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
         let { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
+        let { Chrome, Cuivre, Gun, Mat, Miel, Nude } = this.props;
         let { Pantos, Rectangle, Carree, Ronde, Papillon, Ovale } = this.props;
         let { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
         let { Xsmall, Small, Medium, Large } = this.props;
@@ -211,7 +218,7 @@ class PageLunettes extends React.Component {
             })
         }
 
-        if (Bleu || Vert || Jaune || Noir || Orange || Argentee || EcailleFoncee || Creme || Transparent || Marron || Rose || Rouge || Doree || EcailleClaire) {
+        if (Chrome || Cuivre || Gun || Mat || Miel || Nude || Bleu || Vert || Jaune || Noir || Orange || Argentee || EcailleFoncee || Creme || Transparent || Marron || Rose || Rouge || Doree || EcailleClaire) {
             products = products.filter(oneProduct => {
                 return selectedCouleurOptions.some(oneCat => oneProduct.Couleur.includes(oneCat))
             })
@@ -356,7 +363,7 @@ class PageLunettes extends React.Component {
         const { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
 
         const { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
-
+        const { Chrome, Cuivre, Gun, Mat, Miel, Nude } = this.props;
         const { Pantos, Rectangle, Carree, Ronde, Papillon, Ovale } = this.props;
 
         const { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
@@ -620,6 +627,12 @@ class PageLunettes extends React.Component {
             { name: Rouge, label: "Rouge", shownlabel: "Rouge" },
             { name: Doree, label: "Doree", shownlabel: "Dorée" },
             { name: EcailleClaire, label: "EcailleClaire", shownlabel: "Ecaille claire" },
+            { name: Chrome, label: "Chrome", shownlabel: "Chrome" },
+            { name: Cuivre, label: "Cuivre", shownlabel: "Cuivre" },
+            { name: Gun, label: "Gun", shownlabel: "Gun" },
+            { name: Mat, label: "Mat", shownlabel: "Mat" },
+            { name: Miel, label: "Miel", shownlabel: "Miel" },
+            { name: Nude, label: "Nude", shownlabel: "Nude" },
         ];
 
         const ColorsItems = Colors.map((oneItem) => {
@@ -956,7 +969,7 @@ class PageLunettes extends React.Component {
                             margin: 5% 0;
                             display: flex;
                             flex-direction: column;
-                            flex-wrap: wrap;
+                            // flex-wrap: wrap;
                             justify-content: center;
                             align-items: center;
                             padding: 0;

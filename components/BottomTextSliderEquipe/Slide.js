@@ -16,7 +16,7 @@ class ImageSlide extends Component {
   }
 
   resize() {
-    this.setState({ displayMobile: window.innerWidth <= 760 });
+    this.setState({ displayMobile: window.innerWidth <= 768 });
   }
 
   render() {
@@ -25,8 +25,8 @@ class ImageSlide extends Component {
         <div className="bottom-text-slide">
           <img style={{ display: 'block', width: '100%' }} src={this.state.displayMobile ? this.props.content.image_mobile : this.props.content.image} alt="slide" />
           <SlideOverlay>
-            <Title>{this.props.content.title}</Title>
-            <Paragraph>{this.props.content.description}</Paragraph>
+            <Title>{this.state.displayMobile ? this.props.content.title_mobile : this.props.content.title}</Title>
+            <Paragraph>{this.state.displayMobile ? this.props.content.description_mobile : this.props.content.description}</Paragraph>
           </SlideOverlay>
         </div>
       </React.Fragment>

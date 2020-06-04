@@ -117,23 +117,54 @@ class Layout extends Component {
             <ListConatiner>
               <List>
                 <ListTitle>Services</ListTitle>
-                <ListeElement>Contrôle de vue</ListeElement>
-                <ListeElement>Garanties</ListeElement>
-                <ListeElement>Offre deuxième paire</ListeElement>
-                <ListeElement>Tiers payant</ListeElement>
+                <Link href='/maison'>
+                  <ListeElement>La maison</ListeElement>
+                </Link>
+                <Link href='/equipe'>
+                  <ListeElement>L'équipe</ListeElement>
+                </Link>
+                <Link href='services'>
+                  <ListeElement>Services</ListeElement>
+                </Link>
+                <Link href='/blog'>
+                  <ListeElement>Blog</ListeElement>
+                </Link>
+                <Link href='/nous-rejoindre'>
+                  <ListeElement>Recrutement</ListeElement>
+                </Link>
+                <Link href='/contact'>
+                  <ListeElement>Nous contacter</ListeElement>
+                </Link>
               </List>
               <List>
-                <ListTitle>Spécialités</ListTitle>
-                <ListeElement>Basse vision</ListeElement>
-                <ListeElement>Lentilles de contact</ListeElement>
-                <ListeElement>Enfants et bébés</ListeElement>
-                <ListeElement>Sportifs</ListeElement>
+                <ListTitle>Produits</ListTitle>
+                <Link href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Homme"}` : `lunettes-genre?type=${"Homme"}`}>
+                  <ListeElement>Hommes</ListeElement>
+                </Link>
+                <Link href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Femme"}` : `lunettes-genre?type=${"Femme"}`}>
+                  <ListeElement>Femmes</ListeElement>
+                </Link>
+                <Link href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
+                  <ListeElement>Enfants</ListeElement>
+                </Link>
+                <Link href='/marques'>
+                  <ListeElement>Verres</ListeElement>
+                </Link>
+                <Link href='/verres'>
+                  <ListeElement>Verres</ListeElement>
+                </Link>
               </List>
               <List>
-                <ListTitle>Blog</ListTitle>
-                <ListeElement>CGU</ListeElement>
-                <ListeElement>Mentions Légales</ListeElement>
-                <ListeElement>Confidentialité</ListeElement>
+                <ListTitle>Légal</ListTitle>
+                <Link href="#0">
+                  <ListeElement>CGU</ListeElement>
+                </Link>
+                <Link href="#0">
+                  <ListeElement>Confidentialité</ListeElement>
+                </Link>
+                <Link href="#0">
+                  <ListeElement>Cookies</ListeElement>
+                </Link>
               </List>
             </ListConatiner>
           </FooterMain>
@@ -372,6 +403,8 @@ justify-content: flex-start;
 }
 `
 const List = styled.ul`
+display: flex;
+flex-direction: column;
 @media (max-width: 768px){
   width: 45%;
   padding: 0;
@@ -390,7 +423,8 @@ font-family: Averta;
   letter-spacing: normal;
   color: var(--dark-grey);
 `
-const ListeElement = styled.li`
+const ListeElement = styled.a`
+text-decoration: none;
   font-family: Averta;
   font-size: 17px;
   font-weight: normal;
@@ -400,6 +434,7 @@ const ListeElement = styled.li`
   letter-spacing: normal;
   color: var(--dark-grey);
   list-style-type: none;
+  cursor: pointer;
   `
 
 const FooterBottom = styled.div`

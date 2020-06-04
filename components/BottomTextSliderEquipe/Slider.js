@@ -62,6 +62,8 @@ export default class Slider extends Component {
           image_mobile: el.item_image_mobile.url,
           title: el.item_title[0].text,
           description: el.item_description[0].text,
+          title_mobile: el.item_title_mobile[0].text,
+          description_mobile: el.item_description_mobile[0].text,
           button: el.item_button ? el.item_button[0].text : '',
           button_href: el.item_button_href ? el.item_button_href[0].text : ''
         }
