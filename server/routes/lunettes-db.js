@@ -28,7 +28,7 @@ base('Page montures Détail').select({
     const Couleur = record.get('Couleur monture');
     const AutreCouleur = record.get('Autres couleurs disponibles');
     const Materiau = record.get('Matériau');
-    const Style = record.get('Style monture');
+    const Style = record.get('Style');
     const Categorie = record.get('Catégorie');
     const Photo = record.get('Photo page lunettes');
     const PhotoLarge = record.get('Photo page produit');

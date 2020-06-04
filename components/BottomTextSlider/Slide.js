@@ -46,16 +46,16 @@ right: 0;
 bottom: -20%;
 display: flex;
 flex-direction: column;
-justify-content: space-evenly;
 align-items: center;
 background-color: white;
 @media (max-width: 768px){
-  position: relative;
-  width: 90%;
-  margin: 5%;
-  padding: 0;
-  padding-bottom: 10%;
-  margin-top: -10%;
+position: relative;
+width: 90%;
+margin: 5%;
+padding: 0;
+padding-bottom: 10%;
+margin-top: -10%;
+height: 400px;
 }
 `
 const Title = styled.h2`
@@ -70,10 +70,10 @@ letter-spacing: normal;
 text-align: center;
 color: var(--mango);
 @media (max-width: 768px){
-  width: 90%;
-  margin: 5%;
-  padding: 0;
+width: 100%;
+padding: 0;
 white-space: pre-wrap;
+margin-top: 30px;
 }
 `
 const Paragraph = styled.p`
@@ -89,9 +89,9 @@ text-align: center;
 color: var(--dark-grey);
 white-space: pre-wrap;
 @media (max-width: 768px){
-  width: 90%;
-  margin: 5%;
-  padding: 0;
+width: 90%;
+margin: 5%;
+padding: 0;
 }
 `
 const DecorationImage = styled.img`

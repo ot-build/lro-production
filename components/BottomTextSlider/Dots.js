@@ -41,7 +41,7 @@ const TextNextDot = styled.div`
   cursor: pointer;
   stroke: black;
   @media (max-width: 768px){
-  bottom: 55%;
+  bottom: 530px;
   right: 5%;
 }
 `
@@ -52,7 +52,7 @@ const TextPreviousDot = styled.div`
   stroke: red;
   cursor: pointer;
   @media (max-width: 768px){
-  bottom: 55%;
+  bottom: 530px;
   left: 5%;
 }
   `
@@ -69,9 +69,9 @@ display: flex;
 justify-content: space-between;
 @media (max-width: 768px){
 width: 90%;
-bottom: 60%;
+bottom: 500px;
 }
-@media (max-width: 414px){
+/* @media (max-width: 414px){
 bottom: 52%;
 }
 @media (max-width: 375px){
@@ -82,7 +82,7 @@ bottom: 54%;
 }
 @media (max-width: 325px){
 bottom: 58%;
-}
+} */
 `
 const Position = styled.div`
 width: ${props => `calc(100% / (${props.length} + 1))`} ;

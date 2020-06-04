@@ -74,7 +74,7 @@ color: var(--dark-blue-grey);
 `
 
 const Paragraph = styled(Item)`
-width: 50%;
+width: 100%;
 font-family: Averta;
 font-size: 17px;
 font-weight: normal;
