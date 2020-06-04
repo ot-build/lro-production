@@ -42,6 +42,8 @@ base('Page montures Détail').select({
     //   )
     //   .catch(err => next(err));
 
+    
+
   });
 
   // To fetch the next page of records, call `fetchNextPage`.
