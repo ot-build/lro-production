@@ -623,22 +623,22 @@ class PageLunettes extends React.Component {
             { name: Jaune, label: "Jaune", shownlabel: "Jaune" },
             { name: Noir, label: "Noir", shownlabel: "Noir" },
             { name: Orange, label: "Orange", shownlabel: "Orange" },
-            { name: Argentee, label: "Argentée", shownlabel: "Argentée" },
-            { name: EcailleFoncee, label: "Ecaille foncée", shownlabel: "Ecaille foncée" },
-            { name: Creme, label: "Crème", shownlabel: "Crème" },
+            { name: Argentee, label: "Argentee", shownlabel: "Argentée" },
+            { name: EcailleFoncee, label: "EcailleFoncee", shownlabel: "Ecaille foncée" },
+            { name: Creme, label: "Creme", shownlabel: "Crème" },
             { name: Transparent, label: "Transparent", shownlabel: "Transparent" },
             { name: Marron, label: "Marron", shownlabel: "Marron" },
             { name: Rose, label: "Rose", shownlabel: "Rose" },
             { name: Rouge, label: "Rouge", shownlabel: "Rouge" },
-            { name: Doree, label: "Dorée", shownlabel: "Dorée" },
-            { name: EcailleClaire, label: "Ecaille claire", shownlabel: "Ecaille claire" },
+            { name: Doree, label: "Doree", shownlabel: "Dorée" },
+            { name: EcailleClaire, label: "EcailleClaire", shownlabel: "Ecaille claire" },
         ];
 
         const ColorsItems = Colors.map((oneItem) => {
             return (
                 <label key={oneItem.label} className={`dropdown-item ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img color-filter-image"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"
@@ -657,7 +657,7 @@ class PageLunettes extends React.Component {
                 <label key={oneItem.label} style={{ display: oneItem.name ? "flex" : "none" }}
                     className={`dropdown-item-bottom ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"

@@ -9,7 +9,11 @@ export function fetchProducts(kind) {
       .then(res => res.json())
       .then(products => {
         products = products.filter(oneProduct => {
-          return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == kind;
+          if (kind == "Femme" || kind == "Homme") {
+            return oneProduct.Genre[0] == "Mixte" || oneProduct.Genre[0] == kind;
+          } else {
+            return oneProduct.Genre[0] == kind;
+          }
         })
         dispatch(fetchProductsSuccess(products));
         return products;

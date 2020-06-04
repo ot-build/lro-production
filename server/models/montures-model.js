@@ -9,6 +9,7 @@ const monturesSchema = new Schema({
   Genre: [String],
   Forme: [String],
   Couleur: [String],
+  AutreCouleur: [String],
   Materiau: [String],
   Style: [String],
   Categorie: [String],

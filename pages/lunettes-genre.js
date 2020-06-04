@@ -378,7 +378,7 @@ class PageLunettes extends React.Component {
                             {/* <h3>{oneProduct.Marque}</h3> */}
                             <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
                             <div className="couleur-container">
-                                {oneProduct.Couleur.map(oneColor => {
+                                {oneProduct.AutreCouleur.map(oneColor => {
                                     return (
                                         <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
                                     )
@@ -630,12 +630,12 @@ class PageLunettes extends React.Component {
             { name: Orange, label: "Orange", shownlabel: "Orange" },
             { name: Argentee, label: "Argentee", shownlabel: "Argentée" },
             { name: EcailleFoncee, label: "EcailleFoncee", shownlabel: "Ecaille foncée" },
-            { name: Creme, label: "Creme", shownlabel: "Creme" },
+            { name: Creme, label: "Creme", shownlabel: "Crème" },
             { name: Transparent, label: "Transparent", shownlabel: "Transparent" },
             { name: Marron, label: "Marron", shownlabel: "Marron" },
             { name: Rose, label: "Rose", shownlabel: "Rose" },
             { name: Rouge, label: "Rouge", shownlabel: "Rouge" },
-            { name: Doree, label: "Doree", shownlabel: "Doree" },
+            { name: Doree, label: "Doree", shownlabel: "Dorée" },
             { name: EcailleClaire, label: "EcailleClaire", shownlabel: "Ecaille claire" },
         ];
 
@@ -643,7 +643,7 @@ class PageLunettes extends React.Component {
             return (
                 <label key={oneItem.label} className={`dropdown-item ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img color-filter-image"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"
@@ -662,7 +662,7 @@ class PageLunettes extends React.Component {
                 <label key={oneItem.label} style={{ display: oneItem.name ? "flex" : "none" }}
                     className={`dropdown-item-bottom ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"

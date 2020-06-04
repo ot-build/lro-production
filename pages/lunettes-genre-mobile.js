@@ -375,7 +375,7 @@ class PageLunettes extends React.Component {
                             <h3>{oneProduct.Reference} {oneProduct.Marque}</h3>
                             <p className="couleur-tag" >Couleurs disponibles en magasin :</p>
                             <div className="couleur-container">
-                                {oneProduct.Couleur.map(oneColor => {
+                                {oneProduct.AutreCouleur.map(oneColor => {
                                     return (
                                         <img src={`./static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
                                     )
@@ -613,12 +613,12 @@ class PageLunettes extends React.Component {
             { name: Orange, label: "Orange", shownlabel: "Orange" },
             { name: Argentee, label: "Argentee", shownlabel: "Argentée" },
             { name: EcailleFoncee, label: "EcailleFoncee", shownlabel: "Ecaille foncée" },
-            { name: Creme, label: "Creme", shownlabel: "Creme" },
+            { name: Creme, label: "Creme", shownlabel: "Crème" },
             { name: Transparent, label: "Transparent", shownlabel: "Transparent" },
             { name: Marron, label: "Marron", shownlabel: "Marron" },
             { name: Rose, label: "Rose", shownlabel: "Rose" },
             { name: Rouge, label: "Rouge", shownlabel: "Rouge" },
-            { name: Doree, label: "Doree", shownlabel: "Doree" },
+            { name: Doree, label: "Doree", shownlabel: "Dorée" },
             { name: EcailleClaire, label: "EcailleClaire", shownlabel: "Ecaille claire" },
         ];
 
@@ -626,7 +626,7 @@ class PageLunettes extends React.Component {
             return (
                 <label key={oneItem.label} className={`dropdown-item ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img color-filter-image"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"
@@ -645,7 +645,7 @@ class PageLunettes extends React.Component {
                 <label key={oneItem.label} style={{ display: oneItem.name ? "flex" : "none" }}
                     className={`dropdown-item-bottom ${this.filterClass(oneItem.name)}`}>
                     <img className="drop-down-item-img"
-                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.label}.svg`}
+                        src={`./static/images/AssetsFiltre/Couleur/${oneItem.shownlabel}.svg`}
                         alt={oneItem.shownlabel} />
                     <input
                         className="filter-input"
@@ -797,7 +797,7 @@ class PageLunettes extends React.Component {
                         {/* ----------------------------------------------------------------------------------------- */}
                         {/* ----------------------------------------------------------------------------------------- */}
                         <div className="mobile-filter">
-                            <h4 onClick={this.openMobileFilter}  >Filtrer les produits</h4>
+                            <h4 onClick={this.openMobileFilter} className="btn" style={{ lineHeight: '1' }}  >Filtrer les produits</h4>
 
                             <div className="mobile-filter-sidedrawer" style={{ display: `${this.state.mobileFilterOpen ? 'block' : 'none'}` }} >
                                 <div className="mobile-filter-container">
@@ -1245,7 +1245,7 @@ class PageLunettes extends React.Component {
                         font-weight: normal;
                         font-style: normal;
                         font-stretch: normal;
-                        line-height: 2.5;
+                        // line-height: 2.5;
                         letter-spacing: 1.3px;
                         color: #000000;
                     }
@@ -1253,7 +1253,7 @@ class PageLunettes extends React.Component {
 
                     }
                     .dropdown-item img {
-                        margin-bottom: 5%;
+                        margin-bottom: 10px;
                       }
                       
                       .dropdown-item .drop-down-item-img {

@@ -26,6 +26,7 @@ base('Page montures Détail').select({
     const Genre = record.get('Genre');
     const Forme = record.get('Forme');
     const Couleur = record.get('Couleur monture');
+    const AutreCouleur = record.get('Autres couleurs disponibles');
     const Materiau = record.get('Matériau');
     const Style = record.get('Style monture');
     const Categorie = record.get('Catégorie');
@@ -36,7 +37,7 @@ base('Page montures Détail').select({
     const NumeroMarque = record.get('Numéro marque');
 
 
-    // Montures.create({ PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
+    // Montures.create({ AutreCouleur, PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
     //   .then(console.log("created element in the database")
     //   )
     //   .catch(err => next(err));

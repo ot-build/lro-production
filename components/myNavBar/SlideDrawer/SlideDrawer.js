@@ -49,7 +49,7 @@ class SlideDrawer extends React.Component {
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Femme"}`}>Femme</a></Link></li>
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Homme"}`}>Homme</a></Link></li>
             <li><Link><a className="secondary-link" href={`lunettes-genre-mobile?type=${"Enfant"}`}>Enfant</a></Link></li>
-            <li><Link><a className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li>
+            {/* <li><Link><a className="secondary-link" href={`lunettes-outlet-mobile`}>Ventes Privées</a></Link></li> */}
           </div>
           <li> <Link href="/verres"><a onClick={this.props.click} >Verres</a></Link> </li>
           <li> <Link href="/maison"><a onClick={this.props.click} >La maison</a></Link></li>
@@ -65,12 +65,12 @@ class SlideDrawer extends React.Component {
           <li> <Link href="/blog"><a onClick={this.props.click} >Blog</a></Link></li>
 
 
-          <li style={{ display: 'flex', alignItems: 'center' }}>
+          {/* <li style={{ display: 'flex', alignItems: 'center' }}>
             Panier
             <a onClick={this.props.click} href="#" className="snipcart-checkout cart-checkout-mobile">
               <img className='cart-mobile' src="/static/images/cart_icon.svg" alt="cart mobile" style={{ marginLeft: '10px' }} />
             </a>
-          </li>
+          </li> */}
         </ul >
         <style global jsx>
           {`

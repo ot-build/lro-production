@@ -5,8 +5,6 @@ import Link from "next/link"
 import AnimationSlider from "Components/LunettesSlider/Slider"
 import UnderlinedBlocText from "Components/UnderlinedTitleTextButton"
 
-
-
 class Section6 extends Component {
     constructor(props) {
         super(props);

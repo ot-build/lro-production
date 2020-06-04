@@ -45,8 +45,8 @@ const parallaxData = [
                 property: 'scale',
             },
             {
-                startValue: 50,
-                endValue: 525,
+                startValue: 40,
+                endValue: 535,
                 property: 'translateY',
             },
         ],
@@ -124,7 +124,7 @@ class HeroSection extends Component {
                             <Subtitle>{HeroSectionData.primary.page_subtitle[0].text}</Subtitle>
                             <Title>{HeroSectionData.primary.page_title[0].text} <span className="underlined">{HeroSectionData.primary.underlined_title_word[0].text}</span> </Title>
                             <LinkContainer>
-                                <Link href={HeroSectionData.primary.button_href[0].text}><a id="gtm-hp-marques" className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
+                                <Link href={HeroSectionData.primary.button_href[0].text}><a style={{ padding: "17px 45px" }} id="gtm-hp-marques" className="btn">{HeroSectionData.primary.button[0].text}</a></Link>
                             </LinkContainer>
                         </TitleContainer>
                         <Plx className='MyAwesomeParallax' parallaxData={parallaxData}>
@@ -254,7 +254,7 @@ opacity: 0;
 color: var(--dark-blue-grey);`
 
 const Subtitle = styled(AnimatedSubtitle)`
-margin-top: 100px;
+margin-top: 90px;
 opacity: 0;
 `
 

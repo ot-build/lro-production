@@ -100,7 +100,7 @@ class LunetteDetails extends React.Component {
                                 </div>
                                 <p className="couleurs-dispo">Couleurs disponibles en magasin :</p>
                                 <div className="lunettes-outlet-details-couleur-container">
-                                    {data.Couleur.map(oneColor => {
+                                    {data.AutreCouleur.map(oneColor => {
                                         return (
                                             <img style={{ margin: "0 2%" }} src={`/static/images/AssetsFiltre/Couleur/${oneColor}.svg`} alt={oneColor} />
                                         )

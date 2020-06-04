@@ -60,22 +60,28 @@ export default class Slider extends Component {
     this.resize();
     const content = [
       {
-        prenom: this.props.data.item_title,
         image: this.props.data.item_image.url,
+        prenom: this.props.data.item_title,
+        marque: this.props.data.item_title_hover1,
         imageMobile: this.props.data.item_image_mobile.url,
-        marque: this.props.data.item_title_hover1
+        prenom_mobile: this.props.data.item_title_mobile,
+        marque_mobile: this.props.data.item_title_hover1_mobile,
       },
       {
-        prenom: this.props.data.item_title,
         image: this.props.data.item_image_hover1.url,
+        prenom: this.props.data.item_title,
+        marque: this.props.data.item_title_hover2,
         imageMobile: this.props.data.item_image_hover1_mobile.url,
-        marque: this.props.data.item_title_hover2
+        prenom_mobile: this.props.data.item_title_mobile,
+        marque_mobile: this.props.data.item_title_hover2_mobile,
       },
       {
-        prenom: this.props.data.item_title,
         image: this.props.data.item_image_hover2.url,
+        prenom: this.props.data.item_title,
+        marque: this.props.data.item_title_hover3,
         imageMobile: this.props.data.item_image_hover2_mobile.url,
-        marque: this.props.data.item_title_hover3
+        prenom_mobile: this.props.data.item_title_mobile,
+        marque_mobile: this.props.data.item_title_hover3_mobile,
       }
     ]
     this.setState({ content });

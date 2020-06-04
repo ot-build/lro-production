@@ -94,9 +94,7 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou2}  >{Section1Data[1].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-                            </Section1>
 
-                            <Section1>
                                 <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
@@ -106,7 +104,19 @@ class LunettesPage extends Component {
                                         <ImageTitle shineText={this.state.shineYou3}>{Section1Data[2].title[0].text}</ImageTitle>
                                     </ImageContainer>
                                 </Link>
-                                <Link prefetch href={this.state.displayMobile ? `lunettes-outlet-mobile` : `lunettes-outlet`}>
+                            </Section1>
+
+                            <Section1>
+                                {/* <Link prefetch href={this.state.displayMobile ? `lunettes-genre-mobile?type=${"Enfant"}` : `lunettes-genre?type=${"Enfant"}`}>
+                                    <ImageContainer
+                                        onMouseEnter={() => this.setState({ shineAll: false, shineYou3: true })}
+                                        onMouseLeave={() => this.setState({ shineAll: true, shineYou3: false })} >
+                                        <Image src={this.state.displayMobile ? Section1Data[2].image_mobile.url : Section1Data[2].image.url} shineAll={this.state.shineAll} shineYou={this.state.shineYou3}
+                                        />
+                                        <ImageTitle shineText={this.state.shineYou3}>{Section1Data[2].title[0].text}</ImageTitle>
+                                    </ImageContainer>
+                                </Link> */}
+                                {/* <Link prefetch href={this.state.displayMobile ? `lunettes-outlet-mobile` : `lunettes-outlet`}>
                                     <ImageContainer
                                         onMouseEnter={() => this.setState({ shineAll: false, shineYou4: true })}
                                         onMouseLeave={() => this.setState({ shineAll: true, shineYou4: false })} >
@@ -114,7 +124,7 @@ class LunettesPage extends Component {
                                         />
                                         <ImageTitle shineText={this.state.shineYou4}>{Section1Data[3].title[0].text}</ImageTitle>
                                     </ImageContainer>
-                                </Link>
+                                </Link> */}
                             </Section1>
 
                         </PageWrapper>

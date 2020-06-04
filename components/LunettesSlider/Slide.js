@@ -24,8 +24,8 @@ class ImageSlide extends Component {
       <React.Fragment>
         <div className="lunettes-slide">
           <SlideTitle>
-            <Title style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.prenom[0].text}</Title>
-            <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{this.props.content.marque[0].text}</Paragraph>
+            <Title style={{ opacity: this.props.shineYou ? "1" : 0 }} >{displayMobile ? this.props.content.prenom_mobile[0].text : this.props.content.prenom[0].text}</Title>
+            <Paragraph style={{ opacity: this.props.shineYou ? "1" : 0 }} >{displayMobile ? this.props.content.marque_mobile[0].text : this.props.content.marque[0].text}</Paragraph>
           </SlideTitle>
           <div>
             <img
@@ -85,4 +85,7 @@ letter-spacing: normal;
 color: var(--dark-blue-grey);
 text-align: center;
 white-space: nowrap;
+@media (max-width: 760px){
+width: 100%;
+}
 `

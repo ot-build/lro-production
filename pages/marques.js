@@ -152,12 +152,12 @@ class Marques extends Component {
                                         {marqueArray}
                                     </Section1CadreContainer>
                                 }
-                                <Section1AllMArquesTitle onClick={() => { this.displayAll() }}>{Section1Data.primary.section1_button[0].text}</Section1AllMArquesTitle>
+                                {/* <Section1AllMArquesTitle onClick={() => { this.displayAll() }}>{Section1Data.primary.section1_button[0].text}</Section1AllMArquesTitle> */}
                             </Section1>
 
 
 
-                            <Section2 style={{ display: !this.state.displayAll ? "none" : "block" }}>
+                            <Section2>
                                 {this.state.displayMobile ?
                                     <MobileWrapper>
                                         <MobileParagraph>
@@ -175,14 +175,14 @@ class Marques extends Component {
                                 }
                             </Section2>
 
-                            <Section3 style={{ display: !this.state.displayAll ? "none" : "block" }} >
+                            <Section3 >
                                 {this.state.displayMobile ?
                                     <MobileWrapper2>
                                         <MobileParagraph>
                                             {Section2Data.primary.section2_description2[0].text}
                                         </MobileParagraph>
                                         <MobileMarquesSlider>
-                                            {MobileAllMarquesArray.slice(7)}
+                                            {MobileAllMarquesArray.slice(7, 13)}
                                         </MobileMarquesSlider>
                                     </MobileWrapper2>
                                     :
@@ -192,7 +192,7 @@ class Marques extends Component {
                                 }
                             </Section3>
 
-                            <Section2 style={{ display: !this.state.displayAll ? "none" : "block" }}>
+                            <Section2>
                                 {this.state.displayMobile ?
                                     <MobileWrapper>
                                         <MobileParagraph>
@@ -211,7 +211,7 @@ class Marques extends Component {
                             </Section2>
 
 
-                            <Section4 style={{ display: !this.state.displayAll ? "none" : "block" }} >
+                            <Section4 >
                                 <GreenBloc
                                     zindex="0"
                                     image={Section3Data.primary.section3_image.url}
@@ -312,14 +312,12 @@ width: 100%;
 
 const MobileMarquesSlider = styled.section`
 @media (max-width: 768px){
-    /* margin-top: 10%; */
     width: 95%;
-    padding-left: 5%;
+    margin-left: 5%;
     overflow-x: scroll;
     -webkit-overflow-scrolling: touch;
     scroll-behavior: smooth;
     white-space: nowrap;
-    margin-left: 0%;
     justify-content: flex-start;
     padding-bottom: 10%;
 }

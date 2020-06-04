@@ -59,7 +59,7 @@ class Navigation extends Component {
                   <Link prefetch href="/lunettes-genre?type=Femme"><OneLinkA>Femmes</OneLinkA></Link>
                   <Link prefetch href="/lunettes-genre?type=Homme"><OneLinkA>Hommes</OneLinkA></Link>
                   <Link prefetch href="/lunettes-genre?type=Enfant"><OneLinkA>Enfants</OneLinkA></Link>
-                  <Link prefetch href="/lunettes-outlet"><OneLinkA>Ventes Privées</OneLinkA></Link>
+                  {/* <Link prefetch href="/lunettes-outlet"><OneLinkA>Ventes Privées</OneLinkA></Link> */}
                 </div>
               </div>
             </OneLink>
@@ -97,9 +97,9 @@ class Navigation extends Component {
                 </div>
               </div>
             </OneLink>
-            <OneLink>
+            {/* <OneLink>
               <Link><OneLinkA style={{ opacity: "0" }}>Contact</OneLinkA></Link>
-            </OneLink>
+            </OneLink> */}
           </HalfNavRight>
         </MyNav>
 
