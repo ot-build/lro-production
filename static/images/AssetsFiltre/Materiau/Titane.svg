@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="46px" height="26px" viewBox="0 0 46 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 57.1 (83088) - https://sketch.com -->
+    <title>Titane</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Courdy---Tous-les-filtres" transform="translate(-885.000000, -983.000000)" stroke="#000000" stroke-width="0.9">
+            <g id="Titane" transform="translate(908.500000, 996.000000) scale(-1, 1) translate(-908.500000, -996.000000) translate(886.000000, 984.000000)">
+                <path d="M9.57357422,23.92272 L40.4753477,23.92272 C42.9741562,23.92272 44.9999043,21.253824 44.9999043,17.961504 C44.9999043,14.669184 42.9743477,12.000288 40.4754434,12.000288 L40.4754434,12.000288 L9.57357422,12.000288" id="Path"></path>
+                <ellipse id="Oval" fill-rule="nonzero" cx="9.57328711" cy="17.961216" rx="4.52455664" ry="5.961312"></ellipse>
+                <ellipse id="Oval" cx="9.57328711" cy="17.961216" rx="1.64705078" ry="2.668896"></ellipse>
+                <path d="M5.04901758,12.000192 L35.950791,12.000192 C38.4495996,12.000192 40.4753477,9.331296 40.4753477,6.038976 C40.4753477,2.746656 38.449791,0.07776 35.9509824,0.07776 L35.9509824,0.07776 L5.04901758,0.07776" id="Path" fill-rule="nonzero"></path>
+                <ellipse id="Oval" cx="5.04882617" cy="6.038496" rx="4.52455664" ry="5.961312"></ellipse>
+                <ellipse id="Oval" fill-rule="nonzero" cx="5.04882617" cy="6.038496" rx="1.64705078" ry="2.668896"></ellipse>
+            </g>
+        </g>
+    </g>
+</svg>

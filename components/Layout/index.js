@@ -148,7 +148,7 @@ class Layout extends Component {
                   <ListeElement>Enfants</ListeElement>
                 </Link>
                 <Link href='/marques'>
-                  <ListeElement>Verres</ListeElement>
+                  <ListeElement>Marques</ListeElement>
                 </Link>
                 <Link href='/verres'>
                   <ListeElement>Verres</ListeElement>
@@ -169,11 +169,11 @@ class Layout extends Component {
             </ListConatiner>
           </FooterMain>
           <FooterBottom>
-            <BottomText>© 2019 La Rochelle Optique • Tous droits réservés</BottomText>
+            <BottomText>© 2020 La Rochelle Optique • Tous droits réservés</BottomText>
             <BottomLogos>
               <img src="/static/images/Footer/Homepage_footersection_icon_facebook.png" alt="facebook logo" />
               <img src="/static/images/Footer/Homepage_footersection_icon_instagram.png" alt="instagram logo" />
-              <img src="/static/images/Footer/Homepage_footersection_icon_twitter.png" alt="twitter logo" />
+              {/* <img src="/static/images/Footer/Homepage_footersection_icon_twitter.png" alt="twitter logo" /> */}
             </BottomLogos>
           </FooterBottom>
         </Footer>

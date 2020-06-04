@@ -13,22 +13,35 @@ function mapStateToProps(state) {
         Optique: state.products.Optique,
         Solaire: state.products.Solaire,
 
-        Ludique: state.products.Ludique,
+        AnneEtValentin: state.products.AnneEtValentin,
+        Theo: state.products.Theo,
+        Mykita: state.products.Mykita,
+        OliverPeoples: state.products.OliverPeoples,
+        CutlerGross: state.products.CutlerGross,
+        CarolineAbram: state.products.CarolineAbram,
+
         Classique: state.products.Classique,
-        Mode: state.products.Mode,
-        Minimaliste: state.products.Minimaliste,
-        Sport: state.products.Sport,
-        Habille: state.products.Habille,
-        Retro: state.products.Retro,
-        Vintage: state.products.Vintage,
         Glamour: state.products.Glamour,
+        Ludique: state.products.Ludique,
+        Minimaliste: state.products.Minimaliste,
+        Mode: state.products.Mode,
+        Retro: state.products.Retro,
+        Sport: state.products.Sport,
+
+        Carree: state.products.Carree,
+        Hexagonale: state.products.Hexagonale,
+        Ovale: state.products.Ovale,
+        Pantos: state.products.Pantos,
+        Papillon: state.products.Papillon,
+        Pilote: state.products.Pilote,
+        Rectangle: state.products.Rectangle,
+        Ronde: state.products.Ronde,
 
         Acetate: state.products.Acetate,
-        Metal: state.products.Metal,
         Bois: state.products.Bois,
-        Serpent: state.products.Serpent,
-        Cuir: state.products.Cuir,
-        Plastique: state.products.Plastique,
+        Combine: state.products.Combine,
+        Metal: state.products.Metal,
+        Titane: state.products.Titane,
 
         Bleu: state.products.Bleu,
         Vert: state.products.Vert,
@@ -47,26 +60,11 @@ function mapStateToProps(state) {
         Chrome: state.products.Chrome,
         Cuivre: state.products.Cuivre,
         Gun: state.products.Gun,
-        Mat: state.products.Mat,
+        Mate: state.products.Mate,
         Miel: state.products.Miel,
         Nude: state.products.Nude,
 
-        Pantos: state.products.Pantos,
-        Rectangle: state.products.Rectangle,
-        Carree: state.products.Carree,
-        Ronde: state.products.Ronde,
-        Papillon: state.products.Papillon,
-        Ovale: state.products.Ovale,
 
-        AnneEtValentin: state.products.AnneEtValentin,
-        Blake: state.products.Blake,
-        Dabrach: state.products.Dabrach,
-        Gaston: state.products.Gaston,
-        Lgr: state.products.Lgr,
-        Mykita: state.products.Mykita,
-        OliverPeoples: state.products.OliverPeoples,
-        Theo: state.products.Theo,
-        Ww: state.products.Ww,
 
         Xsmall: state.products.Xsmall,
         Small: state.products.Small,
@@ -180,13 +178,13 @@ class PageLunettes extends React.Component {
     // -------------------------------------------
 
     handleFliter() {
-        let { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
+        let { Classique, Glamour, Ludique, Minimaliste, Mode, Retro, Sport } = this.props;
         let { Optique, Solaire } = this.props;
-        let { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
+        let { Acetate, Bois, Combine, Metal, Titane } = this.props;
         let { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
-        let { Chrome, Cuivre, Gun, Mat, Miel, Nude } = this.props;
-        let { Pantos, Rectangle, Carree, Ronde, Papillon, Ovale } = this.props;
-        let { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
+        let { Chrome, Cuivre, Gun, Mate, Miel, Nude } = this.props;
+        let { Carree, Hexagonale, Ovale, Pantos, Papillon, Pilote, Rectangle, Ronde } = this.props;
+        let { AnneEtValentin, Theo, Mykita, OliverPeoples, CutlerGross, CarolineAbram } = this.props;
         let { Xsmall, Small, Medium, Large } = this.props;
 
 
@@ -196,7 +194,7 @@ class PageLunettes extends React.Component {
 
 
         //Filter the products if a categorie category is selected with the array retrieved above
-        if (Ludique || Classique || Mode || Minimaliste || Sport || Habille || Retro || Vintage || Glamour) {
+        if (Classique || Glamour || Ludique || Minimaliste || Mode || Retro || Sport) {
             products = products.filter(oneProduct => {
                 return selectedStyleOptions.some(oneCat => oneProduct.Style.includes(oneCat))
             })
@@ -208,25 +206,25 @@ class PageLunettes extends React.Component {
             })
         }
 
-        if (Acetate || Metal || Bois || Serpent || Cuir || Plastique) {
+        if (Acetate || Bois || Combine || Metal || Titane) {
             products = products.filter(oneProduct => {
                 return selectedMaterialOptions.some(oneCat => oneProduct.Materiau.includes(oneCat))
             })
         }
 
-        if (Chrome || Cuivre || Gun || Mat || Miel || Nude || Bleu || Vert || Jaune || Noir || Orange || Argentee || EcailleFoncee || Creme || Transparent || Marron || Rose || Rouge || Doree || EcailleClaire) {
+        if (Chrome || Cuivre || Gun || Mate || Miel || Nude || Bleu || Vert || Jaune || Noir || Orange || Argentee || EcailleFoncee || Creme || Transparent || Marron || Rose || Rouge || Doree || EcailleClaire) {
             products = products.filter(oneProduct => {
                 return selectedCouleurOptions.some(oneCat => oneProduct.Couleur.includes(oneCat))
             })
         }
 
-        if (Pantos || Rectangle || Carree || Ronde || Papillon || Ovale) {
+        if (Carree || Hexagonale || Ovale || Pantos || Papillon || Pilote || Rectangle || Ronde) {
             products = products.filter(oneProduct => {
                 return selectedFormeOptions.some(oneCat => oneProduct.Forme.includes(oneCat))
             })
         }
 
-        if (AnneEtValentin || Blake || Dabrach || Gaston || Lgr || Mykita || OliverPeoples || Theo || Ww) {
+        if (AnneEtValentin || Theo || Mykita || OliverPeoples || CutlerGross || CarolineAbram) {
             products = products.filter(oneProduct => {
                 return selectedMarqueOptions.some(oneCat => oneProduct.Marque.includes(oneCat))
             })
@@ -361,14 +359,16 @@ class PageLunettes extends React.Component {
 
         const { Section1Data } = this.props;
 
+        const { Classique, Glamour, Ludique, Minimaliste, Mode, Retro, Sport } = this.props;
         const { Optique, Solaire } = this.props;
-        const { Acetate, Metal, Bois, Serpent, Cuir, Plastique } = this.props;
-        const { Ludique, Classique, Mode, Minimaliste, Sport, Habille, Retro, Vintage, Glamour } = this.props;
+        const { Acetate, Bois, Combine, Metal, Titane } = this.props;
         const { Bleu, Vert, Jaune, Noir, Orange, Argentee, EcailleFoncee, Creme, Transparent, Marron, Rose, Rouge, Doree, EcailleClaire } = this.props;
-        const { Chrome, Cuivre, Gun, Mat, Miel, Nude } = this.props;
-        const { Pantos, Rectangle, Carree, Ronde, Papillon, Ovale } = this.props;
-        const { AnneEtValentin, Blake, Dabrach, Gaston, Lgr, Mykita, OliverPeoples, Theo, Ww } = this.props;
+        const { Chrome, Cuivre, Gun, Mate, Miel, Nude } = this.props;
+        const { Carree, Hexagonale, Ovale, Pantos, Papillon, Pilote, Rectangle, Ronde } = this.props;
+        const { AnneEtValentin, Theo, Mykita, OliverPeoples, CutlerGross, CarolineAbram } = this.props;
         const { Xsmall, Small, Medium, Large } = this.props;
+
+
         const { products } = this.state;
 
         const productList = products.map((oneProduct) => {
@@ -395,16 +395,6 @@ class PageLunettes extends React.Component {
                         </div>
 
                     </Link>
-                    {/* <div
-                        className="snipcart-add-item product__button snip-prod"
-                        data-item-id={oneProduct._id}
-                        data-item-name={oneProduct.Reference}
-                        data-item-price="2"
-                        data-item-url={`/lunettes-genre?type=${this.props.type}`}
-                        data-item-image={oneProduct.Photo[0].url}
-                    >
-                        <img style={{ width: "40px", height: "40px", marginTop: "20px" }} src="/static/images/shopping-cart.svg" alt="shopping cart" />
-                    </div> */}
                 </li>
             )
 
@@ -416,6 +406,8 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
+
+
         const Categorie = [
             { name: Optique, label: "Optique", shownlabel: "Lunettes de vue" },
             { name: Solaire, label: "Solaire", shownlabel: "Lunettes de soleil" },
@@ -465,16 +457,13 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
 
         const Styles = [
-            { name: Ludique, label: "Ludique", shownlabel: "Ludique" },
             { name: Classique, label: "Classique", shownlabel: "Classique" },
-            { name: Mode, label: "Mode", shownlabel: "Mode" },
-            { name: Minimaliste, label: "Minimaliste", shownlabel: "Minimaliste" },
-            { name: Sport, label: "Sport", shownlabel: "Sport" },
-            { name: Habille, label: "Habille", shownlabel: "Habillé" },
-            { name: Retro, label: "Retro", shownlabel: "Rétro" },
-            { name: Vintage, label: "Vintage", shownlabel: "Vintage" },
             { name: Glamour, label: "Glamour", shownlabel: "Glamour" },
-
+            { name: Ludique, label: "Ludique", shownlabel: "Ludique" },
+            { name: Minimaliste, label: "Minimaliste", shownlabel: "Minimaliste" },
+            { name: Mode, label: "Mode", shownlabel: "Mode" },
+            { name: Retro, label: "Retro", shownlabel: "Retro" },
+            { name: Sport, label: "Sport", shownlabel: "Sport" },
         ];
         const StylesItems = Styles.map((oneItem) => {
             return (
@@ -523,15 +512,12 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
 
         const Marques = [
-            { name: AnneEtValentin, label: "AnneEtValentin", shownlabel: "AnneEtValentin" },
-            { name: Blake, label: "Blake", shownlabel: "Blake" },
-            { name: Dabrach, label: "Dabrach", shownlabel: "Dabrach" },
-            { name: Gaston, label: "Gaston", shownlabel: "Gaston" },
-            { name: Lgr, label: "Lgr", shownlabel: "Lgr" },
-            { name: Mykita, label: "Mykita", shownlabel: "Mykita" },
-            { name: OliverPeoples, label: "OliverPeoples", shownlabel: "OliverPeoples" },
+            { name: AnneEtValentin, label: "AnneEtValentin", shownlabel: "Anne & Valentin" },
             { name: Theo, label: "Theo", shownlabel: "Theo" },
-            { name: Ww, label: "Ww", shownlabel: "Ww" },
+            { name: Mykita, label: "Mykita", shownlabel: "Mykita" },
+            { name: OliverPeoples, label: "OliverPeoples", shownlabel: "Oliver Peoples" },
+            { name: CutlerGross, label: "CutlerGross", shownlabel: "Cutler And Gross" },
+            { name: CarolineAbram, label: "CarolineAbram", shownlabel: "Caroline Abram" },
         ];
 
         const MarquesItems = Marques.map((oneItem) => {
@@ -579,12 +565,14 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
 
         const Forme = [
-            { name: Pantos, label: "Pantos", shownlabel: "Pantos" },
-            { name: Rectangle, label: "Rectangle", shownlabel: "Rectangle" },
             { name: Carree, label: "Carree", shownlabel: "Carrée" },
-            { name: Ronde, label: "Ronde", shownlabel: "Ronde" },
-            { name: Papillon, label: "Papillon", shownlabel: "Papillon" },
+            { name: Hexagonale, label: "Hexagonale", shownlabel: "Hexagonale" },
             { name: Ovale, label: "Ovale", shownlabel: "Ovale" },
+            { name: Pantos, label: "Pantos", shownlabel: "Pantos" },
+            { name: Papillon, label: "Papillon", shownlabel: "Papillon" },
+            { name: Pilote, label: "Pilote", shownlabel: "Pilote" },
+            { name: Rectangle, label: "Rectangle", shownlabel: "Rectangle" },
+            { name: Ronde, label: "Ronde", shownlabel: "Ronde" },
         ];
         const FormeItems = Forme.map((oneItem) => {
             return (
@@ -648,7 +636,7 @@ class PageLunettes extends React.Component {
             { name: Chrome, label: "Chrome", shownlabel: "Chrome" },
             { name: Cuivre, label: "Cuivre", shownlabel: "Cuivre" },
             { name: Gun, label: "Gun", shownlabel: "Gun" },
-            { name: Mat, label: "Mat", shownlabel: "Mat" },
+            { name: Mate, label: "Mate", shownlabel: "Mate" },
             { name: Miel, label: "Miel", shownlabel: "Miel" },
             { name: Nude, label: "Nude", shownlabel: "Nude" },
         ];
@@ -697,13 +685,13 @@ class PageLunettes extends React.Component {
         // ------------------------------------------------------------------------------------------------------------------
         // ------------------------------------------------------------------------------------------------------------------
 
+
         const Materials = [
             { name: Acetate, label: "Acetate", shownlabel: "Acétate" },
-            { name: Metal, label: "Metal", shownlabel: "Métal" },
             { name: Bois, label: "Bois", shownlabel: "Bois" },
-            { name: Serpent, label: "Serpent", shownlabel: "Peau de serpent" },
-            { name: Cuir, label: "Cuir", shownlabel: "Cuir" },
-            { name: Plastique, label: "Plastique", shownlabel: "Plastique" },
+            { name: Combine, label: "Combine", shownlabel: "Combiné" },
+            { name: Metal, label: "Metal", shownlabel: "Métal" },
+            { name: Titane, label: "Titane", shownlabel: "Titane" },
         ];
         const MaterialItems = Materials.map((oneItem) => {
             return (
@@ -877,7 +865,7 @@ class PageLunettes extends React.Component {
                             </div>
 
                             <div className="dropdown">
-                                <div className={this.state.openFilter === "openMaterial" ? "active-filter-item " : "filter-item"}   >
+                                <div className={this.state.openFilter === "openMaterial" ? "active-filter-item active-filter-last-item" : "filter-item filter-last-item"}   >
                                     <p id="openMaterial" onClick={this.openType} >Matériau</p>
                                     {this.state.openFilter === "openMaterial" ?
                                         <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openMaterial" onClick={this.openType} /> :
@@ -886,14 +874,14 @@ class PageLunettes extends React.Component {
                             </div>
 
 
-                            <div className="dropdown">
+                            {/* <div className="dropdown">
                                 <div className={this.state.openFilter === "openTaille" ? "active-filter-item  active-filter-last-item " : "filter-item  filter-last-item"}   >
                                     <p id="openTaille" onClick={this.openType} >Taille</p>
                                     {this.state.openFilter === "openTaille" ?
                                         <img src="/static/images/triangle.svg" alt="filter jaune arrow" id="openTaille" onClick={this.openType} /> :
                                         <img src="/static/images/filter-arrow.svg" alt="filter arrow" id="openTaille" onClick={this.openType} />}
                                 </div>
-                            </div>
+                            </div> */}
 
                         </div>
 

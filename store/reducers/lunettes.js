@@ -56,6 +56,12 @@ const initialState = {
   Rouge: false,
   Doree: false,
   EcailleClaire: false,
+  Chrome: false,
+  Cuivre: false,
+  Gun: false,
+  Mate: false,
+  Miel: false,
+  Nude: false,
 
   Pantos: false,
   Rectangle: false,

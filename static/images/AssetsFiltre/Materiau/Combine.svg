@@ -1,0 +1,15 @@
+<svg width="42" height="30" viewBox="0 0 42 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.52441 28.9234H36.4262C38.925 28.9234 40.9507 26.2545 40.9507 22.9622C40.9508 19.6699 39.5 17 38 17M5.5 17H14" stroke="black" stroke-width="0.9"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M5.52456 28.9226C8.0234 28.9226 10.0491 26.2537 10.0491 22.9613C10.0491 19.669 8.0234 17 5.52456 17C3.02571 17 1 19.669 1 22.9613C1 26.2537 3.02571 28.9226 5.52456 28.9226Z" stroke="black" stroke-width="0.9"/>
+<path d="M5.52449 25.6298C6.43413 25.6298 7.17154 24.4349 7.17154 22.9609C7.17154 21.4869 6.43413 20.292 5.52449 20.292C4.61485 20.292 3.87744 21.4869 3.87744 22.9609C3.87744 24.4349 4.61485 25.6298 5.52449 25.6298Z" stroke="black" stroke-width="0.9"/>
+<rect x="14" y="3" width="22" height="22" stroke="black" stroke-width="0.9"/>
+<path d="M36 25L38 23V1H16L14 3" stroke="black" stroke-width="0.9"/>
+<path d="M22 3L14 11" stroke="black"/>
+<path d="M18 3L14 7" stroke="black"/>
+<path d="M32 3L14 21" stroke="black"/>
+<path d="M38 1L36 3" stroke="black"/>
+<path d="M9.5 20H12.5" stroke="black"/>
+<path d="M11.5 29C13.5 29 14.5 27 17 27C19 27 19.8333 27 20 27" stroke="black"/>
+<path d="M9.5 25.5H12.5" stroke="black"/>
+<path d="M28.5 27H39.5" stroke="black"/>
+</svg>
