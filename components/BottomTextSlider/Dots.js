@@ -41,7 +41,7 @@ const TextNextDot = styled.div`
   cursor: pointer;
   stroke: black;
   @media (max-width: 768px){
-  bottom: 530px;
+  bottom: 600px;
   right: 5%;
 }
 `
@@ -52,7 +52,7 @@ const TextPreviousDot = styled.div`
   stroke: red;
   cursor: pointer;
   @media (max-width: 768px){
-  bottom: 530px;
+  bottom: 600px;
   left: 5%;
 }
   `
@@ -69,7 +69,7 @@ display: flex;
 justify-content: space-between;
 @media (max-width: 768px){
 width: 90%;
-bottom: 500px;
+bottom: 470px;
 }
 /* @media (max-width: 414px){
 bottom: 52%;
