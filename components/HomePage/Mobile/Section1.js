@@ -130,12 +130,12 @@ class HeroSection extends Component {
                             alt={HeroSectionData.primary.central_parallax_image.alt} />
                         {/* </Plx> */}
                         <Plx className='Lefttree' parallaxData={parallaxLeftTree}>
-                            <LeftTree src='/static/images/HomePage/Mobile/Homepage_herosection_img_leftplant_mobile.png'
-                                alt={HeroSectionData.primary.left_side_parallax_image.alt} />
+                            <LeftTree src={HeroSectionData.primary.left_side_parallax_image_mobile.url}
+                                alt={HeroSectionData.primary.left_side_parallax_image_mobile.alt} />
                         </Plx>
                         <Plx className='Righttree' parallaxData={parallaxRightTree}>
-                            <RightTree src='/static/images/HomePage/Mobile/Homepage_herosection_img_rightplant_mobile.png'
-                                alt={HeroSectionData.primary.right_side_parallax_image.alt} />
+                            <RightTree src={HeroSectionData.primary.right_side_parallax_image_mobile.url}
+                                alt={HeroSectionData.primary.right_side_parallax_image_mobile.alt} />
                         </Plx>
                     </Topblock>
 
