@@ -17,7 +17,6 @@ class SlideDrawer extends React.Component {
   toggleDropdown(e) {
     e.preventDefault();
     const openDropdown = e.target.id;
-    console.log("opendropdown:", e.target)
     if (this.state.openDropdown !== openDropdown) {
       this.setState({ openDropdown });
     }

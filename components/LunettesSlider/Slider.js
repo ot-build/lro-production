@@ -30,7 +30,6 @@ export default class Slider extends Component {
   }
 
   goToNext = () => {
-    console.log("document.querySelector('.lunettes-slide').clientWidth :", document.querySelector('.lunettes-slide').clientWidth)
     if (this.state.currentIndex === this.state.content.length - 1) {
       return this.setState({
         currentIndex: 0,

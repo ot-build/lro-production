@@ -156,13 +156,13 @@ class Layout extends Component {
               </List>
               <List>
                 <ListTitle>Légal</ListTitle>
-                <Link href="#0">
+                {/* <Link href="/cgu">
                   <ListeElement>CGU</ListeElement>
-                </Link>
-                <Link href="#0">
+                </Link> */}
+                <Link href="/politique-de-confidentialite">
                   <ListeElement>Confidentialité</ListeElement>
                 </Link>
-                <Link href="#0">
+                <Link href="/cookies">
                   <ListeElement>Cookies</ListeElement>
                 </Link>
               </List>
@@ -171,8 +171,12 @@ class Layout extends Component {
           <FooterBottom>
             <BottomText>© 2020 La Rochelle Optique • Tous droits réservés</BottomText>
             <BottomLogos>
-              <img src="/static/images/Footer/Homepage_footersection_icon_facebook.png" alt="facebook logo" />
-              <img src="/static/images/Footer/Homepage_footersection_icon_instagram.png" alt="instagram logo" />
+              <a target='_blank' href="https://www.facebook.com/Larochelleoptique/">
+                <img src="/static/images/Footer/Homepage_footersection_icon_facebook.png" alt="facebook logo" />
+              </a>
+              <a target='_blank' href="https://instagram.com/larochelleoptique?igshid=1pb9rz4jrduwg">
+                <img src="/static/images/Footer/Homepage_footersection_icon_instagram.png" alt="instagram logo" />
+              </a>
               {/* <img src="/static/images/Footer/Homepage_footersection_icon_twitter.png" alt="twitter logo" /> */}
             </BottomLogos>
           </FooterBottom>
