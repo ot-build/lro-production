@@ -29,9 +29,9 @@ router.get("/update-sitemap", (req, res, next) => {
                         loc:
                         {
                             _text:
-                                `https://la-rochelle-optique-production.herokuapp.com/lunettes-details?product_id=${el._id}`
+                                `https://larochelle-optique.com/lunettes-details?product_id=${el._id}`
                         },
-                        lastmod: { _text: '2019-11-04' }
+                        lastmod: { _text: '2019-07-21' }
                     })
             })
 

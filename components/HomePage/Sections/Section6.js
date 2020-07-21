@@ -98,6 +98,18 @@ class Section6 extends Component {
                             </AnimationSliderContainer>
                         </ImageContainer>
 
+                        <ImageContainer
+                            onMouseEnter={() => this.setState({ shineAll: false, shineYou8: true })}
+                            onMouseLeave={() => this.setState({ shineAll: true, shineYou8: false })}
+                            style={{ marginLeft: this.state.shineYou7 ? "-6.5%" : "-5%", zIndex: this.state.shineYou8 ? "2" : "1", transition: "0.5s ease margin-left" }}
+                        >
+                            <AnimationSliderContainer
+                                onMouseEnter={() => this.setState({ shineAll: false, shineYou8: true })}
+                                shineAll={this.state.shineAll} shineYou={this.state.shineYou8} >
+                                <AnimationSlider shineYou={this.state.shineYou8} data={data.items[7]} />
+                            </AnimationSliderContainer>
+                        </ImageContainer>
+
 
                         <ImageContainer
                             onMouseEnter={() => this.setState({ shineAll: false, shineYou7: true })}
@@ -183,7 +195,7 @@ margin-top: -5%;
 `
 
 const ImageContainer = styled.div`
-width: calc(100vw / 5.2);
+width: calc(100vw / 5.9);
 display: flex;
 flex-direction: column;
 justify-content: flex-end;

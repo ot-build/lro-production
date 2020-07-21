@@ -174,7 +174,6 @@ export default Section4;
 const Section = styled.div`
 width: 100vw;
 height: 1400px;
-/* background-color: #f2f2ed; */
 position: relative;
 overflow: visible;
 z-index: 0;
