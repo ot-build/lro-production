@@ -1,9 +1,5 @@
-// var Airtable = require('airtable');
-// var base = new Airtable({apiKey: 'keyg8mkrsvsi8PlAm'}).base('appccYjsL8mO03dxE');
 const express = require('express');
 const router = express.Router();
-
-//up to date now
 
 
 const Verres = require("../models/verres-model.js");
@@ -25,7 +21,6 @@ base('Page verres & traitements Essilor (card)').select({
 
   records.forEach(function (record) {
 
-
     const Nom = record.get('Name');
     const Categorie = record.get('Catégorie');
     const ImageLogo = record.get('Image logo card');
@@ -34,14 +29,10 @@ base('Page verres & traitements Essilor (card)').select({
     const HeadLineVerreCard = record.get('Headline');
     const TextVerreCard = record.get('Text description');
 
-
-
     // Verres.create({ Nom ,Categorie ,ImageLogo ,GammeVerre ,MarqueVerre ,HeadLineVerreCard ,TextVerreCard  })
     // .then(console.log("created element in the database")
     // )
     // .catch(err => next(err));
-
-
 
   });
 

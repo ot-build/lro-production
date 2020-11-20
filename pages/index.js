@@ -102,7 +102,6 @@ class Index extends React.Component {
                 <div ref={this.homeRef} style={{
                     width: "100vw",
                     height: this.state.AnimationDone ? "0" : count === 0 ? "100vh" : "0",
-                    // backgroundImage: `url('/static/images/Beige_background-min.png')`,
                     backgroundColor: "#f2f2ed",
                     position: "fixed",
                     top: "0",
