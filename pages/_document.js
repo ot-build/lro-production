@@ -46,8 +46,7 @@ export default class MyDocument extends Document {
       <html lang="fr">
         <Head>
           <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
-
-          <meta name="google-site-verification" content="P8rqvN29psSSZfO-zSsdo0-RVorGa0O2FVRcZxvrW0Y" />
+          <meta name="google-site-verification" content="bXxTnnndaXFoFtA5jBWVIUPQlS2Dn7ABsLpQXlZ0zbM" />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="application-name" content="La Rochelle Optique" />
@@ -70,7 +69,6 @@ export default class MyDocument extends Document {
             <a href="#" className="snipcart-checkout cart-logo"><img src="/static/images/shopping-cart.svg" alt="shopping cart" /></a>
             <span className="snipcart-total-items total-items"></span>
           </div> */}
-          <title>La Rochelle Optique</title>
 
           <Main />
           <NextScript />

@@ -16,14 +16,14 @@ const handle = nextApp.getRequestHandler() //part of next config
 
 const sitemap = require('nextjs-sitemap-generator');
 
-var sslRedirect = require('heroku-ssl-redirect');
+// var sslRedirect = require('heroku-ssl-redirect');
 
-sitemap({
-    baseUrl: 'https://la-rochelle-optique-production.herokuapp.com',
-    ignoredPaths: ['admin'],
-    pagesDirectory: "/home/zamama/code/projects/NEXT/la-rochelle-optique/pages",
-    targetDirectory: 'static/'
-});
+// sitemap({
+//     baseUrl: 'https://www.larochelle-optique.com',
+//     ignoredPaths: ['admin'],
+//     pagesDirectory: "/home/zamama/code/projects/NEXT/la-rochelle-optique/pages",
+//     targetDirectory: 'static/'
+// });
 
 nextApp.prepare().then(() => {
     // express code here
@@ -42,7 +42,7 @@ nextApp.prepare().then(() => {
         //allow other domains/origins to send cookies
         credentials: true,
         // this is the domain we want cookies from (our React App)
-        origin: ["http://localhost:3000", "http://la-rochelle-optique.herokuapp.com"]
+        origin: ["http://localhost:3000", "https://www.larochelle-optique.com"]
     }));
 
     mongoose
@@ -59,7 +59,7 @@ nextApp.prepare().then(() => {
     app.use('/api', require('./routes/verres-db'));
     app.use('/api', require('./routes/marques-db'));
     app.use('/api', require('./routes/lunettes-outlet-db'));
-    app.use('/api', require('./routes/sitemap'));
+    // app.use('/api', require('./routes/sitemap'));
     app.use('/api', require('./routes/send-email'));
 
     app.use(express.static('static'));
