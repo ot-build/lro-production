@@ -14,10 +14,10 @@ const nextApp = next({ dev })
 
 const handle = nextApp.getRequestHandler() //part of next config
 
-const sitemap = require('nextjs-sitemap-generator');
 
-// var sslRedirect = require('heroku-ssl-redirect');
+var sslRedirect = require('heroku-ssl-redirect');
 
+// const sitemap = require('nextjs-sitemap-generator');
 // sitemap({
 //     baseUrl: 'https://www.larochelle-optique.com',
 //     ignoredPaths: ['admin'],

@@ -45,8 +45,8 @@ export default class MyDocument extends Document {
     return (
       <html lang="fr">
         <Head>
-          <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
           <meta name="google-site-verification" content="bXxTnnndaXFoFtA5jBWVIUPQlS2Dn7ABsLpQXlZ0zbM" />
+          <link rel="shortcut icon" href="/static/favicon.ico?v=2" />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="application-name" content="La Rochelle Optique" />
