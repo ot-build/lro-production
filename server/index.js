@@ -25,6 +25,7 @@ var sslRedirect = require('heroku-ssl-redirect');
 //     targetDirectory: 'static/'
 // });
 
+
 nextApp.prepare().then(() => {
     // express code here
     const app = express()
