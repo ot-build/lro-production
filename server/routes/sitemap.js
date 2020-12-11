@@ -6,6 +6,13 @@ const Montures = require("../models/montures-model.js");
 const convert = require('xml-js');
 const options = { compact: true, ignoreComment: true, spaces: 4 };
 
+var today = new Date();
+var dd = String(today.getDate()).padStart(2, '0');
+var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+var yyyy = today.getFullYear();
+
+today = yyyy + '-' + mm + '-' + dd;
+
 
 router.get("/update-sitemap", (req, res, next) => {
     const saveNewSitemap = (xmltext) => {
@@ -29,9 +36,9 @@ router.get("/update-sitemap", (req, res, next) => {
                         loc:
                         {
                             _text:
-                                `https://larochelle-optique.com/lunettes-details?product_id=${el._id}`
+                                `https://www.larochelle-optique.com/lunettes-details?product_id=${el._id}`
                         },
-                        lastmod: { _text: '2019-07-21' }
+                        lastmod: { _text: today }
                     })
             })
 

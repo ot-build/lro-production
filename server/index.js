@@ -14,7 +14,6 @@ const nextApp = next({ dev })
 
 const handle = nextApp.getRequestHandler() //part of next config
 
-
 var sslRedirect = require('heroku-ssl-redirect');
 
 // const sitemap = require('nextjs-sitemap-generator');
@@ -24,7 +23,6 @@ var sslRedirect = require('heroku-ssl-redirect');
 //     pagesDirectory: "/home/zamama/code/projects/NEXT/la-rochelle-optique/pages",
 //     targetDirectory: 'static/'
 // });
-
 
 nextApp.prepare().then(() => {
     // express code here
@@ -60,8 +58,8 @@ nextApp.prepare().then(() => {
     app.use('/api', require('./routes/verres-db'));
     app.use('/api', require('./routes/marques-db'));
     app.use('/api', require('./routes/lunettes-outlet-db'));
-    // app.use('/api', require('./routes/sitemap'));
     app.use('/api', require('./routes/send-email'));
+    // app.use('/api', require('./routes/sitemap'));
 
     app.use(express.static('static'));
 
