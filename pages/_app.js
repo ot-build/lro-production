@@ -45,7 +45,6 @@ export default withRedux(initStore, {
 				(window, document, 'script', '//loader.wisepops.com/get-loader.js?v=1&site=dWjoqCwGuo', 'wisepops');
 		}
 
-
 		render() {
 			const { Component, pageProps, store, router } = this.props
 			return (
