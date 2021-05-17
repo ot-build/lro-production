@@ -3547,9 +3547,9 @@ function (_Component) {
       };
       var Mobiledata = {
         items: [{
-          item_image: '/static/images/Equipe/Mobile/slide01-erwan.png'
+          item_image: '/static/images/Equipe/Mobile/slide01-elodie.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide02-elodi.png'
+          item_image: '/static/images/Equipe/Mobile/slide02-erwan.png'
         }, {
           item_image: '/static/images/Equipe/Mobile/slide03-davy.png'
         }, {

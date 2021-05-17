@@ -1261,7 +1261,7 @@ var cors = __webpack_require__(/*! cors */ "cors");
 function fetchProducts(kind) {
   return function (dispatch) {
     dispatch(fetchProductsBegin());
-    return fetch("".concat("http://localhost:3000/api", "/lunettes"), {
+    return fetch("".concat("https://www.larochelle-optique.com/api", "/lunettes"), {
       mode: 'cors'
     }).then(handleErrors).then(function (res) {
       return res.json();
@@ -1283,7 +1283,7 @@ function fetchProducts(kind) {
 function fetchProductsOutlet(kind) {
   return function (dispatch) {
     dispatch(fetchProductsBegin());
-    return fetch("".concat("http://localhost:3000/api", "/lunettes-outlet"), {
+    return fetch("".concat("https://www.larochelle-optique.com/api", "/lunettes-outlet"), {
       mode: 'cors'
     }).then(handleErrors).then(function (res) {
       return res.json();
@@ -1388,7 +1388,7 @@ __webpack_require__.r(__webpack_exports__);
 function fetchMarques() {
   return function (dispatch) {
     dispatch(fetchMarquesBegin());
-    return fetch("".concat("http://localhost:3000/api", "/marques")).then(handleErrors).then(function (res) {
+    return fetch("".concat("https://www.larochelle-optique.com/api", "/marques")).then(handleErrors).then(function (res) {
       return res.json();
     }).then(function (result) {
       var marques = result.sort(function (a, b) {
@@ -1471,7 +1471,7 @@ __webpack_require__.r(__webpack_exports__);
 function fetchVerres() {
   return function (dispatch) {
     dispatch(fetchVerresBegin());
-    return fetch("".concat("http://localhost:3000/api", "/verres")).then(handleErrors).then(function (res) {
+    return fetch("".concat("https://www.larochelle-optique.com/api", "/verres")).then(handleErrors).then(function (res) {
       return res.json();
     }).then(function (verres) {
       dispatch(fetchVerresSuccess(verres));
