@@ -1,0 +1,129 @@
+import React, { Component } from 'react';
+import Slide from './Slide'
+import Dots from './Dots';
+import styled from "styled-components"
+
+export default class Slider extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      displayMobile: false,
+      content: [],
+      translateValue: 0,
+      currentIndex: 0,
+      doc: []
+    }
+  }
+
+  goToPrevious = () => {
+    if (this.state.currentIndex === 0)
+      return;
+
+    this.setState(prevState => ({
+      currentIndex: prevState.currentIndex - 1,
+      translateValue: prevState.translateValue + this.slideWidth()
+    }))
+  }
+
+  goToNext = () => {
+    if (this.state.currentIndex === this.state.content.length - 1) {
+      return this.setState({
+        currentIndex: 0,
+        translateValue: 0
+      })
+    }
+
+    // This will not run if we met the if condition above
+    this.setState(prevState => ({
+      currentIndex: prevState.currentIndex + 1,
+      translateValue: prevState.translateValue - this.slideWidth()
+    }));
+  }
+
+
+  slideWidth = () => {
+    return document.querySelector('.equipe-slide').clientWidth
+  }
+  resize() {
+    this.setState({ displayMobile: window.innerWidth <= 760 });
+  }
+
+
+
+  componentDidMount() {
+    window.addEventListener("resize", this.resize.bind(this));
+    this.resize();
+    const content = this.props.data.items.map(el => {
+      return (
+        {
+          image: el.item_image,
+          // image_mobile: el.item_image_mobile.url,
+          // title: el.item_title[0].text,
+          // description: el.item_description[0].text,
+        }
+      )
+    })
+
+
+    this.setState({ content });
+  }
+
+
+  render() {
+    return (
+      <TextSlider>
+        <React.Fragment>
+          <TextSliderWrapper
+            style={{
+              transform: `translateX(${this.state.translateValue}px)`,
+              transition: 'transform ease-out 0.4s'
+            }}>
+            {
+              this.state.content.map((oneContent, i) => (
+                <Slide key={i} content={oneContent}
+                  displayMobile={this.state.displayMobile}
+                />
+              ))
+            }
+          </TextSliderWrapper>
+          <div className="text-dots-container" >
+            <Dots goToNext={this.goToNext}
+              goToPrevious={this.goToPrevious}
+              currentIndex={this.state.currentIndex}
+              elements={this.state.content}
+              length={this.state.content.length} />
+          </div>
+          <style>
+            {
+              `            
+            .equipe-slide {
+              position: relative;
+              display: inline-block;
+              width: 100%;
+              position: relative;
+              margin-bottom: -5px;
+            }                                                                                                                                                                                      
+          `
+            }
+          </style>
+        </React.Fragment>
+      </TextSlider>
+    );
+  }
+}
+
+const TextSlider = styled.div`
+  position: relative;
+  width: 100vw;
+  margin: 0 auto;                                    
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+`
+const TextSliderWrapper = styled.div`
+  position: relative;
+  height: 100%;
+  width: 100%;
+`

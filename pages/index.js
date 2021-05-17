@@ -12,6 +12,7 @@ import Section3 from "Components/BottomTextSlider/Slider"
 import Section4 from "Components/HomePage/Sections/Section4"
 import Section5 from "Components/TextSlider/Slider"
 import Section6 from "Components/HomePage/Sections/Section6"
+import Section6bis from "Components/HomePage/Sections/Section6bis"
 import Section7 from "Components/HomePage/Sections/Section7"
 
 import MobileSection1 from "Components/HomePage/Mobile/Section1"
@@ -142,11 +143,13 @@ class Index extends React.Component {
 
                     <Section5 data={Section5Data} />
 
+                    <Section6bis />
+                    {/* 
                     {displayMobile ?
                         <MobileSection6 data={Section6Data} />
                         :
                         <Section6 data={Section6Data} />
-                    }
+                    } */}
                     <Section7 data={Section7Data} />
                 </Layout>
             </React.Fragment>
