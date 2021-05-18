@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 6);
+/******/ 	return __webpack_require__(__webpack_require__.s = 7);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -762,7 +762,7 @@ module.exports = require("next/router");
 
 /***/ }),
 
-/***/ 6:
+/***/ 7:
 /***/ (function(module, exports, __webpack_require__) {
 
 module.exports = __webpack_require__("RNiq");
@@ -4454,7 +4454,7 @@ var MobileSlider_TextSliderWrapper = external_styled_components_default.a.div(Mo
 
 
 function Section6bis_templateObject5() {
-  var data = Object(taggedTemplateLiteral["a" /* default */])(["\nmargin: 0;\nfont-family: GTSectraDisplayTrial-Super;\nfont-size: 100px;\nfont-weight: normal;\nfont-style: normal;\nfont-stretch: normal;\nline-height: 0.57;\nletter-spacing: normal;\ncolor: var(--pastel-red);\ntext-align: center;\npadding-bottom: 20px;\nborder-bottom: 40px solid;\nborder-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;\n@media (max-width: 768px){\n    line-height: 1.2;\n}\n"]);
+  var data = Object(taggedTemplateLiteral["a" /* default */])(["\nmargin: 0;\nfont-family: GTSectraDisplayTrial-Super;\nfont-size: 100px;\nfont-weight: normal;\nfont-style: normal;\nfont-stretch: normal;\nline-height: 0.57;\nletter-spacing: normal;\ncolor: var(--pastel-red);\ntext-align: center;\npadding-bottom: 20px;\n/* border-bottom: 40px solid; */\n/* border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40; */\n@media (max-width: 768px){\n    line-height: 1.2;\n}\n"]);
 
   Section6bis_templateObject5 = function _templateObject5() {
     return data;

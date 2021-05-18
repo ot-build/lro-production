@@ -141,8 +141,8 @@ letter-spacing: normal;
 color: var(--pastel-red);
 text-align: center;
 padding-bottom: 20px;
-border-bottom: 40px solid;
-border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40;
+/* border-bottom: 40px solid; */
+/* border-image: url('/static/images/HomePage/Section1/Homepage_herosection_icon_wordline.svg') 40; */
 @media (max-width: 768px){
     line-height: 1.2;
 }
