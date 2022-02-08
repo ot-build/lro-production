@@ -70,5 +70,6 @@
     "babel": "^6.23.0",
     "babel-plugin-module-alias": "^1.6.0",
     "nodemon": "^1.12.1"
-  }
+  },
+   "engines" : { "node" : ">=14" } 
 }
