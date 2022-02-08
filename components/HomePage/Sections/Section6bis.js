@@ -27,16 +27,16 @@ class Section6 extends Component {
         const data = {
             items: [
                 {
-                    item_image: '/static/images/Equipe/slide01.png',
-                    item_image_mobile: '/static/images/Equipe/Mobile/slide01.png'
+                    item_image: '/static/images/Homepage_equipe_slider_img_slide01.png',
                 },
                 {
-                    item_image: '/static/images/Equipe/slide02.png',
-                    item_image_mobile: '/static/images/Equipe/Mobile/slide02.png'
+                    item_image: '/static/images/Homepage_equipe_slider_img_slide02.png',
                 },
                 {
-                    item_image: '/static/images/Equipe/slide03.png',
-                    item_image_mobile: '/static/images/Equipe/Mobile/slide03.png'
+                    item_image: '/static/images/Homepage_equipe_slider_img_slide03.png',
+                },
+                {
+                    item_image: '/static/images/Homepage_equipe_slider_img_slide04.png',
                 },
             ]
         }
@@ -57,10 +57,7 @@ class Section6 extends Component {
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide05-segolene.png',
-                },
-                {
-                    item_image: '/static/images/Equipe/Mobile/slide06-philippe.png',
-                },
+                },                
                 {
                     item_image: '/static/images/Equipe/Mobile/slide07-emma.png',
                 },
@@ -69,6 +66,12 @@ class Section6 extends Component {
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide09-claire.png',
+                },
+                {
+                    item_image: '/static/images/Equipe/Mobile/slide10-katia.png',
+                },
+                {
+                    item_image: '/static/images/Equipe/Mobile/slide11-pauline.png',
                 }
             ]
         }

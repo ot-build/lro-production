@@ -4545,14 +4545,13 @@ function (_Component) {
       var displayMobile = this.state.displayMobile;
       var data = {
         items: [{
-          item_image: '/static/images/Equipe/slide01.png',
-          item_image_mobile: '/static/images/Equipe/Mobile/slide01.png'
+          item_image: '/static/images/Homepage_equipe_slider_img_slide01.png'
         }, {
-          item_image: '/static/images/Equipe/slide02.png',
-          item_image_mobile: '/static/images/Equipe/Mobile/slide02.png'
+          item_image: '/static/images/Homepage_equipe_slider_img_slide02.png'
         }, {
-          item_image: '/static/images/Equipe/slide03.png',
-          item_image_mobile: '/static/images/Equipe/Mobile/slide03.png'
+          item_image: '/static/images/Homepage_equipe_slider_img_slide03.png'
+        }, {
+          item_image: '/static/images/Homepage_equipe_slider_img_slide04.png'
         }]
       };
       var Mobiledata = {
@@ -4567,13 +4566,15 @@ function (_Component) {
         }, {
           item_image: '/static/images/Equipe/Mobile/slide05-segolene.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide06-philippe.png'
-        }, {
           item_image: '/static/images/Equipe/Mobile/slide07-emma.png'
         }, {
           item_image: '/static/images/Equipe/Mobile/slide08-alexandre.png'
         }, {
           item_image: '/static/images/Equipe/Mobile/slide09-claire.png'
+        }, {
+          item_image: '/static/images/Equipe/Mobile/slide10-katia.png'
+        }, {
+          item_image: '/static/images/Equipe/Mobile/slide11-pauline.png'
         }]
       };
       return external_react_default.a.createElement(Section6bis_Section, null, external_react_default.a.createElement(Section6bis_Wrapper, null, external_react_default.a.createElement(Section6bis_TitleContainer, null, external_react_default.a.createElement(Section6bis_Subtitle, null, "Une \xC9quipe de"), external_react_default.a.createElement(Section6bis_UnderlinedTitle, null, "CHOC")), displayMobile ? external_react_default.a.createElement(MobileSlider_Slider, {

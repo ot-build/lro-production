@@ -2,7 +2,6 @@
 // var base = new Airtable({apiKey: 'keyg8mkrsvsi8PlAm'}).base('appccYjsL8mO03dxE');
 const express = require('express');
 const router = express.Router();
-
 const Montures = require("../models/montures-model.js");
 
 var Airtable = require('airtable');
@@ -14,8 +13,8 @@ var base = Airtable.base('appzRiVjWIYGdc2bz');
 
 base('Page montures Détail').select({
   // Selecting the first 3 records in Grid view:
-  maxRecords: 300,
-  view: "Grid view"
+  maxRecords: 400,
+  view: "All"
 }).eachPage(function page(records, fetchNextPage) {
   // This function (`page`) will get called for each page of records.
 
@@ -36,13 +35,10 @@ base('Page montures Détail').select({
     const Marque = record.get('Marque');
     const NumeroMarque = record.get('Numéro marque');
 
-
     // Montures.create({ AutreCouleur, PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
     //   .then(console.log("created element in the database")
     //   )
     //   .catch(err => next(err));
-
-    
 
   });
 
@@ -56,7 +52,6 @@ base('Page montures Détail').select({
   if (err) { console.error(err); return; }
 });
 
-
 router.get("/lunettes", (req, res, next) => {
   Montures.find()
     .then(response => {
@@ -64,7 +59,6 @@ router.get("/lunettes", (req, res, next) => {
     })
     .catch(err => next(err))
 });
-
 
 router.get("/lunettes/:id", (req, res, next) => {
   let { id } = req.params;
