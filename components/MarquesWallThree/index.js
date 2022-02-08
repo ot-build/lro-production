@@ -30,6 +30,8 @@ class Section4 extends Component {
             Cadre5: false,
             Cadre6: false,
             Cadre7: false,
+            Cadre8: false,
+            Cadre9: false,
         };
     }
 
@@ -60,6 +62,18 @@ class Section4 extends Component {
                                 }} >
                                     <CadreImage rotate={this.props.rotate} src={items[13].ImageMarqueThumbnail[0].url}
                                         alt={items[13].ImageMarqueThumbnail[0].alt} />
+                                </CadreItem>
+                            </InView>
+                            <InView id="Cadre8" threshold="0.5"
+                                onChange={(inView, entry) => this.handleCadre(inView, entry)}
+                            >
+                                <CadreItem style={{
+                                    opacity: this.state.Cadre8 ? "1" : "0",
+                                    transform: this.state.Cadre8 ? 'translateY(-50px)' : 'translateY(0px)',
+                                    transition: "all 1s ease"
+                                }} >
+                                    <CadreImage rotate={this.props.rotate} src={items[20].ImageMarqueThumbnail[0].url}
+                                        alt={items[20].ImageMarqueThumbnail[0].alt} />
                                 </CadreItem>
                             </InView>
                         </WallColumn1>
@@ -122,6 +136,18 @@ class Section4 extends Component {
 
                                 </CadreItem>
                             </InView>
+                            <InView id="Cadre9" threshold="0.5"
+                                onChange={(inView, entry) => this.handleCadre(inView, entry)}
+                            >
+                                <CadreItem style={{
+                                    opacity: this.state.Cadre9 ? "1" : "0",
+                                    transform: this.state.Cadre9 ? 'translateY(-50px)' : 'translateY(0px)',
+                                    transition: "all 1s ease"
+                                }} >
+                                    <CadreImage rotate={this.props.rotate} src={items[21].ImageMarqueThumbnail[0].url}
+                                        alt={items[21].ImageMarqueThumbnail[0].alt} />
+                                </CadreItem>
+                            </InView>
                         </WallColumn3>
                         <WallColumn4>
                             <InView id="Cadre6" threshold="0.5"
@@ -173,8 +199,7 @@ export default Section4;
 
 const Section = styled.div`
 width: 100vw;
-height: 1400px;
-/* background-color: #f2f2ed; */
+height: 1800px;
 position: relative;
 overflow: visible;
 z-index: 0;
@@ -205,7 +230,6 @@ color: var(--dark-grey);
 transform: ${props => props.rotate ? 'rotateY(180deg)' : ""};
 `
 
-
 const WallContainer = styled.div`
 display: flex;
 justify-content: space-evenly;
@@ -214,6 +238,7 @@ const WallColumn1 = styled.div`
 display: flex;
 flex-direction: column;
 justify-content: center;
+margin-top: -10%;
 `
 const WallColumn2 = styled.div`
 display: flex;
@@ -224,7 +249,7 @@ const WallColumn3 = styled.div`
 display: flex;
 flex-direction: column;
 justify-content: center;
-margin-top: -30%;
+margin-top: 0;
 `
 const WallColumn4 = styled.div`
 display: flex;

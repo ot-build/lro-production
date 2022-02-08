@@ -67131,7 +67131,7 @@ var homeAnimationCount = function homeAnimationCount(count) {
 
 /***/ }),
 
-/***/ 1:
+/***/ 0:
 /*!*******************************************************************************************************************************************************************!*\
   !*** multi next-client-pages-loader?page=%2F&absolutePagePath=%2Fhome%2Fzamama%2Fcode%2F01-Projects%2F01-NextJsWebsites%2Fla-rochelle-optique%2Fpages%2Findex.js ***!
   \*******************************************************************************************************************************************************************/
@@ -67154,5 +67154,5 @@ module.exports = dll_1aef2d0bbc0d334d831c;
 
 /***/ })
 
-},[[1,"static/runtime/webpack.js"]]]);
+},[[0,"static/runtime/webpack.js"]]]);
 //# sourceMappingURL=index.js.map

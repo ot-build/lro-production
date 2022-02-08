@@ -3104,7 +3104,7 @@ function MarquesWallThree_templateObject8() {
 }
 
 function MarquesWallThree_templateObject7() {
-  var data = Object(taggedTemplateLiteral["a" /* default */])(["\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nmargin-top: -30%;\n"]);
+  var data = Object(taggedTemplateLiteral["a" /* default */])(["\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nmargin-top: 0;\n"]);
 
   MarquesWallThree_templateObject7 = function _templateObject7() {
     return data;
@@ -3124,7 +3124,7 @@ function MarquesWallThree_templateObject6() {
 }
 
 function MarquesWallThree_templateObject5() {
-  var data = Object(taggedTemplateLiteral["a" /* default */])(["\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\n"]);
+  var data = Object(taggedTemplateLiteral["a" /* default */])(["\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nmargin-top: -10%;\n"]);
 
   MarquesWallThree_templateObject5 = function _templateObject5() {
     return data;
@@ -3164,7 +3164,7 @@ function MarquesWallThree_templateObject2() {
 }
 
 function MarquesWallThree_templateObject() {
-  var data = Object(taggedTemplateLiteral["a" /* default */])(["\nwidth: 100vw;\nheight: 1400px;\n/* background-color: #f2f2ed; */\nposition: relative;\noverflow: visible;\nz-index: 0;\ntransform: ", ";\n@media (max-width: 768px){\n  height: 570px;\n}\n"]);
+  var data = Object(taggedTemplateLiteral["a" /* default */])(["\nwidth: 100vw;\nheight: 1800px;\nposition: relative;\noverflow: visible;\nz-index: 0;\ntransform: ", ";\n@media (max-width: 768px){\n  height: 570px;\n}\n"]);
 
   MarquesWallThree_templateObject = function _templateObject() {
     return data;
@@ -3208,7 +3208,9 @@ function (_Component) {
       Cadre4: false,
       Cadre5: false,
       Cadre6: false,
-      Cadre7: false
+      Cadre7: false,
+      Cadre8: false,
+      Cadre9: false
     };
     return _this;
   }
@@ -3252,6 +3254,22 @@ function (_Component) {
         rotate: this.props.rotate,
         src: items[13].ImageMarqueThumbnail[0].url,
         alt: items[13].ImageMarqueThumbnail[0].alt
+      }))), external_react_default.a.createElement(external_react_intersection_observer_["InView"], {
+        id: "Cadre8",
+        threshold: "0.5",
+        onChange: function onChange(inView, entry) {
+          return _this2.handleCadre(inView, entry);
+        }
+      }, external_react_default.a.createElement(MarquesWallThree_CadreItem, {
+        style: {
+          opacity: this.state.Cadre8 ? "1" : "0",
+          transform: this.state.Cadre8 ? 'translateY(-50px)' : 'translateY(0px)',
+          transition: "all 1s ease"
+        }
+      }, external_react_default.a.createElement(MarquesWallThree_CadreImage, {
+        rotate: this.props.rotate,
+        src: items[20].ImageMarqueThumbnail[0].url,
+        alt: items[20].ImageMarqueThumbnail[0].alt
       })))), external_react_default.a.createElement(MarquesWallThree_WallColumn2, null, external_react_default.a.createElement(external_react_intersection_observer_["InView"], {
         id: "Cadre2",
         threshold: "0.5",
@@ -3316,6 +3334,22 @@ function (_Component) {
         rotate: this.props.rotate,
         src: items[17].ImageMarqueThumbnail[0].url,
         alt: items[17].ImageMarqueThumbnail[0].alt
+      }))), external_react_default.a.createElement(external_react_intersection_observer_["InView"], {
+        id: "Cadre9",
+        threshold: "0.5",
+        onChange: function onChange(inView, entry) {
+          return _this2.handleCadre(inView, entry);
+        }
+      }, external_react_default.a.createElement(MarquesWallThree_CadreItem, {
+        style: {
+          opacity: this.state.Cadre9 ? "1" : "0",
+          transform: this.state.Cadre9 ? 'translateY(-50px)' : 'translateY(0px)',
+          transition: "all 1s ease"
+        }
+      }, external_react_default.a.createElement(MarquesWallThree_CadreImage, {
+        rotate: this.props.rotate,
+        src: items[21].ImageMarqueThumbnail[0].url,
+        alt: items[21].ImageMarqueThumbnail[0].alt
       })))), external_react_default.a.createElement(MarquesWallThree_WallColumn4, null, external_react_default.a.createElement(external_react_intersection_observer_["InView"], {
         id: "Cadre6",
         threshold: "0.5",
