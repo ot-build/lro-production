@@ -18,8 +18,7 @@ class Contact extends Component {
             feedbackMessage: "",
             donneePersonnelle: false,
             displayMobile: false,
-            Popup1: false,
-            Popup2: false,
+            Popup: 100,
         };
     }
 
@@ -128,68 +127,48 @@ class Contact extends Component {
                     ogUrl={SocialCardData.og_url && SocialCardData.og_url[0].text}>
 
                     <PageContainer>
-                        <Popup style={{ display: this.state.Popup1 ? 'flex' : 'none' }} >
-                            <OverlayPop onClick={() => this.setState({ Popup1: false })} ></OverlayPop>
-                            <ClosePop
-                                src='/static/images/close-popup.svg'
-                                onClick={() => this.setState({ Popup1: false })}
-                            />
-                            <PopupImage src="/static/images/popup-recrutement.svg" alt="recrutement popup" />
-                        </Popup>
-                        <Popup style={{ display: this.state.Popup2 ? 'flex' : 'none' }}  >
-                            <OverlayPop onClick={() => this.setState({ Popup2: false })}></OverlayPop>
-                            <ClosePop
-                                src='/static/images/close-popup.svg'
-                                onClick={() => this.setState({ Popup2: false })}
-                            />
-                            <PopupImage src="/static/images/popup-recrutement.svg" alt="recrutement popup" />
-                        </Popup>
+                        {Section1Data.items.map((item, index) => {
+                            return (
+                                <Popup style={{ display: this.state.Popup == index ? 'flex' : 'none' }} >
+                                    <OverlayPop onClick={() => this.setState({ Popup: 100 })} ></OverlayPop>
+                                    <ClosePop
+                                        src='/static/images/close-popup.svg'
+                                        onClick={() => this.setState({ Popup: 100 })}
+                                    />
+                                    <PopupImage src={item.item_popup_image1.url} alt={item.item_popup_image1.alt} />
+                                </Popup>
+                            )
+                        })}
                         <PageWrapper>
                             <Section1>
                                 <BlocText title={Section1Data.primary.section1_title[0].text}
                                     paragraph={Section1Data.primary.section1_description[0].text}
                                     align="center"
                                 />
-
                                 <OffresWrapper>
-                                    <Item>
-                                        <ItemTop>
-                                            <ItemTitle>{Section1Data.items[0].item_title[0].text}</ItemTitle>
-                                            <ItemSubtitle>{Section1Data.items[0].item_subtitle[0].text}</ItemSubtitle>
-                                            <ItemParagraph>{Section1Data.items[0].item_paragraph[0].text}</ItemParagraph>
-                                        </ItemTop>
+                                    {Section1Data.items.map((item, index) => {
+                                        return (
+                                            <Item>
+                                                <ItemTop>
+                                                    <ItemTitle>{item.item_title[0].text}</ItemTitle>
+                                                    <ItemSubtitle>{item.item_subtitle[0].text}</ItemSubtitle>
+                                                    <ItemParagraph>{item.item_paragraph[0].text}</ItemParagraph>
+                                                </ItemTop>
 
-                                        <ItemBottom>
-                                            <ButtonRead
-                                                className="btn btn-mail"
-                                                onClick={() => {
-                                                    this.setState({ Popup1: true })
-                                                    window.scrollTo(0, 0)
-                                                }}
-                                            >{Section1Data.items[0].item_button_lire[0].text}</ButtonRead>
-                                            <ButtonDownload href="/static/Docs/LRO-Offre-Emploi.pdf" download className="btn btn-mail">{Section1Data.items[0].item_button_telecharger[0].text}</ButtonDownload>
-                                        </ItemBottom>
-                                    </Item>
-                                    <Item>
-                                        <ItemTop>
-                                            <ItemTitle>{Section1Data.items[1].item_title[0].text}</ItemTitle>
-                                            <ItemSubtitle>{Section1Data.items[1].item_subtitle[0].text}</ItemSubtitle>
-                                            <ItemParagraph>{Section1Data.items[1].item_paragraph[0].text}</ItemParagraph>
-                                        </ItemTop>
-
-                                        <ItemBottom>
-                                            <ButtonRead
-                                                className="btn btn-mail"
-                                                onClick={() => {
-                                                    this.setState({ Popup2: true })
-                                                    window.scrollTo(0, 0)
-                                                }}
-                                            >{Section1Data.items[1].item_button_lire[0].text}</ButtonRead>
-                                            <ButtonDownload href="/static/images/popup-recrutement.svg" download className="btn btn-mail">{Section1Data.items[1].item_button_telecharger[0].text}</ButtonDownload>
-                                        </ItemBottom>
-                                    </Item>
+                                                <ItemBottom>
+                                                    <ButtonRead
+                                                        className="btn btn-mail"
+                                                        onClick={() => {
+                                                            this.setState({ Popup: index })
+                                                            window.scrollTo(0, 0)
+                                                        }}
+                                                    >{item.item_button_lire[0].text}</ButtonRead>
+                                                    <ButtonDownload target="_blank" href={item.item_popup_image1.url} download className="btn btn-mail">{Section1Data.items[0].item_button_telecharger[0].text}</ButtonDownload>
+                                                </ItemBottom>
+                                            </Item>
+                                        )
+                                    })}
                                 </OffresWrapper>
-
                             </Section1>
 
                             <Section2>
