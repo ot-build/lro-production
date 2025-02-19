@@ -298,7 +298,7 @@ module.exports = function (it) {
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-var core = module.exports = { version: '2.6.9' };
+var core = module.exports = { version: '2.6.12' };
 if (typeof __e == 'number') __e = core; // eslint-disable-line no-undef
 
 
@@ -1372,7 +1372,7 @@ var store = global[SHARED] || (global[SHARED] = {});
 })('versions', []).push({
   version: core.version,
   mode: __webpack_require__(/*! ./_library */ "./node_modules/core-js/library/modules/_library.js") ? 'pure' : 'global',
-  copyright: '© 2019 Denis Pushkarev (zloirock.ru)'
+  copyright: '© 2020 Denis Pushkarev (zloirock.ru)'
 });
 
 
@@ -2349,7 +2349,7 @@ Object.defineProperty(exports, "__esModule", {
 });
 /* globals __webpack_hash__ */
 
-var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/unfetch/dist/unfetch.mjs"));
+var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/next/node_modules/unfetch/dist/unfetch.mjs"));
 
 var event_source_polyfill_1 = __importDefault(__webpack_require__(/*! ./event-source-polyfill */ "./node_modules/next/dist/client/event-source-polyfill.js"));
 
@@ -2529,7 +2529,7 @@ Object.defineProperty(exports, "__esModule", {
 // Available under MIT License (MIT)
 // Only tries to support IE11 and nothing below
 
-var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/unfetch/dist/unfetch.mjs"));
+var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/next/node_modules/unfetch/dist/unfetch.mjs"));
 
 var document = window.document;
 var Response = window.Response;
@@ -3478,7 +3478,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 
-var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/unfetch/dist/unfetch.mjs"));
+var unfetch_1 = __importDefault(__webpack_require__(/*! unfetch */ "./node_modules/next/node_modules/unfetch/dist/unfetch.mjs"));
 
 var evtSource;
 var retryTimeout;
@@ -3535,10 +3535,10 @@ exports.setupPing = setupPing;
 
 /***/ }),
 
-/***/ "./node_modules/unfetch/dist/unfetch.mjs":
-/*!***********************************************!*\
-  !*** ./node_modules/unfetch/dist/unfetch.mjs ***!
-  \***********************************************/
+/***/ "./node_modules/next/node_modules/unfetch/dist/unfetch.mjs":
+/*!*****************************************************************!*\
+  !*** ./node_modules/next/node_modules/unfetch/dist/unfetch.mjs ***!
+  \*****************************************************************/
 /*! exports provided: default */
 /***/ (function(__webpack_module__, __webpack_exports__, __webpack_require__) {
 

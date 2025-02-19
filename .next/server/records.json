@@ -1,9 +1,9 @@
 {
   "modules": {
     "byIdentifier": {
-      "multi private-next-pages/_app.js": 0,
-      "multi private-next-pages/_document.js": 1,
-      "multi private-next-pages/blog-details.js": 2,
+      "multi private-next-pages/_document.js": 0,
+      "multi private-next-pages/blog-details.js": 1,
+      "multi private-next-pages/_app.js": 2,
       "multi private-next-pages/blog.js": 3,
       "multi private-next-pages/contact.js": 4,
       "multi private-next-pages/cookies.js": 5,
@@ -19,8 +19,8 @@
       "multi private-next-pages/maison.js": 15,
       "multi private-next-pages/marques-details.js": 16,
       "multi private-next-pages/marques.js": 17,
-      "multi private-next-pages/politique-de-confidentialite.js": 18,
-      "multi private-next-pages/nous-rejoindre.js": 19,
+      "multi private-next-pages/nous-rejoindre.js": 18,
+      "multi private-next-pages/politique-de-confidentialite.js": 19,
       "multi private-next-pages/services.js": 20,
       "multi private-next-pages/verres.js": 21,
       "multi next/dist/pages/_error": 22
