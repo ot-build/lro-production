@@ -88,7 +88,7 @@ module.exports =
 /******/
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 1);
+/******/ 	return __webpack_require__(__webpack_require__.s = 2);
 /******/ })
 /************************************************************************/
 /******/ ({
@@ -141,14 +141,6 @@ function _classCallCheck(instance, Constructor) {
     throw new TypeError("Cannot call a class as a function");
   }
 }
-
-/***/ }),
-
-/***/ 1:
-/***/ (function(module, exports, __webpack_require__) {
-
-module.exports = __webpack_require__("iX55");
-
 
 /***/ }),
 
@@ -213,6 +205,14 @@ var GoogleTagManager = /*#__PURE__*/function (_React$Component) {
 //     scriptId: React.PropTypes.string
 // };
 /* harmony default export */ __webpack_exports__["a"] = (GoogleTagManager);
+
+/***/ }),
+
+/***/ 2:
+/***/ (function(module, exports, __webpack_require__) {
+
+module.exports = __webpack_require__("iX55");
+
 
 /***/ }),
 
