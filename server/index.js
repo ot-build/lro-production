@@ -54,11 +54,11 @@ nextApp.prepare().then(() => {
         });
 
 
-    // app.use('/api', require('./routes/lunettes-db'));
-    // app.use('/api', require('./routes/verres-db'));
-    // app.use('/api', require('./routes/marques-db'));
-    // app.use('/api', require('./routes/lunettes-outlet-db'));
-    // app.use('/api', require('./routes/send-email'));
+    app.use('/api', require('./routes/lunettes-db'));
+    app.use('/api', require('./routes/verres-db'));
+    app.use('/api', require('./routes/marques-db'));
+    app.use('/api', require('./routes/lunettes-outlet-db'));
+    app.use('/api', require('./routes/send-email'));
     // app.use('/api', require('./routes/sitemap'));
 
     app.use(express.static('static'));

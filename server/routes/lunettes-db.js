@@ -4,69 +4,69 @@ const express = require('express');
 const router = express.Router();
 const Montures = require("../models/montures-model.js");
 
-var Airtable = require('airtable');
-Airtable.configure({
-  endpointUrl: 'https://api.airtable.com',
-  apiKey: 'keyg8mkrsvsi8PlAm'
-});
-var base = Airtable.base('appzRiVjWIYGdc2bz');
+// var Airtable = require('airtable');
+// Airtable.configure({
+//   endpointUrl: 'https://api.airtable.com',
+//   apiKey: 'keyg8mkrsvsi8PlAm'
+// });
+// var base = Airtable.base('appzRiVjWIYGdc2bz');
 
-const cloudinary = require('cloudinary').v2;
-cloudinary.config({
-  cloud_name: 'debowupso',
-  api_key: '764278162279863',
-  api_secret: '_yN_0HjEmxhEqyxjXT3y9XTQU7E'
-});
-
-
-// Function to upload the image to Cloudinary and retrieve its URL
-const uploadImageToCloudinary = async (imageUrl) => {
-  return new Promise((resolve, reject) => {
-    cloudinary.uploader.upload(imageUrl, { folder: 'Assets LRO' }, (error, result) => {
-      if (error) return resolve([{ url: "" }]);
-      resolve([{ url: result.secure_url }]);
-    });
-  });
-};
-
-async function fetchRecords() {
-  try {
-    let records = [];
-    await base('Page montures Détail').select({
-      // maxRecords: 10,
-      view: "All"
-    }).eachPage((pageRecords, fetchNextPage) => {
-      records = records.concat(pageRecords);
-      fetchNextPage();
-    });
-
-    for (const record of records) {
-
-      const Reference = record.get('Référence');
-      const Genre = record.get('Genre');
-      const Forme = record.get('Forme');
-      const Couleur = record.get('Couleur monture');
-      const Materiau = record.get('Matériau');
-      const Style = record.get('Style monture');
-      const Categorie = record.get('Catégorie');
-      const Marque = record.get('Marque');
-      const NumeroMarque = record.get('Numéro marque');
-      const AutreCouleur = record.get('Autres couleurs disponibles');
+// const cloudinary = require('cloudinary').v2;
+// cloudinary.config({
+//   cloud_name: 'debowupso',
+//   api_key: '764278162279863',
+//   api_secret: '_yN_0HjEmxhEqyxjXT3y9XTQU7E'
+// });
 
 
-      let Photo = record.get('Photo page lunettes')[0] && await uploadImageToCloudinary(record.get('Photo page lunettes')[0].url);
-      let PhotoLarge = record.get('Photo page produit')[0] && await uploadImageToCloudinary(record.get('Photo page produit')[0].url);
-      const PhotoLargeMobile = record.get('Photo page produit mobile') && await uploadImageToCloudinary(record.get('Photo page produit mobile')[0].url)
+// // Function to upload the image to Cloudinary and retrieve its URL
+// const uploadImageToCloudinary = async (imageUrl) => {
+//   return new Promise((resolve, reject) => {
+//     cloudinary.uploader.upload(imageUrl, { folder: 'Assets LRO' }, (error, result) => {
+//       if (error) return resolve([{ url: "" }]);
+//       resolve([{ url: result.secure_url }]);
+//     });
+//   });
+// };
 
-      Montures.create({ AutreCouleur, PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
-        .then(console.log("created element in the database", Reference))
-        .catch(err => next(err));
+// async function fetchRecords() {
+//   try {
+//     let records = [];
+//     await base('Page montures Détail').select({
+//       // maxRecords: 10,
+//       view: "All"
+//     }).eachPage((pageRecords, fetchNextPage) => {
+//       records = records.concat(pageRecords);
+//       fetchNextPage();
+//     });
 
-    }
-  } catch (error) {
-    console.error(error);
-  }
-}
+//     for (const record of records) {
+
+//       const Reference = record.get('Référence');
+//       const Genre = record.get('Genre');
+//       const Forme = record.get('Forme');
+//       const Couleur = record.get('Couleur monture');
+//       const Materiau = record.get('Matériau');
+//       const Style = record.get('Style monture');
+//       const Categorie = record.get('Catégorie');
+//       const Marque = record.get('Marque');
+//       const NumeroMarque = record.get('Numéro marque');
+//       const AutreCouleur = record.get('Autres couleurs disponibles');
+
+
+//       let Photo = record.get('Photo page lunettes')[0] && await uploadImageToCloudinary(record.get('Photo page lunettes')[0].url);
+//       let PhotoLarge = record.get('Photo page produit')[0] && await uploadImageToCloudinary(record.get('Photo page produit')[0].url);
+//       const PhotoLargeMobile = record.get('Photo page produit mobile') && await uploadImageToCloudinary(record.get('Photo page produit mobile')[0].url)
+
+//       Montures.create({ AutreCouleur, PhotoLargeMobile, Reference, Genre, Forme, Couleur, Materiau, Style, Categorie, Photo, PhotoLarge, Marque, NumeroMarque })
+//         .then(console.log("created element in the database", Reference))
+//         .catch(err => next(err));
+
+//     }
+//   } catch (error) {
+//     console.error(error);
+//   }
+// }
 
 // fetchRecords();
 
