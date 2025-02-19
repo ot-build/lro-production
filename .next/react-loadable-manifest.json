@@ -1,1 +1,10 @@
-{}
+{
+  "lottie-react-web": [
+    {
+      "id": "+JPL",
+      "name": "./node_modules/babel-runtime/core-js/symbol.js",
+      "file": "static/chunks/b82e.7575705b103b16c3be9b.js",
+      "publicPath": "static/chunks/b82e.7575705b103b16c3be9b.js"
+    }
+  ]
+}

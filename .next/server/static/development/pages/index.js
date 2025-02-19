@@ -3,6 +3,12 @@ module.exports =
 /******/ 	// The module cache
 /******/ 	var installedModules = require('../../../ssr-module-cache.js');
 /******/
+/******/ 	// object to store loaded chunks
+/******/ 	// "0" means "already loaded"
+/******/ 	var installedChunks = {
+/******/ 		"static/development/pages/index.js": 0
+/******/ 	};
+/******/
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/
@@ -85,6 +91,13 @@ module.exports =
 /******/
 /******/ 	// __webpack_public_path__
 /******/ 	__webpack_require__.p = "";
+/******/
+/******/ 	// uncaught error handler for webpack runtime
+/******/ 	__webpack_require__.oe = function(err) {
+/******/ 		process.nextTick(function() {
+/******/ 			throw err; // catch this error by using import().catch()
+/******/ 		});
+/******/ 	};
 /******/
 /******/
 /******/ 	// Load entry module and return exports
@@ -5795,8 +5808,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_14__);
 /* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! prismic-javascript */ "prismic-javascript");
 /* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(prismic_javascript__WEBPACK_IMPORTED_MODULE_15__);
-/* harmony import */ var lottie_react_web__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! lottie-react-web */ "lottie-react-web");
-/* harmony import */ var lottie_react_web__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(lottie_react_web__WEBPACK_IMPORTED_MODULE_16__);
+/* harmony import */ var next_dynamic__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! next/dynamic */ "next/dynamic");
+/* harmony import */ var next_dynamic__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(next_dynamic__WEBPACK_IMPORTED_MODULE_16__);
 /* harmony import */ var _static_Preloader_LRO_preloader_desktop_json__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../static/Preloader/LRO-preloader-desktop.json */ "./static/Preloader/LRO-preloader-desktop.json");
 var _static_Preloader_LRO_preloader_desktop_json__WEBPACK_IMPORTED_MODULE_17___namespace = /*#__PURE__*/__webpack_require__.t(/*! ../static/Preloader/LRO-preloader-desktop.json */ "./static/Preloader/LRO-preloader-desktop.json", 1);
 /* harmony import */ var _static_Preloader_LRO_preloader_mobile_json__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../static/Preloader/LRO-preloader-mobile.json */ "./static/Preloader/LRO-preloader-mobile.json");
@@ -5837,6 +5850,18 @@ function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.
 __webpack_require__(/*! intersection-observer */ "intersection-observer");
 
 
+// import Lottie from 'lottie-react-web'
+var Lottie = next_dynamic__WEBPACK_IMPORTED_MODULE_16___default()(function () {
+  return Promise.resolve(/*! import() */).then(__webpack_require__.t.bind(null, /*! lottie-react-web */ "lottie-react-web", 7));
+}, {
+  ssr: false,
+  loadableGenerated: {
+    webpack: function webpack() {
+      return [/*require.resolve*/(/*! lottie-react-web */ "lottie-react-web")];
+    },
+    modules: ["lottie-react-web"]
+  }
+});
 
 
 
@@ -5858,7 +5883,6 @@ function mapStateToProps(state) {
     count: state.homeAnime.count
   };
 }
-;
 var Index = /*#__PURE__*/function (_React$Component) {
   function Index(props) {
     var _this;
@@ -5935,7 +5959,7 @@ var Index = /*#__PURE__*/function (_React$Component) {
           alignItems: "center",
           transition: "all ease 1s"
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_14___default.a.createElement(lottie_react_web__WEBPACK_IMPORTED_MODULE_16___default.a, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_14___default.a.createElement(Lottie, {
         isPaused: this.state.animationPause,
         heigh: "auto",
         options: {
@@ -5978,13 +6002,13 @@ var Index = /*#__PURE__*/function (_React$Component) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               req = _ref.req, res = _ref.res, query = _ref.query;
-              apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
+              apiEndpoint = "https://la-rochelle-optique.prismic.io/api/v2";
               _context.next = 4;
               return prismic_javascript__WEBPACK_IMPORTED_MODULE_15___default.a.api(apiEndpoint);
             case 4:
               API = _context.sent;
               _context.next = 7;
-              return API.query(prismic_javascript__WEBPACK_IMPORTED_MODULE_15___default.a.Predicates.at('document.type', 'home_page'));
+              return API.query(prismic_javascript__WEBPACK_IMPORTED_MODULE_15___default.a.Predicates.at("document.type", "home_page"));
             case 7:
               response = _context.sent;
               _context.next = 10;
@@ -6345,6 +6369,17 @@ module.exports = require("lottie-react-web");
 /***/ (function(module, exports) {
 
 module.exports = require("next-server/dist/lib/utils");
+
+/***/ }),
+
+/***/ "next/dynamic":
+/*!*******************************!*\
+  !*** external "next/dynamic" ***!
+  \*******************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+module.exports = require("next/dynamic");
 
 /***/ }),
 
