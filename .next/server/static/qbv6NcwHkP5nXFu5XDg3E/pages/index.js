@@ -4545,13 +4545,11 @@ function (_Component) {
       var displayMobile = this.state.displayMobile;
       var data = {
         items: [{
-          item_image: '/static/images/Homepage_equipe_slider_img_slide01.png'
+          item_image: '/static/images/Equipe/Homepage_equipe_slider_img_slide01.png'
         }, {
-          item_image: '/static/images/Homepage_equipe_slider_img_slide02.png'
+          item_image: '/static/images/Equipe/Homepage_equipe_slider_img_slide02.png'
         }, {
-          item_image: '/static/images/Homepage_equipe_slider_img_slide03.png'
-        }, {
-          item_image: '/static/images/Homepage_equipe_slider_img_slide04.png'
+          item_image: '/static/images/Equipe/Homepage_equipe_slider_img_slide03.png'
         }]
       };
       var Mobiledata = {

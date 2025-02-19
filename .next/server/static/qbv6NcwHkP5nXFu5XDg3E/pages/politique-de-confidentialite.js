@@ -147,7 +147,7 @@ function _classCallCheck(instance, Constructor) {
 /***/ 18:
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__("1VzV");
+module.exports = __webpack_require__("g7No");
 
 
 /***/ }),
@@ -219,746 +219,6 @@ function (_React$Component) {
 
 
 /* harmony default export */ __webpack_exports__["a"] = (GoogleTagManager);
-
-/***/ }),
-
-/***/ "1VzV":
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("rt45");
-/* harmony import */ var _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("ln6h");
-/* harmony import */ var _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_asyncToGenerator__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("O40h");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_defineProperty__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("vYYK");
-/* harmony import */ var _babel_runtime_corejs2_core_js_json_stringify__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("9Jkg");
-/* harmony import */ var _babel_runtime_corejs2_core_js_json_stringify__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_corejs2_core_js_json_stringify__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("0iUn");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("sLSF");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("MI3g");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("a7VT");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("Tit0");
-/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("MX0m");
-/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(styled_jsx_style__WEBPACK_IMPORTED_MODULE_10__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("cDcd");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_11__);
-/* harmony import */ var _components_Layout__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("G9T2");
-/* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("vNl1");
-/* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(prismic_javascript__WEBPACK_IMPORTED_MODULE_13__);
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__("Dtiu");
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_14___default = /*#__PURE__*/__webpack_require__.n(styled_components__WEBPACK_IMPORTED_MODULE_14__);
-/* harmony import */ var _components_TitleTextButton__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__("dQy7");
-/* harmony import */ var _components_GreenContactSection__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__("MPqF");
-
-
-
-
-
-
-
-
-
-
-
-
-function _templateObject23() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\n    color: var(--dark-grey);\n    margin-top: 0;\n"]);
-
-  _templateObject23 = function _templateObject23() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject22() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\nheight: 180px;\nborder-radius: 15px;\nborder: solid 1px var(--dark-blue-grey);\nmargin: 5px;\npadding-left: 15px;\n::placeholder {\nfont-family: Averta;\nfont-size: 17px;\nfont-weight: normal;\nfont-stretch: normal;\nfont-style: normal;\nline-height: 1.06;\nletter-spacing: normal;\ncolor: var(--dark-blue-grey);\nopacity: 0.4;\ndisplay: flex;\n}\n@media (max-width: 768px){\nwidth: 85%;\n}\n"]);
-
-  _templateObject22 = function _templateObject22() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject21() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 50%;\nheight: 50px;\nborder-radius: 15px;\nborder: solid 1px var(--dark-blue-grey);\nmargin: 5px;\npadding-left: 15px;\n::placeholder {\nfont-family: Averta;\nfont-size: 17px;\nfont-weight: normal;\nfont-stretch: normal;\nfont-style: normal;\nline-height: 1.06;\nletter-spacing: normal;\ncolor: var(--dark-blue-grey);\nopacity: 0.4;\n}\n@media (max-width: 768px){\nwidth: 85%;\n}\n"]);
-
-  _templateObject21 = function _templateObject21() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject20() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ndisplay: flex;\njustify-content: center;\nalign-items: center;\n@media (max-width: 768px){\nwidth: 100%;\nflex-direction: column;\n}\n"]);
-
-  _templateObject20 = function _templateObject20() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject19() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\n"]);
-
-  _templateObject19 = function _templateObject19() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject18() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ndisplay: flex;\njustify-content: center;\nalign-items: center;\n"]);
-
-  _templateObject18 = function _templateObject18() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject17() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 50%;\npadding: 0 25% 10%;\ndisplay: flex;\nflex-direction: column;\nbackground-color: #f2f2ed;\nalign-items: center;\n@media (max-width: 768px){\nwidth: 100%;\n}\n"]);
-
-  _templateObject17 = function _templateObject17() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject16() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ncursor: pointer;\nwidth: 120px;\n@media (max-width: 768px){\nwidth: 100px;    \n}\n"]);
-
-  _templateObject16 = function _templateObject16() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject15() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ncursor: pointer;\nwidth: 80px;\n@media (max-width: 768px){\nwidth: 50px;    \n}\n"]);
-
-  _templateObject15 = function _templateObject15() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject14() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 80%;\npadding: 10%;\nheight: 150px;\nbackground-color: #f2f2ed;\ndisplay: flex;\njustify-content: space-between;\nalign-items: center;\n"]);
-
-  _templateObject14 = function _templateObject14() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject13() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 80%;\nmargin-left: 10%;\nfont-family: Averta;\nfont-size: 17px;\nfont-weight: normal;\nfont-stretch: normal;\nfont-style: normal;\nline-height: 1.44;\nletter-spacing: normal;\ncolor: #ffffff;\n"]);
-
-  _templateObject13 = function _templateObject13() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject12() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 80%;\nmargin-left: 10%;\nfont-size: 25px;\nfont-weight: bold;\nfont-family: Averta;\nfont-stretch: normal;\nfont-style: normal;\nline-height: 1.44;\nletter-spacing: normal;\ncolor: var(--mango);\nmargin-bottom: 0;\ntext-align: left;\n"]);
-
-  _templateObject12 = function _templateObject12() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject11() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 80%;\nmargin-left: 10%;\nmargin-bottom: 0;\nfont-family: GTSectraDisplayTrial-Super;\nfont-size: 43px;\nfont-weight: normal;\nfont-stretch: normal;\nfont-style: normal;\nline-height: 1.33;\nletter-spacing: normal;\ncolor: #ffffff;\ntext-align: left;\n"]);
-
-  _templateObject11 = function _templateObject11() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject10() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\nheight: 450px;\nbackground-color: var(--dark-blue-grey);\ndisplay: flex;\nflex-direction: column;\n"]);
-
-  _templateObject10 = function _templateObject10() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject9() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ndisplay: flex;\nflex-direction: column;\nwidth: 400px;\nheight: 600px;\nmargin: 10px;\n@media (max-width: 768px){\nwidth: 100%;\n}\n"]);
-
-  _templateObject9 = function _templateObject9() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject8() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ndisplay: flex;\n@media (max-width: 768px){\nwidth: 100%;\nflex-direction: column;\nalign-items: center;\n}\n"]);
-
-  _templateObject8 = function _templateObject8() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject7() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 50%;\ndisplay: flex;\npadding-bottom: 5%;\nflex-direction: column;\njustify-content: center;\nalign-items: center;\n@media (max-width: 768px){\nwidth: 90%;\n}\n"]);
-
-  _templateObject7 = function _templateObject7() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject6() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: center;\n"]);
-
-  _templateObject6 = function _templateObject6() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject5() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nz-index: 4;\nwidth: 60%;\n@media (max-width: 768px){\nwidth: 90%;\nmargin-top: 120px;\n}\n/* height: 100vh; */\n"]);
-
-  _templateObject5 = function _templateObject5() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject4() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nposition: absolute;\ntop: 0;\nright: 17%;\ncursor: pointer;\nz-index: 4;\n"]);
-
-  _templateObject4 = function _templateObject4() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject3() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nposition: absolute;\ntop: 0;\nwidth: 100%;\nheight: 100%;\nz-index: 3;\nbackground-color: black;\nopacity: 0.7;\nfilter: blur(50px) ;\n"]);
-
-  _templateObject3 = function _templateObject3() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject2() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nposition: absolute;\ntop: 0;\n/* bottom: 0; */\nwidth: 100vw;\nmin-height: 400vh;\nz-index: 2;\ndisplay: flex;\nflex-direction: column;\n/* justify-content: center; */\nalign-items: center;\noverflow-y: scroll;\n"]);
-
-  _templateObject2 = function _templateObject2() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100vw;\n"]);
-
-  _templateObject = function _templateObject() {
-    return data;
-  };
-
-  return data;
-}
-
-
-
-
-
-
-
-
-var Contact =
-/*#__PURE__*/
-function (_Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_9__[/* default */ "a"])(Contact, _Component);
-
-  function Contact(props) {
-    var _this;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_5__[/* default */ "a"])(this, Contact);
-
-    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_7__[/* default */ "a"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_8__[/* default */ "a"])(Contact).call(this, props));
-    _this.state = {
-      data: [],
-      firstName: "",
-      familyName: "",
-      email: "",
-      message: "",
-      number: "",
-      feedbackMessage: "",
-      donneePersonnelle: false,
-      displayMobile: false,
-      Popup: 100
-    };
-    return _this;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_6__[/* default */ "a"])(Contact, [{
-    key: "handleSubmit",
-    value: function handleSubmit(event) {
-      var _this2 = this;
-
-      event.preventDefault();
-
-      if (!this.state.donneePersonnelle) {
-        this.setState({
-          feedbackMessage: "Merci de valider les conditions pour envoyer vôtre demande"
-        });
-      } else {
-        var rawResponse = fetch("".concat("https://www.larochelle-optique.com/api", "/send-email"), {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json"
-          },
-          body: _babel_runtime_corejs2_core_js_json_stringify__WEBPACK_IMPORTED_MODULE_4___default()(this.state)
-        }).then(function (info) {
-          // console.log(info)
-          _this2.setState({
-            feedbackMessage: "Nous vous remercions de votre message, une personne de l'équipe prendra contact avec vous dans les meilleurs délais.",
-            firstName: "",
-            familyName: "",
-            email: "",
-            message: "",
-            number: ""
-          });
-        }).catch(function (err) {
-          return console.log("HandleSubmit pb", err);
-        });
-      }
-    }
-  }, {
-    key: "updateElement",
-    value: function updateElement(event) {
-      var _event$target = event.target,
-          id = _event$target.id,
-          value = _event$target.value;
-      this.setState(Object(_babel_runtime_corejs2_helpers_esm_defineProperty__WEBPACK_IMPORTED_MODULE_3__[/* default */ "a"])({}, id, value));
-    }
-  }, {
-    key: "updateCheckbox",
-    value: function updateCheckbox(event) {
-      var _event$target2 = event.target,
-          checked = _event$target2.checked,
-          value = _event$target2.value;
-      this.setState(Object(_babel_runtime_corejs2_helpers_esm_defineProperty__WEBPACK_IMPORTED_MODULE_3__[/* default */ "a"])({}, value, checked));
-    }
-  }, {
-    key: "componentDidMount",
-    value: function componentDidMount() {
-      window.addEventListener("resize", this.resize.bind(this));
-      this.resize();
-    }
-  }, {
-    key: "resize",
-    value: function resize() {
-      this.setState({
-        displayMobile: window.innerWidth <= 760
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this3 = this;
-
-      var _this$props = this.props,
-          TitleBorder = _this$props.TitleBorder,
-          LayoutImageLeft = _this$props.LayoutImageLeft,
-          LayoutImage = _this$props.LayoutImage,
-          LayoutTitle = _this$props.LayoutTitle,
-          LayoutSubtitle = _this$props.LayoutSubtitle,
-          MetaTitle = _this$props.MetaTitle,
-          MetaDescription = _this$props.MetaDescription,
-          SocialCardData = _this$props.SocialCardData;
-      var _this$props2 = this.props,
-          Section1Data = _this$props2.Section1Data,
-          Section2Data = _this$props2.Section2Data;
-      var _this$state = this.state,
-          firstName = _this$state.firstName,
-          familyName = _this$state.familyName,
-          email = _this$state.email,
-          message = _this$state.message,
-          feedbackMessage = _this$state.feedbackMessage,
-          number = _this$state.number,
-          donneePersonnelle = _this$state.donneePersonnelle;
-      return react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(react__WEBPACK_IMPORTED_MODULE_11___default.a.Fragment, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(_components_Layout__WEBPACK_IMPORTED_MODULE_12__[/* default */ "a"], {
-        bannerSub: LayoutSubtitle,
-        bannerTitle: LayoutTitle,
-        bannerImage: LayoutImage,
-        bannerImageLeft: LayoutImageLeft,
-        titleBorder: TitleBorder.url,
-        title: MetaTitle,
-        description: MetaDescription,
-        ogTitle: SocialCardData.og_title && SocialCardData.og_title[0].text,
-        ogDescription: SocialCardData.og_description && SocialCardData.og_description[0].text,
-        ogImage: SocialCardData.og_image,
-        ogUrl: SocialCardData.og_url && SocialCardData.og_url[0].text
-      }, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(PageContainer, null, Section1Data.items.map(function (item, index) {
-        return react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(Popup, {
-          style: {
-            display: _this3.state.Popup == index ? 'flex' : 'none'
-          }
-        }, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(OverlayPop, {
-          onClick: function onClick() {
-            return _this3.setState({
-              Popup: 100
-            });
-          }
-        }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ClosePop, {
-          src: "/static/images/close-popup.svg",
-          onClick: function onClick() {
-            return _this3.setState({
-              Popup: 100
-            });
-          }
-        }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(PopupImage, {
-          src: item.item_popup_image1.url,
-          alt: item.item_popup_image1.alt
-        }));
-      }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(PageWrapper, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(Section1, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(_components_TitleTextButton__WEBPACK_IMPORTED_MODULE_15__[/* default */ "a"], {
-        title: Section1Data.primary.section1_title[0].text,
-        paragraph: Section1Data.primary.section1_description[0].text,
-        align: "center"
-      }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(OffresWrapper, null, Section1Data.items.map(function (item, index) {
-        return react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(Item, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ItemTop, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ItemTitle, null, item.item_title[0].text), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ItemSubtitle, null, item.item_subtitle[0].text), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ItemParagraph, null, item.item_paragraph[0].text)), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ItemBottom, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ButtonRead, {
-          className: "btn btn-mail",
-          onClick: function onClick() {
-            _this3.setState({
-              Popup: index
-            });
-
-            window.scrollTo(0, 0);
-          }
-        }, item.item_button_lire[0].text), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ButtonDownload, {
-          target: "_blank",
-          href: item.item_popup_image1.url,
-          download: true,
-          className: "btn btn-mail"
-        }, Section1Data.items[0].item_button_telecharger[0].text)));
-      }))), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(Section2, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(BlocWrapper, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(_components_TitleTextButton__WEBPACK_IMPORTED_MODULE_15__[/* default */ "a"], {
-        title: "Nous contacter",
-        paragraph: "Vous avez une question ou notre offre d\u2019emploi vous int\xE9resse ? Merci de remplir le formulaire ci-dessous, nous reviendrons vers vous dans les plus brefs d\xE9lais.",
-        align: "center"
-      })), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactForm, {
-        onSubmit: function onSubmit(event) {
-          return _this3.handleSubmit(event);
-        }
-      }, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(FormRow, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactInput, {
-        type: "text",
-        id: "firstName",
-        "aria-describedby": "emailHelp",
-        value: firstName,
-        placeholder: "NOM *",
-        onChange: function onChange(event) {
-          return _this3.updateElement(event);
-        }
-      }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactInput, {
-        type: "text",
-        id: "familyName",
-        "aria-describedby": "emailHelp",
-        value: familyName,
-        placeholder: "PR\xC9NOM *",
-        onChange: function onChange(event) {
-          return _this3.updateElement(event);
-        }
-      })), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(FormRow, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactInput, {
-        type: "email",
-        className: "form-control",
-        id: "email",
-        "aria-describedby": "emailHelp",
-        value: email,
-        placeholder: "E-MAIL *",
-        onChange: function onChange(event) {
-          return _this3.updateElement(event);
-        }
-      }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactInput, {
-        type: "number",
-        className: "form-control",
-        id: "number",
-        "aria-describedby": "emailHelp",
-        value: number,
-        placeholder: "T\xC9L\xC9PHONE *",
-        onChange: function onChange(event) {
-          return _this3.updateElement(event);
-        }
-      })), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(FormRow, null, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(ContactInputArea, {
-        type: "text",
-        id: "message",
-        "aria-describedby": "emailHelp",
-        value: message,
-        placeholder: "Message *",
-        onChange: function onChange(event) {
-          return _this3.updateElement(event);
-        }
-      })), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("div", {
-        className: "jsx-3387815953" + " " + "form-donnee-personnelle"
-      }, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("label", {
-        className: "jsx-3387815953" + " " + "label-input-donneePersonnelle"
-      }, react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("input", {
-        type: "checkbox",
-        id: "donneePersonnelle",
-        checked: donneePersonnelle,
-        value: "donneePersonnelle",
-        onChange: function onChange(event) {
-          return _this3.updateCheckbox(event);
-        },
-        className: "jsx-3387815953" + " " + "checkbox-form"
-      }), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("span", {
-        className: "jsx-3387815953" + " " + "checkmark"
-      })), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(TextDonnee, {
-        className: "text-donneePersonnelle"
-      }, " ", "En cochant cette case et en soumettant ce formulaire j\u2019accepte que mes donn\xE9es personelles soient utilis\xE9es pour me recontacter dans le cadre de ma demande indiqu\xE9e dans ce formulaire. Aucun autre traitement ne sera effectu\xE9 avec mes informations.")), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("button", {
-        type: "submit",
-        className: "jsx-3387815953" + " " + "btn btn-mail"
-      }, "Envoyer"), feedbackMessage && react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement("h5", {
-        className: "jsx-3387815953" + " " + "success-message"
-      }, feedbackMessage))), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(_components_GreenContactSection__WEBPACK_IMPORTED_MODULE_16__[/* default */ "a"], {
-        data: Section2Data
-      })))), react__WEBPACK_IMPORTED_MODULE_11___default.a.createElement(styled_jsx_style__WEBPACK_IMPORTED_MODULE_10___default.a, {
-        id: "3387815953"
-      }, [".label-input-donneePersonnelle.jsx-3387815953{font-family:\"Gotham\";margin-right:15px;color:#333333;}", ".label-input-donneePersonnelle.jsx-3387815953{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;position:relative;padding-left:35px;margin-bottom:12px;cursor:pointer;font-size:22px;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;}", ".label-input-donneePersonnelle.jsx-3387815953 input.jsx-3387815953{position:absolute;opacity:0;cursor:pointer;height:0;width:0;}", ".checkmark.jsx-3387815953{position:absolute;top:0;left:0;height:25px;width:25px;background-color:#ccc;}", ".label-input-donneePersonnelle.jsx-3387815953:hover input.jsx-3387815953~.checkmark.jsx-3387815953{background-color:#143931;}", ".label-input-donneePersonnelle.jsx-3387815953 input.jsx-3387815953:checked~.checkmark.jsx-3387815953{background-color:#143931;}", ".checkmark.jsx-3387815953:after{content:\"\";position:absolute;display:none;}", ".label-input-donneePersonnelle.jsx-3387815953 input.jsx-3387815953:checked~.checkmark.jsx-3387815953:after{display:block;}", ".label-input-donneePersonnelle.jsx-3387815953 .checkmark.jsx-3387815953:after{left:9px;top:5px;width:5px;height:10px;border:solid white;border-width:0 3px 3px 0;-webkit-transform:rotate(45deg);-ms-transform:rotate(45deg);-webkit-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg);}", ".form-donnee-personnelle.jsx-3387815953{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;-ms-flex-pack:justify;justify-content:space-between;width:100%;margin-top:30px;margin-bottom:20px;margin-left:5px;}", ".btn-mail.jsx-3387815953{background-color:transparent;cursor:pointer;width:150px;}", ".btn-mail.jsx-3387815953:hover{color:white;background-color:var(--dark-blue-grey);}", "@media (max-width:768px){.form-donnee-personnelle.jsx-3387815953{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;-ms-flex-pack:justify;justify-content:space-between;width:90%;margin-top:30px;margin-bottom:20px;margin-left:5px;}}"]));
-    }
-  }], [{
-    key: "getInitialProps",
-    value: function () {
-      var _getInitialProps = Object(_babel_runtime_corejs2_helpers_esm_asyncToGenerator__WEBPACK_IMPORTED_MODULE_2__[/* default */ "a"])(
-      /*#__PURE__*/
-      _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default.a.mark(function _callee(_ref) {
-        var req, res, query, apiEndpoint, API, response, Section1Data, Section2Data, TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData;
-        return _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default.a.wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                req = _ref.req, res = _ref.res, query = _ref.query;
-                apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
-                _context.next = 4;
-                return prismic_javascript__WEBPACK_IMPORTED_MODULE_13___default.a.api(apiEndpoint);
-
-              case 4:
-                API = _context.sent;
-                _context.next = 7;
-                return API.query(prismic_javascript__WEBPACK_IMPORTED_MODULE_13___default.a.Predicates.at('document.type', 'page_recrutement'));
-
-              case 7:
-                response = _context.sent;
-                _context.next = 10;
-                return response.results[0];
-
-              case 10:
-                _context.t0 = _context.sent;
-
-                if (!_context.t0) {
-                  _context.next = 13;
-                  break;
-                }
-
-                _context.t0 = response.results[0].data.body[0];
-
-              case 13:
-                Section1Data = _context.t0;
-                _context.next = 16;
-                return response.results[0];
-
-              case 16:
-                _context.t1 = _context.sent;
-
-                if (!_context.t1) {
-                  _context.next = 19;
-                  break;
-                }
-
-                _context.t1 = response.results[0].data.body[1];
-
-              case 19:
-                Section2Data = _context.t1;
-                TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
-                LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
-                _context.next = 24;
-                return response.results[0].data.layout_image;
-
-              case 24:
-                _context.t2 = _context.sent;
-
-                if (!_context.t2) {
-                  _context.next = 27;
-                  break;
-                }
-
-                _context.t2 = response.results[0].data.layout_image;
-
-              case 27:
-                LayoutImage = _context.t2;
-                _context.next = 30;
-                return response.results[0].data.layout_title;
-
-              case 30:
-                _context.t3 = _context.sent;
-
-                if (!_context.t3) {
-                  _context.next = 33;
-                  break;
-                }
-
-                _context.t3 = response.results[0].data.layout_title[0].text;
-
-              case 33:
-                LayoutTitle = _context.t3;
-                _context.next = 36;
-                return response.results[0].data.layout_subtitle;
-
-              case 36:
-                _context.t4 = _context.sent;
-
-                if (!_context.t4) {
-                  _context.next = 39;
-                  break;
-                }
-
-                _context.t4 = response.results[0].data.layout_subtitle[0].text;
-
-              case 39:
-                LayoutSubtitle = _context.t4;
-                _context.next = 42;
-                return response.results[0].data.title;
-
-              case 42:
-                _context.t5 = _context.sent;
-
-                if (!_context.t5) {
-                  _context.next = 45;
-                  break;
-                }
-
-                _context.t5 = response.results[0].data.title[0].text;
-
-              case 45:
-                MetaTitle = _context.t5;
-                _context.next = 48;
-                return response.results[0].data.meta_description;
-
-              case 48:
-                _context.t6 = _context.sent;
-
-                if (!_context.t6) {
-                  _context.next = 51;
-                  break;
-                }
-
-                _context.t6 = response.results[0].data.meta_description[0].text;
-
-              case 51:
-                MetaDescription = _context.t6;
-                _context.next = 54;
-                return response.results[0].data.body1;
-
-              case 54:
-                _context.t7 = _context.sent;
-
-                if (!_context.t7) {
-                  _context.next = 57;
-                  break;
-                }
-
-                _context.t7 = response.results[0].data.body1[0].primary;
-
-              case 57:
-                SocialCardData = _context.t7;
-                return _context.abrupt("return", {
-                  Section1Data: Section1Data,
-                  Section2Data: Section2Data,
-                  TitleBorder: TitleBorder,
-                  LayoutImageLeft: LayoutImageLeft,
-                  LayoutImage: LayoutImage,
-                  LayoutTitle: LayoutTitle,
-                  LayoutSubtitle: LayoutSubtitle,
-                  MetaTitle: MetaTitle,
-                  MetaDescription: MetaDescription,
-                  SocialCardData: SocialCardData
-                });
-
-              case 59:
-              case "end":
-                return _context.stop();
-            }
-          }
-        }, _callee);
-      }));
-
-      function getInitialProps(_x) {
-        return _getInitialProps.apply(this, arguments);
-      }
-
-      return getInitialProps;
-    }()
-  }]);
-
-  return Contact;
-}(react__WEBPACK_IMPORTED_MODULE_11__["Component"]);
-
-/* harmony default export */ __webpack_exports__["default"] = (Contact);
-var PageContainer = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject());
-var Popup = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject2());
-var OverlayPop = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject3());
-var ClosePop = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.img(_templateObject4());
-var PopupImage = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.img(_templateObject5()); // -----------------------------------------------------
-// -----------------------------------------------------
-// -----------------------------------------------------
-
-var PageWrapper = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject6());
-var Section1 = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.section(_templateObject7()); // --------------------------------------------------------
-// --------------------------------------------------------
-
-var OffresWrapper = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject8());
-var Item = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject9());
-var ItemTop = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject10());
-var ItemTitle = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.h3(_templateObject11());
-var ItemSubtitle = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.h4(_templateObject12());
-var ItemParagraph = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.p(_templateObject13());
-var ItemBottom = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject14());
-var ButtonRead = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.a(_templateObject15());
-var ButtonDownload = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.a(_templateObject16()); // ---------------------------------------------------------------------
-// ---------------------------------------------------------------------
-// ---------------------------------------------------------------------
-
-var Section2 = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.section(_templateObject17());
-var BlocWrapper = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject18());
-var ContactForm = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.form(_templateObject19());
-var FormRow = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.div(_templateObject20());
-var ContactInput = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.input(_templateObject21());
-var ContactInputArea = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.input(_templateObject22());
-var TextDonnee = styled_components__WEBPACK_IMPORTED_MODULE_14___default.a.p(_templateObject23());
 
 /***/ }),
 
@@ -2268,207 +1528,6 @@ function _possibleConstructorReturn(self, call) {
 
 /***/ }),
 
-/***/ "MPqF":
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("rt45");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("0iUn");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("sLSF");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("MI3g");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("a7VT");
-/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("Tit0");
-/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("MX0m");
-/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(styled_jsx_style__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("cDcd");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_7__);
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("Dtiu");
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(styled_components__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var react_plx__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("Uj1u");
-/* harmony import */ var react_plx__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react_plx__WEBPACK_IMPORTED_MODULE_9__);
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("YFqc");
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_10___default = /*#__PURE__*/__webpack_require__.n(next_link__WEBPACK_IMPORTED_MODULE_10__);
-
-
-
-
-
-
-
-
-function _templateObject8() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ntext-decoration: none;\npadding: 15px 20px;\nfont-size: 17px;\nfont-weight: normal;\nfont-style: normal;\nfont-stretch: normal;\nline-height: 1.06;\nletter-spacing: normal;\ntext-align: center;\nborder: solid 1px #ffffff;\nborder-radius: 15px;\ncolor: #ffffff;\ntransition: all 0.5s ease;\ncursor: pointer;\n&:hover {\nbackground-color: white;\ncolor: var(--dark-blue-grey);\n}\n"]);
-
-  _templateObject8 = function _templateObject8() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject7() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nmargin: 5% 0;\n@media (max-width: 768px){\nmargin: 70px 0 90px 0;\n}\n"]);
-
-  _templateObject7 = function _templateObject7() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject6() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nmargin-bottom: 0;\nwidth: 45%;\ntext-align: center;\nfont-size: 31px;\nfont-weight: normal;\nfont-style: normal;\nfont-stretch: normal;\nline-height: 1.29;\nletter-spacing: normal;\ntext-align: center;\ncolor: var(--off-white);\n@media (max-width: 768px){\n width: 90%;   \n font-size: 25px;\nmargin-top: 0;\n}\n"]);
-
-  _templateObject6 = function _templateObject6() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject5() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nmargin-top: 10%;\ncolor: var(--off-white);\n"]);
-
-  _templateObject5 = function _templateObject5() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject4() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\n@media (max-width: 768px){\nwidth: 100%;\n}\n"]);
-
-  _templateObject4 = function _templateObject4() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject3() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])([""]);
-
-  _templateObject3 = function _templateObject3() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject2() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\nheight: 100%;\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: center;\nposition: relative;\n"]);
-
-  _templateObject2 = function _templateObject2() {
-    return data;
-  };
-
-  return data;
-}
-
-function _templateObject() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\n/* margin-top: 5%; */\npadding-bottom: 10%;\nwidth: 100vw;\nbackground-color: var(--dark-blue-grey);\nposition: relative;\noverflow: visible;\n@media (max-width: 768px){\npadding-bottom: 0;\n}\n"]);
-
-  _templateObject = function _templateObject() {
-    return data;
-  };
-
-  return data;
-}
-
-
-
-
-
-var parallaxRedAsset = [{
-  start: 'self',
-  duration: 800,
-  properties: [{
-    startValue: 0,
-    endValue: -350,
-    property: 'translateY'
-  }]
-}];
-var parallaxYellowAsset = [{
-  start: 'self',
-  duration: 800,
-  properties: [{
-    startValue: 0,
-    endValue: 150,
-    property: 'translateY'
-  }]
-}];
-
-var Section2 =
-/*#__PURE__*/
-function (_Component) {
-  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_5__[/* default */ "a"])(Section2, _Component);
-
-  function Section2(props) {
-    var _this;
-
-    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_1__[/* default */ "a"])(this, Section2);
-
-    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_3__[/* default */ "a"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_4__[/* default */ "a"])(Section2).call(this, props));
-    _this.state = {
-      displayMobile: false
-    };
-    return _this;
-  }
-
-  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_2__[/* default */ "a"])(Section2, [{
-    key: "componentDidMount",
-    value: function componentDidMount() {
-      window.addEventListener("resize", this.resize.bind(this));
-      this.resize();
-    }
-  }, {
-    key: "resize",
-    value: function resize() {
-      this.setState({
-        displayMobile: window.innerWidth <= 760
-      });
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var data = this.props.data;
-      return react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(Section, null, react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(Wrapper, null, react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(react_plx__WEBPACK_IMPORTED_MODULE_9___default.a, {
-        className: "Contact-RedAsset",
-        parallaxData: parallaxRedAsset
-      }, react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(ImageAsset, {
-        src: "/static/images/HomePage/Section2/Homepage_section2_icon_parallaxsquare.svg"
-      })), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(react_plx__WEBPACK_IMPORTED_MODULE_9___default.a, {
-        className: "Contact-YellowAsset",
-        parallaxData: parallaxYellowAsset
-      }, react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(ImageAsset, {
-        src: "/static/images/HomePage/Section7/Homepage_section7_icon_parallaxsquare.svg"
-      })), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(Title, null, data.primary.section2_title[0].text), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(Description, null, data.primary.section2_description[0].text), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(Button, null, react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(LinkButtonA, {
-        href: "tel:".concat(data.primary.section2_button[0].text)
-      }, data.primary.section2_button[0].text)), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(MapImage, {
-        src: this.state.displayMobile ? data.primary.section2_image.mobile.url : data.primary.section2_image.url,
-        alt: data.primary.section2_image.alt
-      })), react__WEBPACK_IMPORTED_MODULE_7___default.a.createElement(styled_jsx_style__WEBPACK_IMPORTED_MODULE_6___default.a, {
-        id: "1263978812"
-      }, ["span.section2-underlined{border:none;border-bottom:15px solid;padding:0;color:var(--mango);border-image:url('/static/images/HomePage/Section2/Homepage_section2_icon_wordline.svg') 40;}", ".Contact-YellowAsset{position:absolute;top:0;left:0;}", ".Contact-RedAsset{position:absolute;bottom:0;right:50px;}", "@media (max-width:768px){.Contact-YellowAsset{display:none;}.Contact-RedAsset{right:10px;}}"]));
-    }
-  }]);
-
-  return Section2;
-}(react__WEBPACK_IMPORTED_MODULE_7__["Component"]);
-
-/* harmony default export */ __webpack_exports__["a"] = (Section2);
-var Section = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.div(_templateObject());
-var Wrapper = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.div(_templateObject2());
-var ImageAsset = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.img(_templateObject3());
-var MapImage = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.img(_templateObject4());
-var Title = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.h2(_templateObject5());
-var Description = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.p(_templateObject6());
-var Button = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.div(_templateObject7());
-var LinkButtonA = styled_components__WEBPACK_IMPORTED_MODULE_8___default.a.a(_templateObject8());
-
-/***/ }),
-
 /***/ "MX0m":
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -2547,6 +1606,13 @@ function _asyncToGenerator(fn) {
     });
   };
 }
+
+/***/ }),
+
+/***/ "PzR7":
+/***/ (function(module, exports) {
+
+module.exports = require("prismic-reactjs");
 
 /***/ }),
 
@@ -2896,13 +1962,6 @@ function _inherits(subClass, superClass) {
   });
   if (superClass) _setPrototypeOf(subClass, superClass);
 }
-
-/***/ }),
-
-/***/ "Uj1u":
-/***/ (function(module, exports) {
-
-module.exports = require("react-plx");
 
 /***/ }),
 
@@ -3564,51 +2623,57 @@ module.exports = require("regenerator-runtime");
 
 /***/ }),
 
-/***/ "dQy7":
+/***/ "eVuF":
+/***/ (function(module, exports, __webpack_require__) {
+
+module.exports = __webpack_require__("aC71");
+
+/***/ }),
+
+/***/ "fozc":
+/***/ (function(module, exports) {
+
+module.exports = require("core-js/library/fn/json/stringify");
+
+/***/ }),
+
+/***/ "g7No":
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+__webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__("rt45");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("cDcd");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("Dtiu");
-/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(styled_components__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("YFqc");
-/* harmony import */ var next_link__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(next_link__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__("ln6h");
+/* harmony import */ var _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_asyncToGenerator__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__("O40h");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__("0iUn");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__("sLSF");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__("MI3g");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__("a7VT");
+/* harmony import */ var _babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__("Tit0");
+/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__("MX0m");
+/* harmony import */ var styled_jsx_style__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(styled_jsx_style__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__("cDcd");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var _components_Layout__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__("G9T2");
+/* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__("vNl1");
+/* harmony import */ var prismic_javascript__WEBPACK_IMPORTED_MODULE_11___default = /*#__PURE__*/__webpack_require__.n(prismic_javascript__WEBPACK_IMPORTED_MODULE_11__);
+/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__("Dtiu");
+/* harmony import */ var styled_components__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(styled_components__WEBPACK_IMPORTED_MODULE_12__);
+/* harmony import */ var prismic_reactjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__("PzR7");
+/* harmony import */ var prismic_reactjs__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(prismic_reactjs__WEBPACK_IMPORTED_MODULE_13__);
 
 
-function _templateObject5() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])([""]);
 
-  _templateObject5 = function _templateObject5() {
-    return data;
-  };
 
-  return data;
-}
 
-function _templateObject4() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ntext-align: ", ";\ncolor: var(--dark-grey);\n"]);
 
-  _templateObject4 = function _templateObject4() {
-    return data;
-  };
 
-  return data;
-}
 
-function _templateObject3() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\ntext-align: ", ";\ncolor: var(--dark-grey);\n@media (max-width: 768px){\n    line-height: 1.2;\n}\n"]);
 
-  _templateObject3 = function _templateObject3() {
-    return data;
-  };
-
-  return data;
-}
 
 function _templateObject2() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: flex-start;\n@media (max-width: 768px){\nwidth: 100%;\n}\n"]);
+  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 80%;\npadding: 5% 0;\n"]);
 
   _templateObject2 = function _templateObject2() {
     return data;
@@ -3618,7 +2683,7 @@ function _templateObject2() {
 }
 
 function _templateObject() {
-  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100%;\npadding: 5%;\n"]);
+  var data = Object(_babel_runtime_corejs2_helpers_esm_taggedTemplateLiteral__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(["\nwidth: 100vw;\ndisplay: flex;\nflex-direction: column;\njustify-content: center;\nalign-items: center;\n"]);
 
   _templateObject = function _templateObject() {
     return data;
@@ -3631,42 +2696,220 @@ function _templateObject() {
 
 
 
-var BlocText = function BlocText(props) {
-  return react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(Bloc, null, react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(Wrapper, null, react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(Title, {
-    align: props.align
-  }, props.title), react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(Paragraph, {
-    align: props.align
-  }, props.paragraph), react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(LinkButton, null, react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement(next_link__WEBPACK_IMPORTED_MODULE_3___default.a, {
-    href: props.href
-  }, react__WEBPACK_IMPORTED_MODULE_1___default.a.createElement("a", {
-    classname: "btn"
-  }, props.button)))));
-};
 
-/* harmony default export */ __webpack_exports__["a"] = (BlocText);
-var Bloc = styled_components__WEBPACK_IMPORTED_MODULE_2___default.a.div(_templateObject());
-var Wrapper = styled_components__WEBPACK_IMPORTED_MODULE_2___default.a.div(_templateObject2());
-var Title = styled_components__WEBPACK_IMPORTED_MODULE_2___default.a.h2(_templateObject3(), function (props) {
-  return props.align == 'center' ? 'center' : 'left';
-});
-var Paragraph = styled_components__WEBPACK_IMPORTED_MODULE_2___default.a.p(_templateObject4(), function (props) {
-  return props.align == 'center' ? 'center' : 'left';
-});
-var LinkButton = styled_components__WEBPACK_IMPORTED_MODULE_2___default.a.div(_templateObject5());
 
-/***/ }),
+var Contact =
+/*#__PURE__*/
+function (_Component) {
+  Object(_babel_runtime_corejs2_helpers_esm_inherits__WEBPACK_IMPORTED_MODULE_7__[/* default */ "a"])(Contact, _Component);
 
-/***/ "eVuF":
-/***/ (function(module, exports, __webpack_require__) {
+  function Contact(props) {
+    var _this;
 
-module.exports = __webpack_require__("aC71");
+    Object(_babel_runtime_corejs2_helpers_esm_classCallCheck__WEBPACK_IMPORTED_MODULE_3__[/* default */ "a"])(this, Contact);
 
-/***/ }),
+    _this = Object(_babel_runtime_corejs2_helpers_esm_possibleConstructorReturn__WEBPACK_IMPORTED_MODULE_5__[/* default */ "a"])(this, Object(_babel_runtime_corejs2_helpers_esm_getPrototypeOf__WEBPACK_IMPORTED_MODULE_6__[/* default */ "a"])(Contact).call(this, props));
+    _this.state = {
+      data: []
+    };
+    return _this;
+  }
 
-/***/ "fozc":
-/***/ (function(module, exports) {
+  Object(_babel_runtime_corejs2_helpers_esm_createClass__WEBPACK_IMPORTED_MODULE_4__[/* default */ "a"])(Contact, [{
+    key: "render",
+    value: function render() {
+      var _this$props = this.props,
+          TitleBorder = _this$props.TitleBorder,
+          LayoutImageLeft = _this$props.LayoutImageLeft,
+          LayoutImage = _this$props.LayoutImage,
+          LayoutTitle = _this$props.LayoutTitle,
+          LayoutSubtitle = _this$props.LayoutSubtitle,
+          MetaTitle = _this$props.MetaTitle,
+          MetaDescription = _this$props.MetaDescription,
+          SocialCardData = _this$props.SocialCardData,
+          data = _this$props.data;
+      return react__WEBPACK_IMPORTED_MODULE_9___default.a.createElement(react__WEBPACK_IMPORTED_MODULE_9___default.a.Fragment, null, react__WEBPACK_IMPORTED_MODULE_9___default.a.createElement(_components_Layout__WEBPACK_IMPORTED_MODULE_10__[/* default */ "a"], {
+        bannerSub: LayoutSubtitle,
+        bannerTitle: LayoutTitle,
+        bannerImage: LayoutImage,
+        bannerImageLeft: LayoutImageLeft,
+        titleBorder: TitleBorder.url,
+        title: MetaTitle,
+        description: MetaDescription,
+        ogTitle: SocialCardData.og_title && SocialCardData.og_title[0].text,
+        ogDescription: SocialCardData.og_description && SocialCardData.og_description[0].text,
+        ogImage: SocialCardData.og_image,
+        ogUrl: SocialCardData.og_url && SocialCardData.og_url[0].text
+      }, react__WEBPACK_IMPORTED_MODULE_9___default.a.createElement(PageContainer, null, react__WEBPACK_IMPORTED_MODULE_9___default.a.createElement(PageWrapper, {
+        className: "cookie-wrapper"
+      }, prismic_reactjs__WEBPACK_IMPORTED_MODULE_13__["RichText"].render(data.data.page_content)))), react__WEBPACK_IMPORTED_MODULE_9___default.a.createElement(styled_jsx_style__WEBPACK_IMPORTED_MODULE_8___default.a, {
+        id: "3426949158"
+      }, [".cookie-wrapper *{color:black;}"]));
+    }
+  }], [{
+    key: "getInitialProps",
+    value: function () {
+      var _getInitialProps = Object(_babel_runtime_corejs2_helpers_esm_asyncToGenerator__WEBPACK_IMPORTED_MODULE_2__[/* default */ "a"])(
+      /*#__PURE__*/
+      _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default.a.mark(function _callee(_ref) {
+        var req, res, query, apiEndpoint, API, response, data, TitleBorder, LayoutImageLeft, LayoutImage, LayoutTitle, LayoutSubtitle, MetaTitle, MetaDescription, SocialCardData;
+        return _babel_runtime_corejs2_regenerator__WEBPACK_IMPORTED_MODULE_1___default.a.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                req = _ref.req, res = _ref.res, query = _ref.query;
+                apiEndpoint = 'https://la-rochelle-optique.prismic.io/api/v2';
+                _context.next = 4;
+                return prismic_javascript__WEBPACK_IMPORTED_MODULE_11___default.a.api(apiEndpoint);
 
-module.exports = require("core-js/library/fn/json/stringify");
+              case 4:
+                API = _context.sent;
+                _context.next = 7;
+                return API.query(prismic_javascript__WEBPACK_IMPORTED_MODULE_11___default.a.Predicates.at('document.type', 'page_cgu'));
+
+              case 7:
+                response = _context.sent;
+                _context.next = 10;
+                return response.results[0];
+
+              case 10:
+                _context.t0 = _context.sent;
+
+                if (!_context.t0) {
+                  _context.next = 13;
+                  break;
+                }
+
+                _context.t0 = response.results[0];
+
+              case 13:
+                data = _context.t0;
+                TitleBorder = response.results[0].data.title_border && response.results[0].data.title_border;
+                LayoutImageLeft = response.results[0].data.layout_image_left && response.results[0].data.layout_image_left;
+                _context.next = 18;
+                return response.results[0].data.layout_image;
+
+              case 18:
+                _context.t1 = _context.sent;
+
+                if (!_context.t1) {
+                  _context.next = 21;
+                  break;
+                }
+
+                _context.t1 = response.results[0].data.layout_image;
+
+              case 21:
+                LayoutImage = _context.t1;
+                _context.next = 24;
+                return response.results[0].data.layout_title;
+
+              case 24:
+                _context.t2 = _context.sent;
+
+                if (!_context.t2) {
+                  _context.next = 27;
+                  break;
+                }
+
+                _context.t2 = response.results[0].data.layout_title[0].text;
+
+              case 27:
+                LayoutTitle = _context.t2;
+                _context.next = 30;
+                return response.results[0].data.layout_subtitle;
+
+              case 30:
+                _context.t3 = _context.sent;
+
+                if (!_context.t3) {
+                  _context.next = 33;
+                  break;
+                }
+
+                _context.t3 = response.results[0].data.layout_subtitle[0].text;
+
+              case 33:
+                LayoutSubtitle = _context.t3;
+                _context.next = 36;
+                return response.results[0].data.title;
+
+              case 36:
+                _context.t4 = _context.sent;
+
+                if (!_context.t4) {
+                  _context.next = 39;
+                  break;
+                }
+
+                _context.t4 = response.results[0].data.title[0].text;
+
+              case 39:
+                MetaTitle = _context.t4;
+                _context.next = 42;
+                return response.results[0].data.meta_description;
+
+              case 42:
+                _context.t5 = _context.sent;
+
+                if (!_context.t5) {
+                  _context.next = 45;
+                  break;
+                }
+
+                _context.t5 = response.results[0].data.meta_description[0].text;
+
+              case 45:
+                MetaDescription = _context.t5;
+                _context.next = 48;
+                return response.results[0].data.body1;
+
+              case 48:
+                _context.t6 = _context.sent;
+
+                if (!_context.t6) {
+                  _context.next = 51;
+                  break;
+                }
+
+                _context.t6 = response.results[0].data.body1[0].primary;
+
+              case 51:
+                SocialCardData = _context.t6;
+                return _context.abrupt("return", {
+                  data: data,
+                  TitleBorder: TitleBorder,
+                  LayoutImageLeft: LayoutImageLeft,
+                  LayoutImage: LayoutImage,
+                  LayoutTitle: LayoutTitle,
+                  LayoutSubtitle: LayoutSubtitle,
+                  MetaTitle: MetaTitle,
+                  MetaDescription: MetaDescription,
+                  SocialCardData: SocialCardData
+                });
+
+              case 53:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee);
+      }));
+
+      function getInitialProps(_x) {
+        return _getInitialProps.apply(this, arguments);
+      }
+
+      return getInitialProps;
+    }()
+  }]);
+
+  return Contact;
+}(react__WEBPACK_IMPORTED_MODULE_9__["Component"]);
+
+/* harmony default export */ __webpack_exports__["default"] = (Contact);
+var PageContainer = styled_components__WEBPACK_IMPORTED_MODULE_12___default.a.div(_templateObject());
+var PageWrapper = styled_components__WEBPACK_IMPORTED_MODULE_12___default.a.div(_templateObject2());
 
 /***/ }),
 
