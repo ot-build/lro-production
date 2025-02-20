@@ -3344,21 +3344,19 @@ var Section6bis_Section6 = /*#__PURE__*/function (_Component) {
         }, {
           item_image: '/static/images/Equipe/Mobile/slide02-erwan.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide03-davy.png'
+          item_image: '/static/images/Equipe/Mobile/slide03-jeremie.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide04-jeremie.png'
+          item_image: '/static/images/Equipe/Mobile/slide04-claire.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide05-segolene.png'
+          item_image: '/static/images/Equipe/Mobile/slide05-gael.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide07-emma.png'
+          item_image: '/static/images/Equipe/Mobile/slide06-emma.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide08-alexandre.png'
+          item_image: '/static/images/Equipe/Mobile/slide07-katia.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide09-claire.png'
+          item_image: '/static/images/Equipe/Mobile/slide08-pauline.png'
         }, {
-          item_image: '/static/images/Equipe/Mobile/slide10-katia.png'
-        }, {
-          item_image: '/static/images/Equipe/Mobile/slide11-pauline.png'
+          item_image: '/static/images/Equipe/Mobile/slide09-justine.png'
         }]
       };
       return /*#__PURE__*/external_react_default.a.createElement(Section6bis_Section, null, /*#__PURE__*/external_react_default.a.createElement(Section6bis_Wrapper, null, /*#__PURE__*/external_react_default.a.createElement(Section6bis_TitleContainer, null, /*#__PURE__*/external_react_default.a.createElement(Section6bis_Subtitle, null, "Une \xC9quipe de"), /*#__PURE__*/external_react_default.a.createElement(Section6bis_UnderlinedTitle, null, "CHOC")), displayMobile ? /*#__PURE__*/external_react_default.a.createElement(MobileSlider_Slider, {
