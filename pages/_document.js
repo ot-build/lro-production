@@ -72,7 +72,7 @@ export default class MyDocument extends Document {
 
           <Main />
           <NextScript />
-          <script src="https://cdn.popupsmart.com/bundle.js" data-id="974382" async defer></script>
+          <script src="https://cdn.popupsmart.com/bundle.js" data-id="999561" async defer></script>
         </body>
       </html>
     );
