@@ -198,6 +198,12 @@ class Layout extends Component {
               background-color: #f2f2ed;
               margin-top: 84px;
             }
+            
+            @media (max-width: 768px) {
+              header {
+                margin-top: 0;
+              }
+            }
 
             .header-wrapper{
               width: 100%;
