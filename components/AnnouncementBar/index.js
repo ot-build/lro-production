@@ -7,9 +7,9 @@ const AnnouncementBar = () => {
     <AnnouncementContainer>
       <AnnouncementContent>
         <AnnouncementText>Besoin d'un rendez-vous ?</AnnouncementText>
-        <a href="https://larochelleoptique.simplybook.it/v2/#book" target="_blank" rel="noopener noreferrer">
-          <AnnouncementButton className="btn">Réservez un créneau</AnnouncementButton>
-        </a>
+        <AnnouncementButton href="https://larochelleoptique.simplybook.it/v2/#book" target="_blank" rel="noopener noreferrer" className="btn">
+          Réservez un créneau
+        </AnnouncementButton>
       </AnnouncementContent>
     </AnnouncementContainer>
   );
@@ -20,14 +20,16 @@ export default AnnouncementBar;
 const AnnouncementContainer = styled.div`
   width: 100%;
   background-color: var(--dark-blue-grey);
-  padding: 12px 0 24px 0;
+  padding: 24px 0;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1001;
   
   @media (max-width: 768px) {
-    padding: 8px 0 16px 0;
+    padding: 16px 0;
+    top: auto;
+    bottom: 0;
   }
 `;
 
@@ -41,8 +43,7 @@ const AnnouncementContent = styled.div`
   padding: 0 20px;
   
   @media (max-width: 768px) {
-    flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 `;
 
@@ -67,7 +68,7 @@ const AnnouncementButton = styled.a`
   padding: 10px 20px;
   font-size: 15px;
   text-decoration: none;
-  border-radius: 9px;
+  border-radius: 12px;
   transition: all 0.5s ease;
   white-space: nowrap;
   

@@ -196,7 +196,7 @@ class Layout extends Component {
               z-index: 2;
               transition: all 0.5s;
               background-color: #f2f2ed;
-              margin-top: 72px;
+              margin-top: 84px;
             }
 
             .header-wrapper{
@@ -287,7 +287,7 @@ class Layout extends Component {
                   height: 90px;
                   background-color: white;
                   position: fixed;
-                  top: 72px;
+                  top: 0;
                   left: 0;
                   z-index: 1000;
                   display: flex;
@@ -304,7 +304,7 @@ class Layout extends Component {
               }
 
               .header-banner-container{
-              margin-top: 162px;
+              margin-top: 90px;
               height: 475px;
               background-image: url('/static/images/background_mobile.png');
               background-size: cover;
