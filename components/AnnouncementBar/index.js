@@ -6,7 +6,8 @@ const AnnouncementBar = () => {
   return (
     <AnnouncementContainer>
       <AnnouncementContent>
-        <AnnouncementText>Besoin d'un rendez-vous ?</AnnouncementText>
+        <AnnouncementTextDesktop>Besoin d'un rendez-vous ?</AnnouncementTextDesktop>
+        <AnnouncementTextMobile>Besoin d'un rdv ?</AnnouncementTextMobile>
         <AnnouncementButton href="https://larochelleoptique.simplybook.it/v2/#book" target="_blank" rel="noopener noreferrer" className="btn">
           Réservez un créneau
         </AnnouncementButton>
@@ -47,7 +48,7 @@ const AnnouncementContent = styled.div`
   }
 `;
 
-const AnnouncementText = styled.p`
+const AnnouncementTextDesktop = styled.p`
   font-family: Averta;
   font-size: 15px;
   font-weight: normal;
@@ -55,8 +56,20 @@ const AnnouncementText = styled.p`
   margin: 0;
   
   @media (max-width: 768px) {
-    font-size: 14px;
-    text-align: center;
+    display: none;
+  }
+`;
+
+const AnnouncementTextMobile = styled.p`
+  font-family: Averta;
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--mango);
+  margin: 0;
+  display: none;
+  
+  @media (max-width: 768px) {
+    display: block;
   }
 `;
 
