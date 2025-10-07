@@ -6501,7 +6501,7 @@ function connect(options) {
       error.name = err.name;
       error.stack = err.stack; // __NEXT_DIST_DIR is provided by webpack
 
-      source_map_support_1.rewriteStacktrace(error, "/home/zamama/code/01-Projects/01-NextJsWebsites/la-rochelle-optique/.next");
+      source_map_support_1.rewriteStacktrace(error, "C:\\Users\\otman\\.GustavSites\\la-rochelle-optique-production\\.next");
       return error;
     }
   };
@@ -9915,12 +9915,12 @@ module.exports = function(module) {
 
 /***/ "./node_modules/object-assign/index.js":
 /*!***************************************************************************************************!*\
-  !*** delegated ./node_modules/object-assign/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/object-assign/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \***************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/object-assign/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/object-assign/index.js");
 
 /***/ }),
 
@@ -10861,12 +10861,12 @@ exports.encode = exports.stringify = __webpack_require__(/*! ./encode */ "./node
 
 /***/ "./node_modules/react-dom/index.js":
 /*!***********************************************************************************************!*\
-  !*** delegated ./node_modules/react-dom/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/react-dom/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \***********************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/react-dom/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/react-dom/index.js");
 
 /***/ }),
 
@@ -11140,12 +11140,12 @@ if (false) {} else {
 
 /***/ "./node_modules/react/index.js":
 /*!*******************************************************************************************!*\
-  !*** delegated ./node_modules/react/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/react/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \*******************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/react/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/react/index.js");
 
 /***/ }),
 
@@ -11939,14 +11939,14 @@ module.exports = {
 
 /***/ }),
 
-/***/ "dll-reference dll_de4187fe3d532e4453aa":
+/***/ "dll-reference dll_111fbc8473209db1a25b":
 /*!*******************************************!*\
-  !*** external "dll_de4187fe3d532e4453aa" ***!
+  !*** external "dll_111fbc8473209db1a25b" ***!
   \*******************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-module.exports = dll_de4187fe3d532e4453aa;
+module.exports = dll_111fbc8473209db1a25b;
 
 /***/ })
 

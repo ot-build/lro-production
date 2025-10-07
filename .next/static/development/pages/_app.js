@@ -1,4 +1,4 @@
-(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static/development/pages/_app.js"],{
+(window["webpackJsonp"] = window["webpackJsonp"] || []).push([["static\\development\\pages\\_app.js"],{
 
 /***/ "./node_modules/@babel/runtime-corejs2/core-js/array/from.js":
 /*!*******************************************************************!*\
@@ -9320,12 +9320,12 @@ module.exports = function(module) {
 
 /***/ "./node_modules/object-assign/index.js":
 /*!***************************************************************************************************!*\
-  !*** delegated ./node_modules/object-assign/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/object-assign/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \***************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/object-assign/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/object-assign/index.js");
 
 /***/ }),
 
@@ -9526,12 +9526,12 @@ process.umask = function() { return 0; };
 
 /***/ "./node_modules/prop-types/checkPropTypes.js":
 /*!*********************************************************************************************************!*\
-  !*** delegated ./node_modules/prop-types/checkPropTypes.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/prop-types/checkPropTypes.js from dll-reference dll_111fbc8473209db1a25b ***!
   \*********************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/prop-types/checkPropTypes.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/prop-types/checkPropTypes.js");
 
 /***/ }),
 
@@ -10185,23 +10185,23 @@ if (true) {
 
 /***/ "./node_modules/prop-types/lib/ReactPropTypesSecret.js":
 /*!*******************************************************************************************************************!*\
-  !*** delegated ./node_modules/prop-types/lib/ReactPropTypesSecret.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/prop-types/lib/ReactPropTypesSecret.js from dll-reference dll_111fbc8473209db1a25b ***!
   \*******************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/prop-types/lib/ReactPropTypesSecret.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/prop-types/lib/ReactPropTypesSecret.js");
 
 /***/ }),
 
 /***/ "./node_modules/prop-types/lib/has.js":
 /*!**************************************************************************************************!*\
-  !*** delegated ./node_modules/prop-types/lib/has.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/prop-types/lib/has.js from dll-reference dll_111fbc8473209db1a25b ***!
   \**************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/prop-types/lib/has.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/prop-types/lib/has.js");
 
 /***/ }),
 
@@ -11157,12 +11157,12 @@ exports.encode = exports.stringify = __webpack_require__(/*! ./encode */ "./node
 
 /***/ "./node_modules/react-dom/index.js":
 /*!***********************************************************************************************!*\
-  !*** delegated ./node_modules/react-dom/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/react-dom/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \***********************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/react-dom/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/react-dom/index.js");
 
 /***/ }),
 
@@ -13434,12 +13434,12 @@ if (false) {} else {
 
 /***/ "./node_modules/react/index.js":
 /*!*******************************************************************************************!*\
-  !*** delegated ./node_modules/react/index.js from dll-reference dll_de4187fe3d532e4453aa ***!
+  !*** delegated ./node_modules/react/index.js from dll-reference dll_111fbc8473209db1a25b ***!
   \*******************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = (__webpack_require__(/*! dll-reference dll_de4187fe3d532e4453aa */ "dll-reference dll_de4187fe3d532e4453aa"))("./node_modules/react/index.js");
+module.exports = (__webpack_require__(/*! dll-reference dll_111fbc8473209db1a25b */ "dll-reference dll_111fbc8473209db1a25b"))("./node_modules/react/index.js");
 
 /***/ }),
 
@@ -18652,7 +18652,7 @@ var cors = __webpack_require__(/*! cors */ "./node_modules/cors/lib/index.js");
 function fetchProducts(kind) {
   return function (dispatch) {
     dispatch(fetchProductsBegin());
-    return fetch("".concat("https://www.larochelle-optique.com/api", "/lunettes"), {
+    return fetch("".concat("http://localhost:3000/api", "/lunettes"), {
       mode: 'cors'
     }).then(handleErrors).then(function (res) {
       return res.json();
@@ -18674,7 +18674,7 @@ function fetchProducts(kind) {
 function fetchProductsOutlet(kind) {
   return function (dispatch) {
     dispatch(fetchProductsBegin());
-    return fetch("".concat("https://www.larochelle-optique.com/api", "/lunettes-outlet"), {
+    return fetch("".concat("http://localhost:3000/api", "/lunettes-outlet"), {
       mode: 'cors'
     }).then(handleErrors).then(function (res) {
       return res.json();
@@ -18778,7 +18778,7 @@ __webpack_require__.r(__webpack_exports__);
 function fetchMarques() {
   return function (dispatch) {
     dispatch(fetchMarquesBegin());
-    return fetch("".concat("https://www.larochelle-optique.com/api", "/marques")).then(handleErrors).then(function (res) {
+    return fetch("".concat("http://localhost:3000/api", "/marques")).then(handleErrors).then(function (res) {
       return res.json();
     }).then(function (result) {
       var marques = result.sort(function (a, b) {
@@ -18858,7 +18858,7 @@ __webpack_require__.r(__webpack_exports__);
 function fetchVerres() {
   return function (dispatch) {
     dispatch(fetchVerresBegin());
-    return fetch("".concat("https://www.larochelle-optique.com/api", "/verres")).then(handleErrors).then(function (res) {
+    return fetch("".concat("http://localhost:3000/api", "/verres")).then(handleErrors).then(function (res) {
       return res.json();
     }).then(function (verres) {
       dispatch(fetchVerresSuccess(verres));
@@ -19325,14 +19325,14 @@ var createStoreWithMiddleware = Object(redux__WEBPACK_IMPORTED_MODULE_0__["apply
 
 /***/ }),
 
-/***/ "dll-reference dll_de4187fe3d532e4453aa":
+/***/ "dll-reference dll_111fbc8473209db1a25b":
 /*!*******************************************!*\
-  !*** external "dll_de4187fe3d532e4453aa" ***!
+  !*** external "dll_111fbc8473209db1a25b" ***!
   \*******************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
-module.exports = dll_de4187fe3d532e4453aa;
+module.exports = dll_111fbc8473209db1a25b;
 
 /***/ })
 

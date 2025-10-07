@@ -33,17 +33,26 @@ export default withRedux(initStore, {
 			}
 		}
 
-		componentDidMount() {
-			(function (W, i, s, e, P, o, p) {
-				W['WisePopsObject'] = P; W[P] = W[P] || function () {
-					(W[P].q = W[P].q || []).push(arguments)
-				}, W[P].l = 1 * new Date();
-				o = i.createElement(s),
-					p = i.getElementsByTagName(s)[0];
-				o.defer = 1; o.src = e; p.parentNode.insertBefore(o, p)
-			})
-				(window, document, 'script', '//loader.wisepops.com/get-loader.js?v=1&site=dWjoqCwGuo', 'wisepops');
-		}
+	componentDidMount() {
+		// Wisepops
+		(function (W, i, s, e, P, o, p) {
+			W['WisePopsObject'] = P; W[P] = W[P] || function () {
+				(W[P].q = W[P].q || []).push(arguments)
+			}, W[P].l = 1 * new Date();
+			o = i.createElement(s),
+				p = i.getElementsByTagName(s)[0];
+			o.defer = 1; o.src = e; p.parentNode.insertBefore(o, p)
+		})
+			(window, document, 'script', '//loader.wisepops.com/get-loader.js?v=1&site=dWjoqCwGuo', 'wisepops');
+		
+		// Popupsmart
+		const popupScript = document.createElement('script');
+		popupScript.src = 'https://cdn.popupsmart.com/bundle.js';
+		popupScript.setAttribute('data-id', '974382');
+		popupScript.async = true;
+		popupScript.defer = true;
+		document.body.appendChild(popupScript);
+	}
 
 		render() {
 			const { Component, pageProps, store, router } = this.props
