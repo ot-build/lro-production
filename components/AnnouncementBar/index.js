@@ -28,7 +28,7 @@ const AnnouncementContainer = styled.div`
   z-index: 1001;
   
   @media (max-width: 768px) {
-    padding: 16px 0;
+    padding: 20px 0;
     top: auto;
     bottom: 0;
   }
