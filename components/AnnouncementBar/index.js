@@ -7,9 +7,9 @@ const AnnouncementBar = () => {
     <AnnouncementContainer>
       <AnnouncementContent>
         <AnnouncementText>Besoin d'un rendez-vous ?</AnnouncementText>
-        <Link href="/contact">
+        <a href="https://larochelleoptique.simplybook.it/v2/#book" target="_blank" rel="noopener noreferrer">
           <AnnouncementButton className="btn">Réservez un créneau</AnnouncementButton>
-        </Link>
+        </a>
       </AnnouncementContent>
     </AnnouncementContainer>
   );
@@ -67,7 +67,7 @@ const AnnouncementButton = styled.a`
   padding: 10px 20px;
   font-size: 15px;
   text-decoration: none;
-  border-radius: 15px;
+  border-radius: 9px;
   transition: all 0.5s ease;
   white-space: nowrap;
   
