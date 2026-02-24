@@ -35,6 +35,9 @@ class Section6 extends Component {
                 {
                     item_image: '/static/images/Equipe/Homepage_equipe_slider_img_slide03.png',
                 },
+                {
+                    item_image: '/static/images/Equipe/Homepage_equipe_slider_img_slide04.png',
+                },
             ]
         }
 
@@ -56,7 +59,7 @@ class Section6 extends Component {
                     item_image: '/static/images/Equipe/Mobile/slide05-gael.png',
                 },                
                 {
-                    item_image: '/static/images/Equipe/Mobile/slide06-emma.png',
+                    item_image: '/static/images/Equipe/Mobile/slide06-hugo.png',
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide07-katia.png',
@@ -66,6 +69,9 @@ class Section6 extends Component {
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide09-justine.png',
+                },
+                {
+                    item_image: '/static/images/Equipe/Mobile/slide10-éléonore.png',
                 }               
             ]
         }
