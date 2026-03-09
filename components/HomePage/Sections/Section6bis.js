@@ -59,19 +59,22 @@ class Section6 extends Component {
                     item_image: '/static/images/Equipe/Mobile/slide05-gael.png',
                 },                
                 {
-                    item_image: '/static/images/Equipe/Mobile/slide06-hugo.png',
+                    item_image: '/static/images/Equipe/Mobile/slide06-julie.png',
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide07-katia.png',
                 },
                 {
-                    item_image: '/static/images/Equipe/Mobile/slide08-pauline.png',
+                    item_image: '/static/images/Equipe/Mobile/slide08-hugo.png',
                 },
                 {
                     item_image: '/static/images/Equipe/Mobile/slide09-justine.png',
                 },
                 {
-                    item_image: '/static/images/Equipe/Mobile/slide10-éléonore.png',
+                    item_image: '/static/images/Equipe/Mobile/slide10-pauline.png',
+                },
+                {
+                    item_image: '/static/images/Equipe/Mobile/slide11-éléonore.png',
                 }               
             ]
         }
